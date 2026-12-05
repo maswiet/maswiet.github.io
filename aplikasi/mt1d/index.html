@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemodelan 1D MT / CSAMT — Wiwit Suryanto</title>
+  <meta name="description" content="Aplikasi web pemodelan maju dan inversi 1D magnetotellurik (MT) dan CSAMT medan jauh untuk mahasiswa Geofisika UGM. Berjalan sepenuhnya di peramban.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8"></script>
+  <script src="mt1d.js"></script>
+  <style>
+    :root{
+      --page:#F8F6F1;--surface:#FFFFFF;--surface-muted:#F1EEE7;--text:#1F1F1B;
+      --text-muted:#5F625C;--border:#D8D2C5;--accent:#8A2D1F;--accent-hover:#6F2117;
+      --on-accent:#FFFFFF;--support:#2F5D62;
+      --serif:"Source Serif 4",Georgia,serif;
+      --sans:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--page);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55}
+    a{color:var(--accent);text-underline-offset:3px}
+    a:hover{color:var(--accent-hover)}
+    .wrap{width:min(1280px,calc(100% - 40px));margin:0 auto}
+    header{padding:32px 0 8px}
+    .crumb{font-size:13px;color:var(--text-muted);margin:0 0 18px}
+    .crumb a{color:var(--text-muted);text-decoration:none}
+    .crumb a:hover{color:var(--accent)}
+    .eyebrow{margin:0 0 10px;color:var(--support);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    h1{margin:0 0 12px;font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.1}
+    .lede{margin:0;font-family:var(--serif);font-size:19px;line-height:1.55;max-width:80ch}
+    h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 12px}
+    h3{font-size:14px;font-weight:700;margin:0 0 10px;letter-spacing:.02em}
+
+    .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:24px 0 20px;flex-wrap:wrap}
+    .tab{appearance:none;border:0;background:none;font:600 15px var(--sans);color:var(--text-muted);
+      padding:10px 16px;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
+    .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+    .tab:hover{color:var(--accent)}
+    .panel[hidden]{display:none}
+
+    .grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px}
+    .card + .card{margin-top:16px}
+    .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .plot{background:var(--surface);border:1px solid var(--border);border-radius:8px;min-height:320px}
+    .plot.tall{grid-row:span 2;min-height:656px}
+
+    label{display:block;font-size:13px;font-weight:600;color:var(--text);margin:0 0 4px}
+    .field{margin:0 0 12px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    input[type=number],input[type=text],select,textarea{width:100%;font:14px var(--sans);color:var(--text);
+      background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 9px}
+    textarea{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:170px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+    .check{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;margin:0 0 10px}
+    .check input{accent-color:var(--accent)}
+    .hint{font-size:12.5px;color:var(--text-muted);margin:4px 0 0}
+
+    .btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);
+      font:600 14px var(--sans);padding:9px 14px;border-radius:6px;cursor:pointer}
+    .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+    .btn.ghost{background:var(--surface);color:var(--accent)}
+    .btn.ghost:hover{background:var(--surface-muted)}
+    .btn.small{padding:5px 10px;font-size:13px}
+    .btns{display:flex;flex-wrap:wrap;gap:8px}
+
+    table.layers{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}
+    table.layers th{font-size:12px;color:var(--text-muted);font-weight:600;text-align:left;padding:4px}
+    table.layers td{padding:3px 4px}
+    table.layers td:first-child{color:var(--text-muted);width:28px;font-variant-numeric:tabular-nums}
+    table.layers input{padding:5px 7px}
+    .x{appearance:none;border:0;background:none;color:var(--text-muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}
+    .x:hover{color:var(--accent)}
+
+    .info{border-left:3px solid var(--support);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 16px;font-size:14px}
+    .info.warn{border-left-color:var(--accent)}
+    .info dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:6px 0 0}
+    .info dt{color:var(--text-muted)}
+    .info dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+    .out-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+    .out-table th,.out-table td{padding:5px 8px;border-bottom:1px solid var(--border);text-align:right}
+    .out-table th{color:var(--text-muted);font-weight:600}
+    .scroll{max-height:320px;overflow:auto}
+    details summary{cursor:pointer;font-weight:600;font-size:14px}
+    .empty{display:flex;align-items:center;justify-content:center;color:var(--text-muted);min-height:200px;font-size:14px;text-align:center;padding:20px}
+
+    .theory{max-width:820px;font-family:var(--serif);font-size:17.5px;line-height:1.7}
+    .theory h2{margin-top:32px}
+    .theory p,.theory li{max-width:75ch}
+    .eq{font-family:var(--serif);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 18px;margin:12px 0;overflow-x:auto;font-size:17px}
+    .eq .n{float:right;color:var(--text-muted);font-family:var(--sans);font-size:13px}
+    .theory code{font-size:14px;background:var(--surface-muted);padding:1px 5px;border-radius:4px}
+    footer{border-top:1px solid var(--border);margin-top:40px;padding:20px 0 40px;color:var(--text-muted);font-size:13px}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .plots{grid-template-columns:1fr}
+      .plot.tall{grid-row:auto;min-height:420px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="crumb"><a href="/">Wiwit Suryanto</a> / <a href="/#teaching">Pengajaran</a> / Aplikasi</p>
+    <p class="eyebrow">Aplikasi Geofisika · Elektromagnetik</p>
+    <h1>Pemodelan 1D MT / CSAMT</h1>
+    <p class="lede">Pemodelan maju dan inversi data magnetotellurik (MT) dan CSAMT zona medan jauh untuk bumi berlapis horizontal. Semua perhitungan berjalan di peramban Anda: tidak ada data yang dikirim ke server.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="forward">Pemodelan Maju</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="inverse">Inversi</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="theory">Teori &amp; Panduan</button>
+  </nav>
+
+  <!-- ===================== PEMODELAN MAJU ===================== -->
+  <section class="panel" id="panel-forward">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Model lapisan</h3>
+          <div class="field">
+            <label for="preset">Contoh model</label>
+            <select id="preset">
+              <option value="paper5">5 lapis (Suryanto &amp; Irnaka 2016)</option>
+              <option value="two">2 lapis: konduktor di atas resistor</option>
+              <option value="geo">Sistem panas bumi: clay cap konduktif</option>
+              <option value="half">Half-space homogen 100 Ω·m</option>
+            </select>
+          </div>
+          <table class="layers">
+            <thead><tr><th>#</th><th>ρ (Ω·m)</th><th>Tebal (m)</th><th></th></tr></thead>
+            <tbody id="layerBody"></tbody>
+          </table>
+          <div class="btns"><button class="btn ghost small" id="addLayer">+ Tambah lapisan</button></div>
+          <p class="hint">Lapisan terakhir adalah half-space (tebal tak hingga).</p>
+        </div>
+
+        <div class="card">
+          <h3>Frekuensi</h3>
+          <div class="row3">
+            <div class="field"><label for="fmax">f maks (Hz)</label><input type="number" id="fmax" value="1000" step="any"></div>
+            <div class="field"><label for="fmin">f min (Hz)</label><input type="number" id="fmin" value="0.0001" step="any"></div>
+            <div class="field"><label for="fdec">Titik/dekade</label><input type="number" id="fdec" value="5" min="1" max="40"></div>
+          </div>
+          <div class="field">
+            <label for="xaxis">Sumbu horizontal</label>
+            <select id="xaxis"><option value="period">Periode (s)</option><option value="freq">Frekuensi (Hz)</option></select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>CSAMT: zona medan dekat</h3>
+          <label class="check"><input type="checkbox" id="csamtOn"> Tandai frekuensi di luar zona medan jauh</label>
+          <div class="field"><label for="txr">Jarak pemancar–penerima r (m)</label><input type="number" id="txr" value="5000" step="any"></div>
+          <p class="hint">Persamaan gelombang bidang hanya berlaku bila r ≳ 3δ, dengan δ = 503√(ρ<sub>a</sub>/f) m. Titik yang ditandai merah kemungkinan terkena efek medan dekat (transisi/near-field) dan tidak boleh diinterpretasi dengan model MT ini.</p>
+        </div>
+
+        <div class="card">
+          <h3>Data sintetis</h3>
+          <div class="row">
+            <div class="field"><label for="noiseR">Derau ρ<sub>a</sub> (%)</label><input type="number" id="noiseR" value="5" step="any" min="0"></div>
+            <div class="field"><label for="noiseP">Derau φ (°)</label><input type="number" id="noiseP" value="1" step="any" min="0"></div>
+          </div>
+          <div class="btns">
+            <button class="btn" id="toInverse">Kirim ke inversi →</button>
+            <button class="btn ghost" id="dlForward">Unduh respons (CSV)</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="plots">
+          <div class="plot" id="fRho"></div>
+          <div class="plot tall" id="fModel"></div>
+          <div class="plot" id="fPhase"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <details><summary>Tabel respons</summary><div class="scroll" id="fTable" style="margin-top:10px"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INVERSI ===================== -->
+  <section class="panel" id="panel-inverse" hidden>
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Data pengamatan</h3>
+          <div class="field">
+            <label for="fileIn">Buka berkas (.edi, .txt, .csv, .dat)</label>
+            <input type="file" id="fileIn" accept=".edi,.txt,.csv,.dat,.EDI">
+          </div>
+          <div class="row">
+            <div class="field"><label for="ediComp">Komponen EDI</label>
+              <select id="ediComp"><option value="xy">XY (TE)</option><option value="yx">YX (TM)</option><option value="det">Rerata geometrik XY–YX</option></select></div>
+            <div class="field"><label for="exampleSel">Contoh data</label>
+              <select id="exampleSel"><option value="">— pilih —</option><option value="clean">5 lapis tanpa derau</option><option value="noisy">5 lapis + derau 10%/1°</option><option value="csamt">CSAMT 3 lapis (mrad)</option></select></div>
+          </div>
+          <div class="field">
+            <label for="dataText">Tabel data</label>
+            <textarea id="dataText" spellcheck="false" placeholder="# frekuensi  rho_a  fase  [sd_rho  sd_fase]&#10;1000  250.1  44.8  12  1&#10;..."></textarea>
+            <p class="hint">Kolom: frekuensi atau periode, ρ<sub>a</sub> (Ω·m), fase, lalu opsional standar deviasi ρ<sub>a</sub> dan fase. Pemisah spasi, tab, koma, atau titik koma. Baris berawalan # diabaikan.</p>
+          </div>
+          <div class="row">
+            <div class="field"><label for="colX">Kolom pertama</label>
+              <select id="colX"><option value="freq">Frekuensi (Hz)</option><option value="period">Periode (s)</option></select></div>
+            <div class="field"><label for="phUnit">Satuan fase</label>
+              <select id="phUnit"><option value="deg">derajat</option><option value="mrad">miliradian (CSAMT)</option></select></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Parameter inversi</h3>
+          <div class="field"><label for="method">Perbaikan resistivitas</label>
+            <select id="method">
+              <option value="rhophase">ρa + fase (Hobbs &amp; Dumitrescu pers. 30)</option>
+              <option value="rho">ρa saja (Zohdy, pers. 23)</option>
+            </select></div>
+          <div class="field"><label for="update">Faktor pembaruan</label>
+            <select id="update">
+              <option value="log">log ρdata / log ρhitung (seperti makalah)</option>
+              <option value="ratio">ρdata / ρhitung (Zohdy klasik)</option>
+            </select></div>
+          <div class="row">
+            <div class="field"><label for="maxDepth">Iterasi kedalaman maks</label><input type="number" id="maxDepth" value="5" min="0" max="50"></div>
+            <div class="field"><label for="maxRho">Iterasi resistivitas maks</label><input type="number" id="maxRho" value="100" min="1" max="2000"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="target">RMS target</label><input type="number" id="target" value="0.01" step="any" min="0"></div>
+            <div class="field"><label for="smooth">Penghalusan λ</label><input type="number" id="smooth" value="0" step="any" min="0"><p class="hint">0 = tanpa; coba 1–10</p></div>
+          </div>
+          <label class="check"><input type="checkbox" id="rmsPhase" checked> RMS memakai ρ<sub>a</sub> dan fase</label>
+          <div class="btns"><button class="btn" id="runInv">Jalankan inversi</button><button class="btn ghost" id="plotData">Tampilkan data saja</button></div>
+        </div>
+      </div>
+
+      <div>
+        <div id="invInfo"></div>
+        <div class="plots">
+          <div class="plot" id="iRho"></div>
+          <div class="plot tall" id="iModel"></div>
+          <div class="plot" id="iPhase"></div>
+        </div>
+        <div class="plots" style="margin-top:16px">
+          <div class="plot" id="iRms" style="min-height:280px"></div>
+          <div class="card" id="iTableCard">
+            <h3>Model hasil inversi</h3>
+            <div class="scroll" id="iTable"><div class="empty">Belum ada hasil.</div></div>
+            <div class="btns" style="margin-top:12px">
+              <button class="btn ghost small" id="dlModel">Unduh model (CSV)</button>
+              <button class="btn ghost small" id="dlResp">Unduh respons (CSV)</button>
+              <button class="btn ghost small" id="toForward">Buka di pemodelan maju</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEORI ===================== -->
+  <section class="panel theory" id="panel-theory" hidden>
+    <h2>Pemodelan maju</h2>
+    <p>Untuk bumi berlapis horizontal dengan N lapisan (resistivitas ρ<sub>j</sub>, tebal t<sub>j</sub>; lapisan ke-N berupa half-space), respons MT dihitung dengan rumus rekursi (Constable et al., 1987) yang dimulai dari half-space lalu naik ke permukaan:</p>
+    <div class="eq">k<sub>j</sub> = √(i ω μ<sub>0</sub> / ρ<sub>j</sub>), &nbsp;&nbsp; c<sub>N</sub> = 1/k<sub>N</sub><br>
+      c<sub>j</sub> = (1/k<sub>j</sub>) · coth[ k<sub>j</sub> t<sub>j</sub> + arcoth(k<sub>j</sub> c<sub>j+1</sub>) ], &nbsp; j = N−1, …, 1<span class="n">(1)</span></div>
+    <div class="eq">ρ<sub>a</sub> = ω μ<sub>0</sub> |c<sub>1</sub>|², &nbsp;&nbsp; φ = arctan[ Re(c<sub>1</sub>) / (−Im(c<sub>1</sub>)) ]<span class="n">(2)</span></div>
+    <p>Aplikasi ini memakai bentuk impedansi yang setara, Z = iωμ<sub>0</sub>c, dengan tanh yang stabil secara numerik; hasilnya identik dengan <code>mt_rekursi.m</code> hingga presisi mesin.</p>
+
+    <h2>Inversi: Bostick + Zohdy</h2>
+    <p><strong>Model awal.</strong> Setiap titik data (T<sub>i</sub>, ρ<sub>a</sub>, φ) diubah menjadi satu lapisan melalui transformasi Bostick termodifikasi (Weidelt et al., 1980), sehingga jumlah lapisan sama dengan jumlah data:</p>
+    <div class="eq">ρ<sub>i</sub> = ρ<sub>a</sub>(T<sub>i</sub>) · [ π / (2φ(T<sub>i</sub>)) − 1 ], &nbsp;&nbsp; d<sub>i</sub> = √( ρ<sub>a</sub>(T<sub>i</sub>) T<sub>i</sub> / (2π μ<sub>0</sub>) )<span class="n">(3)</span></div>
+    <p><strong>Tahap 1, kedalaman.</strong> Semua kedalaman dikalikan 0,9 atau 1,1 (arah dipilih otomatis) selama RMS masih turun.</p>
+    <p><strong>Tahap 2, resistivitas.</strong> Batas lapisan tetap; resistivitas tiap lapisan diperbarui dengan membandingkan ρ<sub>a</sub> data dan hitungan pada periode yang sama (Zohdy, 1989; Hobbs &amp; Dumitrescu, 1997):</p>
+    <div class="eq">ρ<sub>j</sub><sup>baru</sup> = ρ<sub>j</sub><sup>lama</sup> · log ρ<sub>a</sub><sup>data</sup>(j) / log ρ<sub>a</sub><sup>hitung</sup>(j)<span class="n">(4)</span></div>
+    <p>Pilihan “ρ<sub>a</sub> + fase” juga memakai selisih fase. Fase terkait kemiringan kurva log ρ<sub>a</sub>–log T, sehingga selisih fase pada periode j digeser ke lapisan tetangganya:</p>
+    <div class="eq">α<sub>j</sub> = (2/π)(φ<sub>hitung</sub>(j) − φ<sub>data</sub>(j)) · (log T<sub>j+1</sub> − log T<sub>j−1</sub>)<br>
+      ρ<sub>j</sub><sup>baru</sup> = ρ<sub>j</sub><sup>lama</sup> · { log ρ<sub>a</sub><sup>data</sup>/log ρ<sub>a</sub><sup>hitung</sup> + 10<sup>(α<sub>j−1</sub> − α<sub>j+1</sub>)/2</sup> } / 2<span class="n">(5)</span></div>
+    <p>Faktor log/log hanya bermakna bila semua resistivitas &gt; 1 Ω·m. Jika ada ρ<sub>a</sub> ≤ 1,2 Ω·m, aplikasi otomatis beralih ke faktor rasio ρ<sub>data</sub>/ρ<sub>hitung</sub> (Zohdy klasik).</p>
+    <p><strong>Ukuran kecocokan</strong> (Suryanto &amp; Irnaka, 2016, pers. 12), dengan fase dalam radian:</p>
+    <div class="eq">RMS = √{ Σ [ (log ρ<sub>a</sub><sup>obs</sup> − log ρ<sub>a</sub><sup>hitung</sup>)² + (φ<sup>obs</sup> − φ<sup>hitung</sup>)² ] / N }<span class="n">(6)</span></div>
+    <p>Iterasi berhenti bila (1) RMS ≤ target, (2) iterasi maksimum tercapai, (3) RMS naik dua kali berturut-turut, atau (4) RMS praktis tidak berubah dua kali berturut-turut. Model dengan RMS terkecil yang ditampilkan.</p>
+
+    <h2>CSAMT</h2>
+    <p>CSAMT memakai sumber buatan (dipol listrik di permukaan), sehingga gelombang di lokasi penerima baru dapat dianggap gelombang bidang bila jarak pemancar–penerima r jauh lebih besar dari skin depth δ = 503√(ρ<sub>a</sub>/f) m (praktisnya r ≳ 3–5δ). Di zona medan jauh ini, resistivitas Cagniard dan fase CSAMT dapat diinversi persis seperti data MT; itulah yang dilakukan aplikasi ini. Pada frekuensi rendah (zona transisi dan medan dekat) ρ<sub>a</sub> naik dengan kemiringan 45° dan fase menuju 0°. Data seperti itu harus dibuang atau dikoreksi terlebih dahulu. Gunakan pilihan “Tandai frekuensi di luar zona medan jauh” pada tab Pemodelan Maju untuk memperkirakan frekuensi terendah yang masih aman bagi suatu jarak r. Data CSAMT sering memakai fase dalam miliradian; pilih satuannya pada tab Inversi.</p>
+
+    <h2>Panduan singkat untuk mahasiswa</h2>
+    <ol>
+      <li>Di tab <em>Pemodelan Maju</em>, ubah resistivitas dan ketebalan lalu amati bagaimana kurva ρ<sub>a</sub> dan fase berubah. Perhatikan bahwa fase &gt; 45° menandakan resistivitas menurun terhadap kedalaman.</li>
+      <li>Tambahkan derau lalu klik <em>Kirim ke inversi</em>. Jalankan inversi dan bandingkan model hasil (merah) dengan model sebenarnya (abu-abu putus-putus).</li>
+      <li>Ulangi dengan penghalusan λ = 2–5 dan amati perubahan RMS serta bentuk model.</li>
+      <li>Muat data lapangan Anda sendiri (EDI atau tabel) dan interpretasikan.</li>
+    </ol>
+    <p>Ingat: inversi 1D dengan satu lapisan per titik data menghasilkan model yang cukup halus dan bergantung pada kualitas data. Ia sangat baik untuk interpretasi awal dan pembelajaran, tetapi tidak menggantikan analisis dimensionalitas maupun inversi 2D/3D.</p>
+
+    <h2>Rujukan</h2>
+    <ul>
+      <li>Suryanto, W. &amp; Irnaka, T.M. (2016). Web-based application for inverting one-dimensional magnetotelluric data using Python. <em>Computers &amp; Geosciences</em> 96, 77–86. <a href="https://doi.org/10.1016/j.cageo.2016.08.006">doi:10.1016/j.cageo.2016.08.006</a></li>
+      <li>Hobbs, B.A. &amp; Dumitrescu, C.C. (1997). One-dimensional magnetotelluric inversion using an adaptation of Zohdy’s resistivity method. <em>Geophysical Prospecting</em> 45, 1027–1044.</li>
+      <li>Constable, S.C., Parker, R.L. &amp; Constable, C.G. (1987). Occam’s inversion. <em>Geophysics</em> 52, 289–300.</li>
+      <li>Zohdy, A.A.R. (1989). A new method for the automatic interpretation of Schlumberger and Wenner sounding curves. <em>Geophysics</em> 54, 245–253.</li>
+      <li>Weidelt, P., Müller, W., Losecke, W. &amp; Knödel, K. (1980). Die Bostick-Transformation. <em>Protokoll Kolloquium Elektromagnetische Tiefenforschung</em>, 227–230.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Wiwit Suryanto · Laboratorium Geofisika, Universitas Gadjah Mada. Dikembangkan dari kode MATLAB pemodelan 1D MT dan aplikasi web pada Suryanto &amp; Irnaka (2016). Bebas digunakan untuk pembelajaran; mohon sitasi makalah di atas bila dipakai dalam karya ilmiah.
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var C = { accent:'#8A2D1F', support:'#2F5D62', muted:'#5F625C', border:'#D8D2C5', text:'#1F1F1B', grid:'#ECE7DD', near:'#C0392B' };
+  var PCFG = { responsive:true, displaylogo:false, modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d'] };
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function fmt(v, d){ if(!isFinite(v)) return '–'; var a=Math.abs(v); if(a!==0&&(a>=1e5||a<1e-3)) return v.toExponential(3); return v.toFixed(d==null?3:d); }
+
+  function baseLayout(title, xt, yt, xlog, ylog, extra){
+    var L = {
+      title:{text:title, font:{family:'Inter', size:14, color:C.text}, x:0.02, xanchor:'left'},
+      margin:{l:64,r:16,t:40,b:48}, paper_bgcolor:'#FFFFFF', plot_bgcolor:'#FFFFFF',
+      font:{family:'Inter', size:12, color:C.muted},
+      xaxis:{title:{text:xt}, type:xlog?'log':'linear', gridcolor:C.grid, zeroline:false, linecolor:C.border, exponentformat:'power'},
+      yaxis:{title:{text:yt}, type:ylog?'log':'linear', gridcolor:C.grid, zeroline:false, linecolor:C.border, exponentformat:'power'},
+      legend:{orientation:'h', x:0, y:-0.2, font:{size:11}}, showlegend:true
+    };
+    if(extra) for(var k in extra){ if(typeof extra[k]==='object' && L[k]) Object.assign(L[k], extra[k]); else L[k]=extra[k]; }
+    return L;
+  }
+  function stepModel(rho, thick){
+    // kurva tangga resistivitas–kedalaman (sumbu kedalaman log; mulai dari 1 m)
+    var x=[], y=[], z=0, top=null;
+    var total = thick.reduce(function(a,b){return a+b;},0);
+    for(var i=0;i<rho.length;i++){
+      var zt = z, zb = i<thick.length ? z+thick[i] : Math.max(total*3, z*3, 1000);
+      x.push(rho[i], rho[i]); y.push(zt, zb);
+      z = zb;
+    }
+    return {x:x, y:y.map(function(v){return Math.max(v, top||1);})};
+  }
+  function modelLayout(title, extraY){
+    return baseLayout(title, 'Resistivitas (Ω·m)', 'Kedalaman (m)', true, true,
+      {yaxis:Object.assign({autorange:'reversed'}, extraY||{}), legend:{orientation:'h', x:0, y:-0.12}});
+  }
+  function xVals(freq, mode){ return mode==='freq' ? freq : freq.map(function(f){return 1/f;}); }
+  function xTitle(mode){ return mode==='freq' ? 'Frekuensi (Hz)' : 'Periode (s)'; }
+  function download(name, text){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+    a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},0);
+  }
+
+  // ---------------- Tabs ----------------
+  var tabs = document.querySelectorAll('.tab');
+  function showTab(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab===name ? 'true':'false'); });
+    ['forward','inverse','theory'].forEach(function(n){ $('panel-'+n).hidden = n!==name; });
+    if(location.hash !== '#'+name) history.replaceState(null,'','#'+name);
+    window.dispatchEvent(new Event('resize'));
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showTab(t.dataset.tab); }); });
+
+  // ---------------- Forward ----------------
+  var PRESETS = {
+    paper5:{rho:[250,25,100,10,25], th:[600,1400,4000,4000]},
+    two:{rho:[10,1000], th:[1000]},
+    geo:{rho:[100,5,60,300], th:[300,700,1500]},
+    half:{rho:[100], th:[]}
+  };
+  var layers = [];
+  function setLayers(rho, th){
+    layers = rho.map(function(r,i){ return {rho:r, th: i<th.length ? th[i] : null}; });
+    renderLayers(); updateForward();
+  }
+  function renderLayers(){
+    var tb = $('layerBody'); tb.innerHTML='';
+    layers.forEach(function(L,i){
+      var last = i===layers.length-1;
+      var tr=document.createElement('tr');
+      tr.innerHTML = '<td>'+(i+1)+'</td>'+
+        '<td><input type="number" step="any" min="0" value="'+L.rho+'" data-i="'+i+'" data-k="rho" aria-label="Resistivitas lapisan '+(i+1)+'"></td>'+
+        '<td>'+(last ? '<input type="text" value="∞" disabled aria-label="Half-space">' :
+          '<input type="number" step="any" min="0" value="'+L.th+'" data-i="'+i+'" data-k="th" aria-label="Tebal lapisan '+(i+1)+'">')+'</td>'+
+        '<td>'+(layers.length>1 ? '<button class="x" data-del="'+i+'" title="Hapus lapisan">×</button>' : '')+'</td>';
+      tb.appendChild(tr);
+    });
+  }
+  $('layerBody').addEventListener('input', function(e){
+    var t=e.target; if(!t.dataset.k) return;
+    var v=parseFloat(t.value); if(!(v>0)) return;
+    layers[+t.dataset.i][t.dataset.k]=v; updateForward();
+  });
+  $('layerBody').addEventListener('click', function(e){
+    var d=e.target.dataset.del; if(d==null) return;
+    layers.splice(+d,1);
+    if(layers.length) layers[layers.length-1].th=null;
+    renderLayers(); updateForward();
+  });
+  $('addLayer').addEventListener('click', function(){
+    var last = layers[layers.length-1];
+    if(last.th==null) last.th = 1000;
+    layers.push({rho:last.rho, th:null});
+    renderLayers(); updateForward();
+  });
+  $('preset').addEventListener('change', function(){ var p=PRESETS[this.value]; setLayers(p.rho, p.th); });
+  ['fmin','fmax','fdec','xaxis','csamtOn','txr'].forEach(function(id){ $(id).addEventListener('input', updateForward); $(id).addEventListener('change', updateForward); });
+
+  function currentModel(){
+    return { rho: layers.map(function(l){return l.rho;}), th: layers.slice(0,-1).map(function(l){return l.th;}) };
+  }
+  function freqList(){
+    var fmin=num('fmin'), fmax=num('fmax'), n=Math.round(num('fdec'));
+    if(!(fmin>0 && fmax>0) || fmin===fmax || !(n>=1)) return null;
+    return MT1D.logFreqs(Math.min(fmin,fmax), Math.max(fmin,fmax), Math.min(n,40));
+  }
+  var lastForward = null;
+  function updateForward(){
+    var m=currentModel(), freq=freqList();
+    if(!freq || m.rho.some(function(r){return !(r>0);}) || m.th.some(function(t){return !(t>0);})) return;
+    var r = MT1D.forward(freq, m.rho, m.th);
+    lastForward = {model:m, resp:r};
+    var mode=$('xaxis').value, x=xVals(freq, mode);
+    var near=[];
+    if($('csamtOn').checked){
+      var R=num('txr');
+      near = r.freq.map(function(f,i){ return R < 3*MT1D.skinDepth(r.rhoa[i], f); });
+    }
+    var tr=[{x:x, y:r.rhoa, mode:'lines+markers', name:'ρa', line:{color:C.accent,width:2}, marker:{size:5,color:C.accent}}];
+    var tp=[{x:x, y:r.phase, mode:'lines+markers', name:'φ', line:{color:C.support,width:2}, marker:{size:5,color:C.support}}];
+    if(near.some(Boolean)){
+      var nx=[],nr=[],np=[];
+      near.forEach(function(b,i){ if(b){ nx.push(x[i]); nr.push(r.rhoa[i]); np.push(r.phase[i]); } });
+      tr.push({x:nx,y:nr,mode:'markers',name:'r < 3δ (bukan medan jauh)',marker:{size:9,color:'rgba(0,0,0,0)',line:{color:C.near,width:2}}});
+      tp.push({x:nx,y:np,mode:'markers',name:'r < 3δ (bukan medan jauh)',marker:{size:9,color:'rgba(0,0,0,0)',line:{color:C.near,width:2}}});
+    }
+    Plotly.react('fRho', tr, baseLayout('Resistivitas semu', xTitle(mode), 'ρa (Ω·m)', true, true), PCFG);
+    Plotly.react('fPhase', tp, baseLayout('Fase', xTitle(mode), 'φ (°)', true, false, {yaxis:{range:[0,90], dtick:15}}), PCFG);
+    var s=stepModel(m.rho, m.th);
+    var depthMax = MT1D.skinDepth(Math.min.apply(null,r.rhoa), Math.min.apply(null,freq));
+    Plotly.react('fModel', [{x:s.x, y:s.y, mode:'lines', name:'Model', line:{color:C.text,width:2.5,shape:'linear'}}],
+      modelLayout('Model resistivitas', {range:[Math.log10(Math.max(depthMax*1.5, 10)), 0]}), PCFG);
+    // tabel
+    var h='<table class="out-table"><thead><tr><th>f (Hz)</th><th>T (s)</th><th>ρa (Ω·m)</th><th>φ (°)</th><th>δ (m)</th></tr></thead><tbody>';
+    r.freq.forEach(function(f,i){ h+='<tr'+(near[i]?' style="color:'+C.near+'"':'')+'><td>'+fmt(f)+'</td><td>'+fmt(1/f)+'</td><td>'+fmt(r.rhoa[i],2)+'</td><td>'+fmt(r.phase[i],2)+'</td><td>'+fmt(MT1D.skinDepth(r.rhoa[i],f),0)+'</td></tr>'; });
+    $('fTable').innerHTML = h+'</tbody></table>';
+  }
+  $('dlForward').addEventListener('click', function(){
+    if(!lastForward) return;
+    var r=lastForward.resp, m=lastForward.model;
+    var s='# Model: rho(ohm.m) = '+m.rho.join(' ')+' ; tebal(m) = '+m.th.join(' ')+'\n# freq_Hz,period_s,rhoa_ohm.m,phase_deg\n';
+    r.freq.forEach(function(f,i){ s+=f+','+(1/f)+','+r.rhoa[i]+','+r.phase[i]+'\n'; });
+    download('respons_mt1d.csv', s);
+  });
+
+  // ---------------- Inversi ----------------
+  var trueModel = null;   // model sebenarnya untuk data sintetis
+  var lastInv = null;
+  function dataToText(d, header){
+    var s = (header||'# frekuensi_Hz  rho_a  fase_deg  sd_rho  sd_fase')+'\n';
+    d.freq.forEach(function(f,i){
+      s += f.toPrecision(6)+'\t'+d.rhoa[i].toPrecision(6)+'\t'+d.phase[i].toFixed(3);
+      if(d.rhoaErr && d.phaseErr) s += '\t'+d.rhoaErr[i].toPrecision(4)+'\t'+d.phaseErr[i].toFixed(3);
+      s+='\n';
+    });
+    return s;
+  }
+  $('toInverse').addEventListener('click', function(){
+    if(!lastForward) return;
+    var d = MT1D.addNoise(lastForward.resp, Math.max(0,num('noiseR')||0), Math.max(0,num('noiseP')||0), Math.floor(Math.random()*1e9));
+    trueModel = {rho:lastForward.model.rho.slice(), th:lastForward.model.th.slice()};
+    $('colX').value='freq'; $('phUnit').value='deg';
+    $('dataText').value = dataToText(d, '# Data sintetis dari pemodelan maju (derau '+num('noiseR')+'% / '+num('noiseP')+'°)\n# frekuensi_Hz  rho_a  fase_deg  sd_rho  sd_fase');
+    showTab('inverse'); plotDataOnly();
+  });
+  $('exampleSel').addEventListener('change', function(){
+    var v=this.value; if(!v) return;
+    var p=PRESETS.paper5, freq=MT1D.logFreqs(1e-4,1e3,5), d;
+    if(v==='csamt'){
+      var rho=[50,8,400], th=[150,400];
+      trueModel={rho:rho, th:th};
+      d = MT1D.addNoise(MT1D.forward(MT1D.logFreqs(1,8192,6), rho, th), 3, 0.5, 42);
+      $('colX').value='freq'; $('phUnit').value='mrad';
+      var s='# Contoh CSAMT medan jauh, fase dalam miliradian\n# frekuensi_Hz  rho_a  fase_mrad  sd_rho  sd_fase_mrad\n';
+      d.freq.forEach(function(f,i){ s+=f.toPrecision(6)+'\t'+d.rhoa[i].toPrecision(6)+'\t'+(d.phase[i]*Math.PI/180*1000).toFixed(1)+'\t'+d.rhoaErr[i].toPrecision(4)+'\t'+(d.phaseErr[i]*Math.PI/180*1000).toFixed(1)+'\n'; });
+      $('dataText').value=s;
+    } else {
+      trueModel={rho:p.rho.slice(), th:p.th.slice()};
+      var clean = MT1D.forward(freq, p.rho, p.th);
+      d = v==='noisy' ? MT1D.addNoise(clean, 10, 1, 2016) : clean;
+      $('colX').value='freq'; $('phUnit').value='deg';
+      $('dataText').value = dataToText(d, '# Model 5 lapis: ρ = 250, 25, 100, 10, 25 Ω·m; batas 600, 2000, 6000, 10000 m'+(v==='noisy'?' (derau 10% / 1°)':'')+'\n# frekuensi_Hz  rho_a  fase_deg'+(d.rhoaErr?'  sd_rho  sd_fase':''));
+    }
+    this.value='';
+    plotDataOnly();
+  });
+  $('fileIn').addEventListener('change', function(){
+    var f=this.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var txt=String(rd.result);
+      trueModel=null;
+      try{
+        if(/\.edi$/i.test(f.name) || />\s*FREQ/i.test(txt)){
+          var d=MT1D.parseEDI(txt, $('ediComp').value);
+          $('colX').value='freq'; $('phUnit').value='deg';
+          $('dataText').value = dataToText(d, '# Dari '+f.name+' komponen '+$('ediComp').value.toUpperCase()+'\n# frekuensi_Hz  rho_a  fase_deg'+(d.rhoaErr?'  sd_rho  sd_fase':''));
+        } else {
+          $('dataText').value = txt;
+        }
+        plotDataOnly();
+      }catch(err){ showInfo('<strong>Gagal membaca berkas.</strong> '+err.message, true); }
+    };
+    rd.readAsText(f);
+    this.value='';
+  });
+  $('dataText').addEventListener('input', function(){ trueModel=null; });
+
+  function readData(){
+    var d = MT1D.parseTable($('dataText').value, {x:$('colX').value, phaseUnit:$('phUnit').value});
+    if(d.freq.length < 3) throw new Error('Minimal 3 baris data valid diperlukan (kolom: frekuensi/periode, ρa, fase).');
+    var bad = d.phase.filter(function(p){ return !(p>0 && p<90); }).length;
+    return {d:d, warn: bad ? bad+' titik memiliki fase di luar 0–90°. Periksa satuan fase atau komponen data.' : ''};
+  }
+  function showInfo(html, warn){ $('invInfo').innerHTML = '<div class="info'+(warn?' warn':'')+'">'+html+'</div>'; }
+
+  function plotInv(d, res){
+    var x = d.freq.map(function(f){return 1/f;});
+    var hasE = d.rhoaErr && d.phaseErr;
+    var obsR = {x:x, y:d.rhoa, mode:'markers', name:'Data', marker:{size:7,color:C.support,symbol:'circle-open',line:{width:1.5}}};
+    var obsP = {x:x, y:d.phase, mode:'markers', name:'Data', marker:{size:7,color:C.support,symbol:'circle-open',line:{width:1.5}}};
+    if(hasE){
+      obsR.error_y={type:'data', array:d.rhoaErr, color:C.support, thickness:1, width:2};
+      obsP.error_y={type:'data', array:d.phaseErr, color:C.support, thickness:1, width:2};
+    }
+    var tr=[obsR], tp=[obsP], tm=[];
+    if(res){
+      var xu=res.used.freq.map(function(f){return 1/f;});
+      if(res.used !== res.data){
+        tr.push({x:xu,y:res.used.rhoa,mode:'markers',name:'Data dihaluskan',marker:{size:4,color:C.muted}});
+        tp.push({x:xu,y:res.used.phase,mode:'markers',name:'Data dihaluskan',marker:{size:4,color:C.muted}});
+      }
+      tr.push({x:xu,y:res.calc.rhoa,mode:'lines',name:'Respons model',line:{color:C.accent,width:2}});
+      tp.push({x:xu,y:res.calc.phase,mode:'lines',name:'Respons model',line:{color:C.accent,width:2}});
+      var b=stepModel(res.initial.rho, MT1D.depthToThick(res.initial.depth));
+      tm.push({x:b.x,y:b.y,mode:'lines',name:'Model awal (Bostick)',line:{color:C.muted,width:1.2,dash:'dot'}});
+      if(trueModel){ var t=stepModel(trueModel.rho, trueModel.th); tm.push({x:t.x,y:t.y,mode:'lines',name:'Model sebenarnya',line:{color:'#9A958A',width:2,dash:'dash'}}); }
+      var s=stepModel(res.rho, res.thick);
+      tm.push({x:s.x,y:s.y,mode:'lines',name:'Hasil inversi',line:{color:C.accent,width:2.5}});
+    } else if(trueModel){
+      var t2=stepModel(trueModel.rho, trueModel.th); tm.push({x:t2.x,y:t2.y,mode:'lines',name:'Model sebenarnya',line:{color:'#9A958A',width:2,dash:'dash'}});
+    }
+    Plotly.react('iRho', tr, baseLayout('Resistivitas semu', 'Periode (s)', 'ρa (Ω·m)', true, true), PCFG);
+    Plotly.react('iPhase', tp, baseLayout('Fase', 'Periode (s)', 'φ (°)', true, false, {yaxis:{range:[0,90],dtick:15}}), PCFG);
+    var dmax = res ? res.depth[res.depth.length-1]*2 : Math.sqrt(Math.max.apply(null,d.rhoa)/Math.min.apply(null,d.freq)/(2*Math.PI*MT1D.MU0))*2;
+    var dmin = res ? Math.max(1, res.depth[0]/3) : 1;
+    Plotly.react('iModel', tm.length?tm:[{x:[],y:[],mode:'lines',showlegend:false}], modelLayout('Model resistivitas', {range:[Math.log10(dmax), Math.log10(dmin)]}), PCFG);
+    if(res){
+      var it=res.history.map(function(_,i){return i;});
+      var col=res.history.map(function(h){ return h.stage==='kedalaman'?C.support:(h.stage==='awal'?C.muted:C.accent); });
+      Plotly.react('iRms', [{x:it, y:res.history.map(function(h){return h.rms;}), mode:'lines+markers', name:'RMS', line:{color:C.text,width:1.5}, marker:{size:5,color:col}, showlegend:false}],
+        baseLayout('RMS per iterasi (biru: tahap kedalaman, merah: tahap resistivitas)', 'Iterasi', 'RMS', false, true), PCFG);
+    } else {
+      Plotly.react('iRms', [], baseLayout('RMS per iterasi', 'Iterasi', 'RMS', false, true, {showlegend:false}), PCFG);
+    }
+  }
+  function plotDataOnly(){
+    try{
+      var r=readData(); lastInv=null;
+      showInfo((r.warn?'<strong>Perhatian:</strong> '+r.warn+'<br>':'')+r.d.freq.length+' titik data dimuat. Klik <em>Jalankan inversi</em>.', !!r.warn);
+      plotInv(MT1D.sortData(r.d), null);
+      $('iTable').innerHTML='<div class="empty">Belum ada hasil.</div>';
+    }catch(err){ showInfo(err.message, true); }
+  }
+  $('plotData').addEventListener('click', plotDataOnly);
+  $('runInv').addEventListener('click', function(){
+    var r;
+    try{ r=readData(); }catch(err){ showInfo(err.message, true); return; }
+    var t0=performance.now();
+    var res = MT1D.invert(r.d, {
+      method:$('method').value, update:$('update').value,
+      maxDepthIter:Math.max(0,Math.round(num('maxDepth'))||0),
+      maxRhoIter:Math.max(1,Math.round(num('maxRho'))||1),
+      target:Math.max(0,num('target')||0), smooth:Math.max(0,num('smooth')||0),
+      usePhaseInRms:$('rmsPhase').checked
+    });
+    var ms=performance.now()-t0;
+    lastInv=res;
+    var nIt=res.history.length-1;
+    var html='<strong>'+res.reason+'.</strong>'+
+      '<dl><dt>RMS akhir</dt><dd>'+fmt(res.rms,4)+'</dd>'+
+      '<dt>RMS model awal</dt><dd>'+fmt(res.history[0].rms,4)+'</dd>'+
+      '<dt>Jumlah iterasi</dt><dd>'+nIt+' ('+res.history.filter(function(h){return h.stage==='kedalaman';}).length+' kedalaman, '+res.history.filter(function(h){return h.stage==='resistivitas';}).length+' resistivitas)</dd>'+
+      '<dt>Faktor skala kedalaman</dt><dd>'+fmt(res.depthFactor,3)+'</dd>'+
+      '<dt>Jumlah lapisan</dt><dd>'+res.rho.length+'</dd>'+
+      '<dt>Waktu hitung</dt><dd>'+ms.toFixed(0)+' ms</dd></dl>'+
+      (res.note?'<p style="margin:8px 0 0">'+res.note+'</p>':'')+
+      (r.warn?'<p style="margin:8px 0 0"><strong>Perhatian:</strong> '+r.warn+'</p>':'');
+    showInfo(html, !!r.warn);
+    plotInv(res.data, res);
+    var h='<table class="out-table"><thead><tr><th>Lapisan</th><th>Atas (m)</th><th>Bawah (m)</th><th>ρ (Ω·m)</th></tr></thead><tbody>';
+    var z=0;
+    res.rho.forEach(function(rho,i){
+      var zb = i<res.thick.length ? z+res.thick[i] : null;
+      h+='<tr><td>'+(i+1)+'</td><td>'+fmt(z,1)+'</td><td>'+(zb==null?'∞':fmt(zb,1))+'</td><td>'+fmt(rho,2)+'</td></tr>';
+      if(zb!=null) z=zb;
+    });
+    $('iTable').innerHTML=h+'</tbody></table>';
+  });
+  $('dlModel').addEventListener('click', function(){
+    if(!lastInv) return;
+    var s='# Hasil inversi 1D MT (Bostick-Zohdy), RMS = '+lastInv.rms+'\n# lapisan,atas_m,bawah_m,tebal_m,rho_ohm.m\n', z=0;
+    lastInv.rho.forEach(function(r,i){ var t=i<lastInv.thick.length?lastInv.thick[i]:''; s+=(i+1)+','+z+','+(t===''?'inf':z+t)+','+(t===''?'inf':t)+','+r+'\n'; if(t!=='') z+=t; });
+    download('model_inversi_mt1d.csv', s);
+  });
+  $('dlResp').addEventListener('click', function(){
+    if(!lastInv) return;
+    var d=lastInv.used, c=lastInv.calc;
+    var s='# freq_Hz,period_s,rhoa_data,phase_data_deg,rhoa_model,phase_model_deg\n';
+    d.freq.forEach(function(f,i){ s+=f+','+(1/f)+','+d.rhoa[i]+','+d.phase[i]+','+c.rhoa[i]+','+c.phase[i]+'\n'; });
+    download('respons_inversi_mt1d.csv', s);
+  });
+  $('toForward').addEventListener('click', function(){
+    if(!lastInv) return;
+    var f=lastInv.data.freq;
+    $('fmax').value = +Math.max.apply(null,f).toPrecision(4);
+    $('fmin').value = +Math.min.apply(null,f).toPrecision(4);
+    setLayers(lastInv.rho.map(function(v){return +v.toPrecision(4);}), lastInv.thick.map(function(v){return +v.toPrecision(4);}));
+    showTab('forward');
+  });
+
+  // ---------------- Inisialisasi ----------------
+  setLayers(PRESETS.paper5.rho, PRESETS.paper5.th);
+  $('exampleSel').value='noisy'; $('exampleSel').dispatchEvent(new Event('change'));
+  var h0 = location.hash.replace('#','');
+  showTab(['forward','inverse','theory'].indexOf(h0)>=0 ? h0 : 'forward');
+})();
+</script>
+</body>
+</html>
