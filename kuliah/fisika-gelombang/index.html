@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fisika Gelombang untuk Teknik Mesin UMY — Wiwit Suryanto</title>
+  <meta name="description" content="Bahan kuliah Fisika untuk Program Studi Teknik Mesin UMY: Physics of Waves, dari prinsip fundamental ke aplikasi keteknikan. Empat pertemuan (gelombang mekanik, suara, elektromagnetik, cahaya) dengan derivasi, laboratorium virtual interaktif, skrip MATLAB, studi kasus, dan kuis.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+  <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
+  <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+</head>
+<body>
+  <div class="site">
+    <aside class="identity-rail" aria-label="Profil">
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/wiwit-suryanto-profile.jpg" alt="Foto Wiwit Suryanto" width="900" height="900">
+        <div>
+          <p class="rail-name"><a href="/">Wiwit Suryanto</a></p>
+          <p class="rail-title">Dr.rer.nat., S.Si., M.Si.<br>Geofisika, Seismologi, Vulkanologi</p>
+        </div>
+      </div>
+      <nav class="rail-block" aria-label="Navigasi">
+        <p class="rail-label">Navigasi</p>
+        <ul class="nav-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#teaching" class="active">Teaching</a></li>
+          <li><a href="/#kuliah-umum">Kuliah Umum</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#publications">Publications</a></li>
+        </ul>
+      </nav>
+      <nav class="rail-block" aria-label="Fisika Gelombang">
+        <p class="rail-label">Fisika Gelombang</p>
+        <ul class="nav-list">
+          <li><a href="/kuliah/fisika-gelombang/" class="active" aria-current="page">Ikhtisar kuliah</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-1/">1 · Gelombang mekanik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-2/">2 · Gelombang suara</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-3/">3 · Gelombang elektromagnetik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-4/">4 · Gelombang cahaya</a></li>
+        </ul>
+      </nav>
+      <div class="rail-block">
+        <p class="rail-label">Kontak</p>
+        <ul class="contact-list">
+          <li><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a></li>
+          <li><a href="https://acadstaff.ugm.ac.id/wiwit">Profil UGM</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9lJKKt0AAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="crumb"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/#teaching">Teaching</a> &nbsp;/&nbsp; Fisika Gelombang (Teknik Mesin UMY)</p>
+      <p class="eyebrow">Bahan Kuliah Fisika &middot; Teknik Mesin UMY</p>
+      <h1>Physics of Waves: From Fundamental Principles to Engineering Applications</h1>
+      <p class="lede">Empat pertemuan yang dirancang sebagai satu kesatuan materi fisika gelombang. Setiap pertemuan menghubungkan konsep fundamental fisika, formulasi matematis, simulasi komputasi, dan aplikasi dalam dunia teknik mesin.</p>
+
+      <dl class="meta-grid">
+        <dt>Pengampu</dt><dd>Dr.rer.nat. Ir. Wiwit Suryanto, M.Si. &mdash; FMIPA Universitas Gadjah Mada</dd>
+        <dt>Konteks</dt><dd>Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta</dd>
+        <dt>Peserta</dt><dd>Mahasiswa semester 1 (Fisika Mekanika) dan semester 3 (Fisika Listrik dan Magnet)</dd>
+        <dt>Durasi</dt><dd>Asumsi 100 menit per pertemuan (RPS dan durasi resmi belum tersedia)</dd>
+      </dl>
+
+      <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#desain">Desain pembelajaran</a></li>
+        <li><a href="#pertemuan">Empat pertemuan</a></li>
+        <li><a href="#sintesis">Sintesis: persamaan gelombang universal</a></li>
+        <li><a href="#tugas">Tugas akhir berbasis kasus keteknikan</a></li>
+        <li><a href="#referensi">Referensi perkuliahan</a></li>
+        <li><a href="#riset">Dari riset ke ruang kelas</a></li>
+      </ol></nav>
+
+<section class="block" id="desain">
+<h2>A. Desain pembelajaran</h2>
+<p>Karena peserta berada di semester 1 dan semester 3, pembelajaran tidak langsung dimulai dari persamaan diferensial yang kompleks, tetapi dari fenomena fisika yang dekat dengan kehidupan sehari-hari dan dunia industri.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Pertemuan</th><th>Topik</th><th>Semester</th><th>Aplikasi utama</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="/kuliah/fisika-gelombang/pertemuan-1/">Mechanical Waves</a></td><td>1</td><td>Vibrasi, gelombang elastik, monitoring mesin</td></tr>
+<tr><td>2</td><td><a href="/kuliah/fisika-gelombang/pertemuan-2/">Acoustic Waves</a></td><td>1</td><td>Ultrasonik, NDT, kebisingan, resonansi</td></tr>
+<tr><td>3</td><td><a href="/kuliah/fisika-gelombang/pertemuan-3/">Electromagnetic Waves</a></td><td>3</td><td>Sensor, radar, microwave, energi</td></tr>
+<tr><td>4</td><td><a href="/kuliah/fisika-gelombang/pertemuan-4/">Light Waves</a></td><td>3</td><td>Laser, interferometri, fiber optic sensing</td></tr>
+</tbody></table></div>
+
+<h3>Lima tahapan di setiap pertemuan</h3>
+<div class="stages">
+  <div class="stage"><span class="num">01</span><b>Physical phenomenon</b><span>Mengamati fenomena dan membangun rasa ingin tahu</span></div>
+  <div class="stage"><span class="num">02</span><b>Physical intuition</b><span>Memahami mekanisme fisika yang mendasarinya</span></div>
+  <div class="stage"><span class="num">03</span><b>Mathematical formulation</b><span>Menerjemahkan fenomena ke dalam persamaan</span></div>
+  <div class="stage"><span class="num">04</span><b>Computational experiment</b><span>Menguji konsep melalui simulasi numerik</span></div>
+  <div class="stage"><span class="num">05</span><b>Engineering application</b><span>Menggunakan fisika untuk menyelesaikan persoalan keteknikan</span></div>
+</div>
+
+<h3>Alokasi waktu (100 menit)</h3>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Aktivitas</th><th>Durasi</th></tr></thead>
+<tbody>
+<tr><td>Pertanyaan pemantik</td><td>10 menit</td></tr>
+<tr><td>Konsep dan intuisi fisika</td><td>20 menit</td></tr>
+<tr><td>Formulasi dan derivasi matematis</td><td>25 menit</td></tr>
+<tr><td>Demonstrasi komputasi</td><td>15 menit</td></tr>
+<tr><td>Studi kasus teknik mesin</td><td>20 menit</td></tr>
+<tr><td>Evaluasi pemahaman</td><td>10 menit</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block" id="pertemuan">
+<h2>Empat pertemuan</h2>
+<div class="cards">
+  <a class="card" href="/kuliah/fisika-gelombang/pertemuan-1/"><span class="tag">Pertemuan 1 &middot; Semester 1</span><h4>Gelombang mekanik</h4><p>Mechanical Waves: How Energy Travels Through Matter. Persamaan gelombang dari hukum Newton, gelombang berdiri, dan resonansi mesin.</p></a>
+  <a class="card" href="/kuliah/fisika-gelombang/pertemuan-2/"><span class="tag">Pertemuan 2 &middot; Semester 1</span><h4>Gelombang suara</h4><p>Acoustic Waves: From Sound to Industrial Diagnostics. Tekanan akustik, desibel, impedansi, ultrasonic NDT, efek Doppler.</p></a>
+  <a class="card" href="/kuliah/fisika-gelombang/pertemuan-3/"><span class="tag">Pertemuan 3 &middot; Semester 3</span><h4>Gelombang elektromagnetik</h4><p>Electromagnetic Waves: How Fields Transport Energy. Persamaan Maxwell, vektor Poynting, skin depth, induction heating.</p></a>
+  <a class="card" href="/kuliah/fisika-gelombang/pertemuan-4/"><span class="tag">Pertemuan 4 &middot; Semester 3</span><h4>Gelombang cahaya</h4><p>Light Waves: From Classical Optics to Precision Engineering. Snellius, serat optik, interferensi, difraksi, polarisasi, interferometri laser.</p></a>
+</div>
+<p>Materi mencakup tujuh laboratorium virtual bernomor ditambah beberapa simulasi pendukung, empat skrip demonstrasi MATLAB, derivasi persamaan, studi kasus, kuis, dan rancangan tugas mahasiswa.</p>
+<div class="callout"><p><b>Catatan.</b> Skrip MATLAB belum diuji langsung di MATLAB. Kedalaman derivasi persamaan Maxwell pada Pertemuan 3 perlu disesuaikan dengan penguasaan kalkulus vektor mahasiswa semester 3.</p></div>
+</section>
+
+<section class="block" id="sintesis">
+<h2>B. Sintesis keempat pertemuan</h2>
+<p>Bagian ini adalah inti dari keseluruhan perkuliahan. Mahasiswa perlu melihat bahwa empat topik yang tampak berbeda ternyata diatur oleh hukum fisika yang sama.</p>
+<div class="eq">$$\boxed{\nabla^2\Psi=\frac{1}{c^2}\frac{\partial^2\Psi}{\partial t^2}}$$</div>
+<p class="source-note" style="margin-top:-8px">Universal wave equation: model dasar gelombang linear pada medium homogen tanpa rugi.</p>
+<div class="cards">
+  <div class="card"><span class="tag">Mechanical</span><h4>\(\Psi=u\)</h4><p>Perpindahan partikel. Vibrasi dan elastisitas.</p></div>
+  <div class="card"><span class="tag">Acoustic</span><h4>\(\Psi=p'\)</h4><p>Tekanan akustik. Suara dan ultrasonik.</p></div>
+  <div class="card"><span class="tag">Electromagnetic</span><h4>\(\Psi=E_i,\ B_i\)</h4><p>Medan listrik dan magnet. Radar dan energi.</p></div>
+  <div class="card"><span class="tag">Optical</span><h4>\(\Psi=E_i\)</h4><p>Medan elektromagnetik. Laser dan interferometri.</p></div>
+</div>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Karakteristik</th><th>Mekanik</th><th>Akustik</th><th>Elektromagnetik</th><th>Cahaya</th></tr></thead>
+<tbody>
+<tr><td>Besaran yang berosilasi</td><td>Perpindahan</td><td>Tekanan, densitas</td><td>Medan E dan B</td><td>Medan E dan B</td></tr>
+<tr><td>Membutuhkan medium material</td><td>Ya</td><td>Ya</td><td>Tidak</td><td>Tidak</td></tr>
+<tr><td>Jenis gelombang</td><td>Longitudinal/transversal</td><td>Longitudinal dalam fluida ideal</td><td>Transversal untuk gelombang bidang di ruang hampa</td><td>Transversal untuk gelombang bidang di ruang hampa</td></tr>
+<tr><td>Refleksi, refraksi, interferensi, difraksi</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td></tr>
+<tr><td>Transport energi</td><td>Ya</td><td>Ya</td><td>Ya</td><td>Ya</td></tr>
+</tbody></table></div>
+<p>Kesatuan konsep ini adalah cara berpikir seorang fisikawan sekaligus insinyur: mencari hukum fundamental yang sama di balik fenomena yang terlihat berbeda.</p>
+</section>
+
+<section class="block" id="tugas">
+<h2>C. Tugas akhir berbasis kasus keteknikan</h2>
+<h3>Mini Project: Waves in Mechanical Engineering</h3>
+<p>Mahasiswa memilih satu kasus sesuai semester masing-masing.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Kasus</th><th>Semester</th><th>Topik proyek</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>Analisis resonansi pada sistem mekanik</td></tr>
+<tr><td>2</td><td>1</td><td>Simulasi deteksi cacat material menggunakan ultrasonik</td></tr>
+<tr><td>3</td><td>1</td><td>Analisis spektrum suara mesin</td></tr>
+<tr><td>4</td><td>3</td><td>Analisis skin depth pada induction heating</td></tr>
+<tr><td>5</td><td>3</td><td>Pengukuran ekspansi termal menggunakan interferometri</td></tr>
+<tr><td>6</td><td>3</td><td>Fiber optic sensing untuk monitoring struktur</td></tr>
+</tbody></table></div>
+<p>Format laporan yang disarankan: 3&ndash;5 halaman, dilengkapi simulasi sederhana atau eksperimen, dengan struktur <i>problem statement, physical principles, mathematical formulation, computational experiment, engineering interpretation,</i> dan <i>conclusion</i>.</p>
+<h3>Rubrik penilaian</h3>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Komponen</th><th>Bobot</th></tr></thead>
+<tbody>
+<tr><td>Pemahaman konsep fisika</td><td>25%</td></tr>
+<tr><td>Ketepatan formulasi matematis</td><td>20%</td></tr>
+<tr><td>Simulasi atau eksperimen</td><td>20%</td></tr>
+<tr><td>Interpretasi hasil secara fisika</td><td>20%</td></tr>
+<tr><td>Relevansi aplikasi teknik mesin</td><td>10%</td></tr>
+<tr><td>Kualitas komunikasi ilmiah</td><td>5%</td></tr>
+<tr><th>Total</th><th>100%</th></tr>
+</tbody></table></div>
+</section>
+
+<section class="block" id="referensi">
+<h2>D. Referensi perkuliahan</h2>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Buku</th><th>Kegunaan</th></tr></thead>
+<tbody>
+<tr><td><i>Fundamentals of Physics</i> &mdash; Halliday, Resnick &amp; Walker</td><td>Referensi utama mahasiswa semester 1</td></tr>
+<tr><td><i>University Physics with Modern Physics</i> &mdash; Young &amp; Freedman</td><td>Fisika dasar dan contoh soal</td></tr>
+<tr><td><i>Vibrations and Waves</i> &mdash; A. P. French</td><td>Intuisi fisika gelombang</td></tr>
+<tr><td><i>Mechanical Vibrations</i> &mdash; S. S. Rao</td><td>Aplikasi vibrasi teknik mesin</td></tr>
+<tr><td><i>Fundamentals of Acoustics</i> &mdash; Kinsler et al.</td><td>Gelombang akustik</td></tr>
+<tr><td><i>Introduction to Electrodynamics</i> &mdash; D. J. Griffiths</td><td>Landasan persamaan Maxwell bagi pengampu</td></tr>
+<tr><td><i>Optics</i> &mdash; Eugene Hecht</td><td>Interferensi, difraksi, dan polarisasi</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block" id="riset">
+<h2>E. Dari riset ke ruang kelas</h2>
+<p>Pengalaman riset seismologi, eksplorasi energi, monitoring Gunung Merapi, pemrosesan sinyal, dan <i>Distributed Acoustic Sensing</i> (DAS) dibawa ke dalam kelas. Dengan begitu mahasiswa Teknik Mesin UMY tidak sekadar mendapatkan kuliah fisika dasar, tetapi juga melihat bagaimana seorang peneliti memakai hukum-hukum fisika untuk menyelesaikan persoalan nyata.</p>
+<div class="cards">
+  <div class="card"><span class="tag">Pertemuan 1</span><h4>Gelombang elastik</h4><p>Gelombang elastik dan eksplorasi bawah permukaan.</p></div>
+  <div class="card"><span class="tag">Pertemuan 2</span><h4>Infrasound</h4><p>Infrasound dan monitoring aktivitas gunung api.</p></div>
+  <div class="card"><span class="tag">Pertemuan 3</span><h4>Metode elektromagnetik</h4><p>Metode elektromagnetik untuk eksplorasi energi.</p></div>
+  <div class="card"><span class="tag">Pertemuan 4</span><h4>DAS</h4><p>DAS sebagai integrasi gelombang mekanik dan teknologi optik.</p></div>
+</div>
+<p>Sebagai penutup seluruh rangkaian kuliah, satu pesan untuk mahasiswa:</p>
+<blockquote class="closing">Engineering is not merely about using equations. It is about understanding nature deeply enough to transform physical principles into useful technology.</blockquote>
+</section>
+
+      <nav class="seq-nav" aria-label="Navigasi pertemuan">
+        <span></span>
+        <a class="nx" href="/kuliah/fisika-gelombang/pertemuan-1/"><span class="lbl">Mulai &rarr;</span>Pertemuan 1: Gelombang mekanik</a>
+      </nav>
+
+      <footer class="footer">
+        <p><strong>Wiwit Suryanto</strong><br>Departemen Fisika, FMIPA, Universitas Gadjah Mada &middot; Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta<br><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a> &middot; <a href="/">maswiet.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

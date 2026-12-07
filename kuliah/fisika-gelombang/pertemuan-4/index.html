@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pertemuan 4 · Gelombang Cahaya — Fisika Gelombang Teknik Mesin UMY</title>
+  <meta name="description" content="Light Waves: From Classical Optics to Precision Engineering. Refleksi, refraksi, pemantulan internal total dan serat optik, interferensi, difraksi, polarisasi, dan interferometri laser untuk pengukuran presisi, dengan laboratorium virtual dan skrip MATLAB.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+  <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
+  <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+</head>
+<body>
+  <div class="site">
+    <aside class="identity-rail" aria-label="Profil">
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/wiwit-suryanto-profile.jpg" alt="Foto Wiwit Suryanto" width="900" height="900">
+        <div>
+          <p class="rail-name"><a href="/">Wiwit Suryanto</a></p>
+          <p class="rail-title">Dr.rer.nat., S.Si., M.Si.<br>Geofisika, Seismologi, Vulkanologi</p>
+        </div>
+      </div>
+      <nav class="rail-block" aria-label="Navigasi">
+        <p class="rail-label">Navigasi</p>
+        <ul class="nav-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#teaching" class="active">Teaching</a></li>
+          <li><a href="/#kuliah-umum">Kuliah Umum</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#publications">Publications</a></li>
+        </ul>
+      </nav>
+      <nav class="rail-block" aria-label="Fisika Gelombang">
+        <p class="rail-label">Fisika Gelombang</p>
+        <ul class="nav-list">
+          <li><a href="/kuliah/fisika-gelombang/">Ikhtisar kuliah</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-1/">1 · Gelombang mekanik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-2/">2 · Gelombang suara</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-3/">3 · Gelombang elektromagnetik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-4/" class="active" aria-current="page">4 · Gelombang cahaya</a></li>
+        </ul>
+      </nav>
+      <div class="rail-block">
+        <p class="rail-label">Kontak</p>
+        <ul class="contact-list">
+          <li><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a></li>
+          <li><a href="https://acadstaff.ugm.ac.id/wiwit">Profil UGM</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9lJKKt0AAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="crumb"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/#teaching">Teaching</a> &nbsp;/&nbsp; <a href="/kuliah/fisika-gelombang/">Fisika Gelombang</a> &nbsp;/&nbsp; Pertemuan 4</p>
+      <p class="eyebrow">Pertemuan 4 &middot; Semester 3 &middot; Fisika Listrik dan Magnet</p>
+      <h1>Gelombang Cahaya</h1>
+      <p class="lede">Light Waves: From Classical Optics to Precision Engineering. Cahaya bukan hanya alat untuk melihat: cahaya dapat digunakan sebagai instrumen pengukuran dengan sensitivitas yang sangat tinggi.</p>
+
+      <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#tujuan">Tujuan pembelajaran</a></li>
+        <li><a href="#pembuka">Pertanyaan pembuka</a></li>
+        <li><a href="#hakikat">Hakikat cahaya</a></li>
+        <li><a href="#refraksi">Refleksi dan refraksi</a></li>
+        <li><a href="#tir">Pemantulan internal total dan serat optik</a></li>
+        <li><a href="#interferensi">Interferensi cahaya</a></li>
+        <li><a href="#difraksi">Difraksi dan batas resolusi</a></li>
+        <li><a href="#polarisasi">Polarisasi</a></li>
+        <li><a href="#michelson">Studi kasus: laser interferometry</a></li>
+        <li><a href="#matlab">Demonstrasi MATLAB</a></li>
+        <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
+      </ol></nav>
+
+<section class="block" id="tujuan">
+<h2>1. Tujuan pembelajaran</h2>
+<p>Mahasiswa mampu memahami sifat gelombang cahaya, refleksi, refraksi, interferensi, difraksi, polarisasi, serta penerapannya dalam metrologi dan teknologi sensor modern.</p>
+</section>
+
+<section class="block" id="pembuka">
+<h2>2. Pertanyaan pembuka</h2>
+<div class="callout try"><p><b>Bagaimana seorang insinyur dapat mengukur perubahan panjang suatu komponen mesin yang besarnya jauh lebih kecil daripada diameter rambut manusia?</b></p></div>
+<p>Jawabannya ada pada interferometer Michelson, kalibrasi mesin dengan laser, dan sensor optik presisi lain yang akan kita bangun konsepnya sepanjang pertemuan ini.</p>
+</section>
+
+<section class="block" id="hakikat">
+<h2>3. Hakikat cahaya</h2>
+<p>Cahaya memiliki sifat gelombang dan sifat kuantum. Dalam pertemuan ini, fokus utama adalah pendekatan gelombang klasik. Hubungan fundamental:</p>
+<div class="eq">$$c=f\lambda_0$$</div>
+<p>Dalam medium transparan dengan indeks bias \(n\):</p>
+<div class="eq">$$v=\frac{c}{n},\qquad \lambda=\frac{\lambda_0}{n}$$</div>
+<div class="callout support"><p>Frekuensi cahaya tetap ketika melewati batas dua medium yang diam, tetapi kecepatan dan panjang gelombangnya berubah.</p></div>
+</section>
+
+<section class="block" id="refraksi">
+<h2>4. Refleksi dan refraksi</h2>
+<p>Hukum refleksi: \(\theta_i=\theta_r\). Hukum Snellius:</p>
+<div class="eq">$$\boxed{n_1\sin\theta_1=n_2\sin\theta_2}$$</div>
+<p>Secara fisika gelombang, hukum Snellius muncul karena kontinuitas fase sepanjang batas medium:</p>
+<div class="eq">$$k_1\sin\theta_1=k_2\sin\theta_2$$</div>
+<figure class="lab" data-lab="refract">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 5</span>Refraksi cahaya</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Indeks bias medium 1 <output data-out="n1"></output></span><input type="range" data-in="n1" min="1" max="2.5" step="0.01" value="1"></label>
+      <label><span class="row">Indeks bias medium 2 <output data-out="n2"></output></span><input type="range" data-in="n2" min="1" max="2.5" step="0.01" value="1.5"></label>
+      <label><span class="row">Sudut datang <output data-out="th"></output></span><input type="range" data-in="th" min="0" max="89" step="1" value="45"></label>
+    </div>
+    <canvas role="img" aria-label="Sinar datang, pantul, dan bias pada batas dua medium"></canvas>
+    <div class="readouts">
+      <div><span>Sudut bias</span><strong data-ro="t2"></strong></div>
+      <div><span>Sudut pantul</span><strong data-ro="tr"></strong></div>
+      <div><span>Sudut kritis</span><strong data-ro="tc"></strong></div>
+    </div>
+    <p class="lab-note">Sudut diukur terhadap garis normal. Ketebalan sinar pada gambar tidak merepresentasikan koefisien refleksi sebenarnya. Coba n₁ = 1,50, n₂ = 1,00, lalu naikkan sudut datang melewati sudut kritis.</p>
+  </div>
+</figure>
+</section>
+
+<section class="block" id="tir">
+<h2>5. Pemantulan internal total dan serat optik</h2>
+<p>Apabila cahaya bergerak dari medium berindeks bias tinggi menuju medium berindeks bias lebih rendah, terdapat sudut kritis:</p>
+<div class="eq">$$\boxed{\theta_c=\sin^{-1}\left(\frac{n_2}{n_1}\right)}$$</div>
+<p>Untuk sudut datang lebih besar daripada sudut kritis, terjadi pemantulan internal total. Prinsip ini mendasari transmisi cahaya dalam serat optik: inti (<i>core</i>) berindeks bias sedikit lebih tinggi daripada selubungnya (<i>cladding</i>).</p>
+<p>Dalam aplikasi teknik mesin, serat optik dapat digunakan untuk pengukuran temperatur, regangan, vibrasi, dan monitoring struktur, misalnya sensor <i>Fiber Bragg Grating</i> (FBG) pada roda pendarat pesawat, menara turbin angin, atau kabel jembatan.</p>
+<div class="callout"><p><b>Distributed Acoustic Sensing (DAS).</b> DAS adalah contoh teknologi yang menghubungkan seluruh topik perkuliahan: gelombang mekanik menyebabkan perubahan regangan pada serat, kemudian perubahan tersebut dideteksi melalui respons optik.</p></div>
+</section>
+
+<section class="block" id="interferensi">
+<h2>6. Interferensi cahaya</h2>
+<p>Untuk dua gelombang cahaya koheren dengan intensitas sama dan polarisasi sejajar:</p>
+<div class="eq">$$E_1=E_0\cos(\omega t),\qquad E_2=E_0\cos(\omega t+\Delta\phi)$$</div>
+<p>Hasil superposisi menghasilkan intensitas:</p>
+<div class="eq">$$\boxed{I=4I_0\cos^2\left(\frac{\Delta\phi}{2}\right)},\qquad \Delta\phi=\frac{2\pi\Delta L}{\lambda}$$</div>
+<p>untuk beda lintasan geometris \(\Delta L\) dalam medium homogen dengan panjang gelombang \(\lambda\).</p>
+<ul class="points">
+<li><b>Interferensi konstruktif:</b> \(\Delta L=m\lambda\)</li>
+<li><b>Interferensi destruktif:</b> \(\Delta L=\left(m+\frac12\right)\lambda\)</li>
+</ul>
+<h3>Eksperimen celah ganda Young</h3>
+<p>Untuk sudut kecil, jarak antarfringe:</p>
+<div class="eq">$$\boxed{\Delta y=\frac{\lambda L}{d}}$$</div>
+<figure class="lab" data-lab="slits">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 6</span>Interferensi dan difraksi</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Panjang gelombang <output data-out="lam"></output></span><input type="range" data-in="lam" min="400" max="700" step="1" value="550"></label>
+      <label><span class="row">Jarak antarcelah <output data-out="d"></output></span><input type="range" data-in="d" min="0.08" max="1" step="0.01" value="0.2"></label>
+      <label><span class="row">Jarak layar <output data-out="L"></output></span><input type="range" data-in="L" min="0.5" max="3" step="0.1" value="1"></label>
+    </div>
+    <canvas role="img" aria-label="Pola terang-gelap celah ganda dan grafik intensitasnya"></canvas>
+    <div class="readouts">
+      <div><span>Jarak antarfringe</span><strong data-ro="dy"></strong></div>
+    </div>
+    <p class="lab-note">Model Fraunhofer untuk dua celah identik dengan lebar masing-masing 0,04 mm. Garis putus-putus adalah selubung difraksi celah tunggal.</p>
+  </div>
+</figure>
+</section>
+
+<section class="block" id="difraksi">
+<h2>7. Difraksi dan batas resolusi</h2>
+<p>Difraksi terjadi ketika gelombang melewati bukaan atau penghalang yang ukurannya sebanding dengan panjang gelombang. Untuk celah tunggal dengan lebar \(a\):</p>
+<div class="eq">$$a\sin\theta=m\lambda$$</div>
+<p>dengan \(m=\pm1,\pm2,\ldots\) untuk posisi minimum intensitas. Pada sistem optik dengan bukaan melingkar berdiameter \(D\), kriteria Rayleigh:</p>
+<div class="eq">$$\boxed{\theta_{\min}\approx1{,}22\frac{\lambda}{D}}$$</div>
+<p>Implikasinya, resolusi instrumen optik tidak hanya ditentukan oleh kualitas kamera, tetapi juga oleh panjang gelombang dan ukuran aperture. Konsep ini relevan untuk mikroskopi material, inspeksi permukaan, <i>machine vision</i>, dan sistem pencitraan industri.</p>
+</section>
+
+<section class="block" id="polarisasi">
+<h2>8. Polarisasi</h2>
+<p>Polarisasi menjelaskan orientasi osilasi medan listrik gelombang elektromagnetik. Hukum Malus untuk cahaya yang sudah terpolarisasi linear:</p>
+<div class="eq">$$\boxed{I=I_0\cos^2\theta}$$</div>
+<figure class="lab" data-lab="malus">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Hukum Malus</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Sudut relatif <output data-out="th"></output></span><input type="range" data-in="th" min="0" max="90" step="1" value="45"></label>
+    </div>
+    <canvas role="img" aria-label="Polarisator, analisator, dan grafik intensitas terhadap sudut"></canvas>
+    <div class="readouts"><div><span>Intensitas cahaya yang diteruskan</span><strong data-ro="I"></strong></div></div>
+  </div>
+</figure>
+<p>Salah satu aplikasi yang menarik untuk mahasiswa Teknik Mesin adalah <b>photoelasticity</b>, yaitu visualisasi distribusi tegangan melalui perubahan sifat optik material transparan akibat pembebanan. Di antara dua polarisator, model plastik yang dibebani menampilkan pita warna (<i>isochromatic fringes</i>) yang memetakan konsentrasi tegangan.</p>
+</section>
+
+<section class="block" id="michelson">
+<h2>9. Studi kasus: laser interferometry</h2>
+<p>Interferometer Michelson membagi satu berkas cahaya menjadi dua lintasan, kemudian menggabungkannya kembali. Ketika salah satu cermin bergerak sejauh \(\Delta x\), perubahan lintasan optik di udara secara pendekatan adalah</p>
+<div class="eq">$$\Delta L=2\Delta x,\qquad \Delta\phi=\frac{4\pi\Delta x}{\lambda}$$</div>
+<p>Jika teramati \(N\) fringe:</p>
+<div class="eq">$$\boxed{\Delta x=\frac{N\lambda}{2}}$$</div>
+<figure class="lab" data-lab="michelson">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 7</span>Pengukuran perpindahan presisi</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <div class="ctl">Sumber laser <div class="seg" data-seg="laser"><button type="button" data-v="633" aria-pressed="true">He-Ne 633 nm</button><button type="button" data-v="532" aria-pressed="false">Laser 532 nm</button></div></div>
+      <label><span class="row">Perpindahan cermin <output data-out="dx"></output></span><input type="range" data-in="dx" min="0" max="2000" step="0.5" value="316.5"></label>
+    </div>
+    <canvas role="img" aria-label="Skema interferometer Michelson dan pola cincin interferensi"></canvas>
+    <div class="readouts">
+      <div><span>Intensitas detektor ideal</span><strong data-ro="I"></strong></div>
+      <div><span>Perubahan fase</span><strong data-ro="phi"></strong></div>
+      <div><span>Perubahan jumlah fringe</span><strong data-ro="N"></strong></div>
+      <div><span>Perpindahan per fringe</span><strong data-ro="per"></strong></div>
+    </div>
+    <p class="lab-note">Pola cincin bersifat ilustratif. Intensitas dihitung untuk dua berkas ideal dengan amplitudo sama dan fase awal nol.</p>
+  </div>
+</figure>
+<h3>Contoh soal</h3>
+<p>Laser dengan panjang gelombang 633 nm digunakan untuk mengukur ekspansi termal sebuah batang logam. Selama pemanasan teramati 100 fringe.</p>
+<div class="eq">$$\Delta x=\frac{100\,(633\times10^{-9})}{2}\quad\Rightarrow\quad\boxed{\Delta x=31{,}65\ \mu\mathrm m}$$</div>
+<p>Teknologi ini digunakan dalam kalibrasi CNC, pengukuran ekspansi termal, vibrasi mikro, dan pengukuran deformasi.</p>
+</section>
+
+<section class="block" id="matlab">
+<h2>10. Demonstrasi MATLAB &mdash; Interferensi cahaya</h2>
+<pre class="code"><code>clear; clc; close all;
+
+lambda = 633e-9;
+L = 1;
+d = 0.2e-3;
+a = 0.04e-3;
+
+y = linspace(-0.01,0.01,2000);
+
+beta = pi*a*y/(lambda*L);
+alpha = pi*d*y/(lambda*L);
+
+envelope = ones(size(beta));
+idx = abs(beta)>1e-12;
+
+envelope(idx) = ...
+    (sin(beta(idx))./beta(idx)).^2;
+
+I = envelope.*cos(alpha).^2;
+
+figure
+
+subplot(2,1,1)
+imagesc(y*1000,1:100,repmat(I,100,1))
+colormap hot
+axis xy
+yticks([])
+xlabel('Screen position (mm)')
+title('Double-slit interference pattern')
+
+subplot(2,1,2)
+plot(y*1000,I,'LineWidth',1.5)
+xlabel('Screen position (mm)')
+ylabel('Normalized intensity')
+grid on</code></pre>
+<div class="code-tools"><button type="button" data-copy>Salin kode</button></div>
+</section>
+
+<section class="block" id="evaluasi">
+<h2>11. Evaluasi pemahaman</h2>
+<div class="quiz" data-why="Frekuensi ditentukan oleh sumber dan harus kontinu di batas medium; kecepatan dan panjang gelombang yang berubah.">
+  <p class="q">1. Ketika cahaya masuk dari udara ke kaca, besaran yang tetap adalah ...</p>
+  <div class="opts"><button type="button">Kecepatan</button><button type="button" data-correct>Frekuensi</button><button type="button">Panjang gelombang</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="ΔL = λ/2 memberi Δφ = π, sehingga cos²(π/2) = 0.">
+  <p class="q">2. Jika beda lintasan dua gelombang koheren sefase awal adalah λ/2, terjadi ...</p>
+  <div class="opts"><button type="button" data-correct>Interferensi destruktif</button><button type="button">Interferensi konstruktif</button><button type="button">Tidak ada superposisi</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="Δx = λ/2 = 600/2 = 300 nm, karena lintasan cahaya berubah dua kali perpindahan cermin.">
+  <p class="q">3. Untuk laser 600 nm, satu fringe pada interferometer Michelson menunjukkan perpindahan cermin sebesar ...</p>
+  <div class="opts"><button type="button">600 nm</button><button type="button">1.200 nm</button><button type="button" data-correct>300 nm</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="takehome"><b>Take-home message</b>Sifat gelombang cahaya memungkinkan manusia melakukan pengukuran yang jauh melampaui kemampuan pengamatan langsung mata manusia.</div>
+</section>
+
+      <nav class="seq-nav" aria-label="Navigasi pertemuan">
+        <a href="/kuliah/fisika-gelombang/pertemuan-3/"><span class="lbl">&larr; Sebelumnya</span>Pertemuan 3: Gelombang elektromagnetik</a>
+        <a class="nx" href="/kuliah/fisika-gelombang/#sintesis"><span class="lbl">Penutup &rarr;</span>Sintesis keempat pertemuan</a>
+      </nav>
+
+      <footer class="footer">
+        <p><strong>Wiwit Suryanto</strong><br>Departemen Fisika, FMIPA, Universitas Gadjah Mada &middot; Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta<br><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a> &middot; <a href="/">maswiet.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

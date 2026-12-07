@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pertemuan 1 · Gelombang Mekanik — Fisika Gelombang Teknik Mesin UMY</title>
+  <meta name="description" content="Mechanical Waves: How Energy Travels Through Matter. Osilasi dan propagasi, gelombang transversal dan longitudinal, penurunan persamaan gelombang dari hukum Newton, gelombang berdiri, dan resonansi pada mesin berputar, dengan laboratorium virtual dan skrip MATLAB.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+  <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
+  <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+</head>
+<body>
+  <div class="site">
+    <aside class="identity-rail" aria-label="Profil">
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/wiwit-suryanto-profile.jpg" alt="Foto Wiwit Suryanto" width="900" height="900">
+        <div>
+          <p class="rail-name"><a href="/">Wiwit Suryanto</a></p>
+          <p class="rail-title">Dr.rer.nat., S.Si., M.Si.<br>Geofisika, Seismologi, Vulkanologi</p>
+        </div>
+      </div>
+      <nav class="rail-block" aria-label="Navigasi">
+        <p class="rail-label">Navigasi</p>
+        <ul class="nav-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#teaching" class="active">Teaching</a></li>
+          <li><a href="/#kuliah-umum">Kuliah Umum</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#publications">Publications</a></li>
+        </ul>
+      </nav>
+      <nav class="rail-block" aria-label="Fisika Gelombang">
+        <p class="rail-label">Fisika Gelombang</p>
+        <ul class="nav-list">
+          <li><a href="/kuliah/fisika-gelombang/">Ikhtisar kuliah</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-1/" class="active" aria-current="page">1 · Gelombang mekanik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-2/">2 · Gelombang suara</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-3/">3 · Gelombang elektromagnetik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-4/">4 · Gelombang cahaya</a></li>
+        </ul>
+      </nav>
+      <div class="rail-block">
+        <p class="rail-label">Kontak</p>
+        <ul class="contact-list">
+          <li><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a></li>
+          <li><a href="https://acadstaff.ugm.ac.id/wiwit">Profil UGM</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9lJKKt0AAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="crumb"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/#teaching">Teaching</a> &nbsp;/&nbsp; <a href="/kuliah/fisika-gelombang/">Fisika Gelombang</a> &nbsp;/&nbsp; Pertemuan 1</p>
+      <p class="eyebrow">Pertemuan 1 &middot; Semester 1 &middot; Fisika Mekanika</p>
+      <h1>Gelombang Mekanik</h1>
+      <p class="lede">Mechanical Waves: How Energy Travels Through Matter. Gelombang mekanik lahir dari interaksi dua hal sederhana: inersia dan gaya pemulih.</p>
+
+      <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#tujuan">Tujuan pembelajaran</a></li>
+        <li><a href="#pembuka">Pertanyaan pembuka</a></li>
+        <li><a href="#jenis">Jenis gelombang mekanik</a></li>
+        <li><a href="#formulasi">Formulasi matematis</a></li>
+        <li><a href="#newton">Dari hukum Newton ke persamaan gelombang</a></li>
+        <li><a href="#berdiri">Superposisi dan gelombang berdiri</a></li>
+        <li><a href="#resonansi">Studi kasus: resonansi</a></li>
+        <li><a href="#matlab">Demonstrasi MATLAB</a></li>
+        <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
+      </ol></nav>
+
+<section class="block" id="tujuan">
+<h2>1. Tujuan pembelajaran</h2>
+<p>Mahasiswa diharapkan mampu:</p>
+<ul class="points">
+<li>Membedakan osilasi dan propagasi gelombang.</li>
+<li>Memahami hubungan antara amplitudo, frekuensi, panjang gelombang, dan kecepatan.</li>
+<li>Memahami asal-usul persamaan gelombang.</li>
+<li>Menjelaskan superposisi, interferensi, refleksi, dan gelombang berdiri.</li>
+<li>Menghubungkan gelombang mekanik dengan vibrasi dan kesehatan struktur mesin.</li>
+</ul>
+</section>
+
+<section class="block" id="pembuka">
+<h2>2. Pertanyaan pembuka</h2>
+<p>Bayangkan tali yang digetarkan, gelombang permukaan air, dan mesin yang bergetar.</p>
+<div class="callout try"><p><b>Apabila gelombang bergerak dari satu tempat ke tempat lain, apakah materialnya juga ikut berpindah?</b></p></div>
+<p>Dalam gelombang mekanik linear, partikel medium berosilasi di sekitar posisi keseimbangannya, sedangkan gangguan dan energi merambat melalui medium.</p>
+<p>Analogi sederhana adalah penonton stadion yang melakukan <i>Mexican wave</i>. Orang-orang hanya berdiri dan duduk, tetapi pola gelombangnya bergerak mengelilingi stadion.</p>
+</section>
+
+<section class="block" id="jenis">
+<h2>3. Jenis gelombang mekanik</h2>
+<div class="cards">
+  <div class="card"><h4>Gelombang transversal</h4><p>Arah osilasi tegak lurus terhadap arah rambat.</p></div>
+  <div class="card"><h4>Gelombang longitudinal</h4><p>Arah osilasi sejajar dengan arah rambat, menghasilkan rapatan dan renggangan.</p></div>
+</div>
+<figure class="lab" data-lab="wavetypes">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Transversal dan longitudinal</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <canvas role="img" aria-label="Animasi partikel pada gelombang transversal dan longitudinal"></canvas>
+    <p class="lab-note">Ikuti partikel merah: pada kedua jenis gelombang, partikel hanya berosilasi di sekitar posisi keseimbangannya, sementara pola gelombang bergerak ke kanan.</p>
+  </div>
+</figure>
+<p>Dalam seismologi, gelombang P merupakan gelombang longitudinal, sedangkan gelombang S merupakan gelombang transversal. Prinsip serupa berlaku pada propagasi gelombang elastik dalam komponen mesin.</p>
+</section>
+
+<section class="block" id="formulasi">
+<h2>4. Formulasi matematis</h2>
+<p>Gelombang harmonik yang merambat ke arah sumbu \(x\) positif dapat ditulis sebagai:</p>
+<div class="eq">$$u(x,t)=A\cos(kx-\omega t+\phi)$$</div>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Simbol</th><th>Makna</th><th>Satuan</th></tr></thead>
+<tbody>
+<tr><td>\(A\)</td><td>Amplitudo</td><td>m</td></tr>
+<tr><td>\(k=2\pi/\lambda\)</td><td>Bilangan gelombang</td><td>rad/m</td></tr>
+<tr><td>\(\omega=2\pi f\)</td><td>Frekuensi sudut</td><td>rad/s</td></tr>
+<tr><td>\(\lambda\)</td><td>Panjang gelombang</td><td>m</td></tr>
+<tr><td>\(f\)</td><td>Frekuensi</td><td>Hz</td></tr>
+<tr><td>\(\phi\)</td><td>Fase awal</td><td>rad</td></tr>
+</tbody></table></div>
+<p>Untuk titik dengan fase konstan:</p>
+<div class="eq">$$kx-\omega t=\text{konstan}$$</div>
+<p>Dengan mendiferensialkan terhadap waktu:</p>
+<div class="eq">$$k\frac{dx}{dt}-\omega=0$$</div>
+<p>sehingga diperoleh kecepatan fase:</p>
+<div class="eq">$$\boxed{c=\frac{\omega}{k}=f\lambda}$$</div>
+
+<figure class="lab" data-lab="wave">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 1</span>Parameter gelombang</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <p class="lab-desc">Ubah frekuensi, amplitudo, dan kecepatan rambat untuk mengamati perubahan bentuk gelombang.</p>
+    <div class="lab-controls">
+      <label><span class="row">Amplitudo <output data-out="A"></output></span><input type="range" data-in="A" min="0.2" max="2" step="0.1" value="1.3"></label>
+      <label><span class="row">Frekuensi <output data-out="f"></output></span><input type="range" data-in="f" min="0.5" max="6" step="0.1" value="3"></label>
+      <label><span class="row">Kecepatan rambat <output data-out="c"></output></span><input type="range" data-in="c" min="1" max="12" step="0.5" value="6"></label>
+    </div>
+    <canvas role="img" aria-label="Grafik simpangan gelombang berjalan terhadap posisi"></canvas>
+    <div class="readouts">
+      <div><span>Waktu</span><strong data-ro="t"></strong></div>
+      <div><span>Panjang gelombang</span><strong data-ro="lambda"></strong></div>
+      <div><span>Periode</span><strong data-ro="T"></strong></div>
+    </div>
+    <p class="lab-note">Lingkaran hijau menandai puncak (fase konstan) yang bergerak dengan kecepatan c; titik merah adalah satu partikel medium yang hanya naik-turun.</p>
+  </div>
+</figure>
+<div class="callout try"><p><b>Pertanyaan untuk mahasiswa:</b> apabila frekuensi dinaikkan dua kali lipat sementara medium tetap sama, apakah kecepatan rambat berubah?</p></div>
+</section>
+
+<section class="block" id="newton">
+<h2>5. Dari hukum Newton menuju persamaan gelombang</h2>
+<p>Bagian ini penting agar mahasiswa memahami bahwa persamaan gelombang bukan sekadar rumus yang harus dihafalkan.</p>
+<p>Ambil sebuah elemen tali dengan panjang \(\Delta x\), tegangan tali \(T\), dan massa per satuan panjang \(\mu\). Berdasarkan hukum Newton:</p>
+<div class="eq">$$\sum F_y=ma_y$$</div>
+<p>Untuk simpangan kecil, komponen vertikal gaya tegang pada kedua ujung elemen memberikan:</p>
+<div class="eq">$$T\left[\left.\frac{\partial u}{\partial x}\right|_{x+\Delta x}-\left.\frac{\partial u}{\partial x}\right|_x\right]=\mu\Delta x\frac{\partial^2u}{\partial t^2}$$</div>
+<p>Dalam limit elemen yang sangat kecil:</p>
+<div class="eq">$$T\frac{\partial^2u}{\partial x^2}=\mu\frac{\partial^2u}{\partial t^2}$$</div>
+<p>Maka:</p>
+<div class="eq">$$\boxed{\frac{\partial^2u}{\partial t^2}=c^2\frac{\partial^2u}{\partial x^2}},\qquad c=\sqrt{\frac{T}{\mu}}$$</div>
+<div class="callout support"><p><b>Makna fisik:</b> kelengkungan lokal tali menghasilkan gaya pemulih yang menyebabkan percepatan partikel. Persamaan ini menjadi prototipe persamaan gelombang dalam berbagai bidang fisika.</p></div>
+
+<h3>Generalisasi pada material elastik</h3>
+<p>Untuk batang ramping dalam pendekatan gelombang longitudinal satu dimensi:</p>
+<div class="eq">$$c=\sqrt{\frac{E}{\rho}}$$</div>
+<p>Sedangkan pada medium elastik isotropik tiga dimensi:</p>
+<div class="eq">$$V_P=\sqrt{\frac{K+\frac43G}{\rho}},\qquad V_S=\sqrt{\frac{G}{\rho}}$$</div>
+<p>Mahasiswa Teknik Mesin perlu memahami bahwa modulus elastisitas dan densitas menentukan karakteristik propagasi gelombang dalam material.</p>
+</section>
+
+<section class="block" id="berdiri">
+<h2>6. Superposisi dan gelombang berdiri</h2>
+<p>Jika dua gelombang identik bergerak berlawanan arah:</p>
+<div class="eq">$$u_1=A\sin(kx-\omega t),\qquad u_2=A\sin(kx+\omega t)$$</div>
+<p>maka:</p>
+<div class="eq">$$\boxed{u=2A\sin(kx)\cos(\omega t)}$$</div>
+<p>Persamaan ini menggambarkan gelombang berdiri: bentuk ruang \(\sin(kx)\) tetap, hanya amplitudonya yang berosilasi terhadap waktu.</p>
+
+<figure class="lab" data-lab="standing">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Mode normal gelombang berdiri</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <div class="ctl">Mode <div class="seg" data-seg="n"><button type="button" data-v="1" aria-pressed="false">n = 1</button><button type="button" data-v="2" aria-pressed="true">n = 2</button><button type="button" data-v="3" aria-pressed="false">n = 3</button><button type="button" data-v="4" aria-pressed="false">n = 4</button></div></div>
+      <label><span class="row">Fase waktu <output data-out="phase"></output></span><input type="range" data-in="phase" min="0" max="1" step="0.01" value="0"></label>
+    </div>
+    <canvas role="img" aria-label="Tali terikat di kedua ujung yang bergetar pada mode normal"></canvas>
+    <div class="readouts">
+      <div><span>Panjang gelombang</span><strong data-ro="lambda"></strong></div>
+      <div><span>Frekuensi natural</span><strong data-ro="f"></strong></div>
+    </div>
+    <p class="lab-note">Titik jingga menunjukkan simpul yang tidak mengalami perpindahan.</p>
+  </div>
+</figure>
+<p>Untuk tali yang terikat pada kedua ujungnya:</p>
+<div class="eq">$$f_n=\frac{nc}{2L},\qquad n=1,2,3,\ldots$$</div>
+<p>Konsep mode normal merupakan fondasi untuk mempelajari <i>modal analysis</i> pada struktur dan mesin.</p>
+</section>
+
+<section class="block" id="resonansi">
+<h2>7. Studi kasus teknik mesin: resonansi</h2>
+<p><b>Rotating machinery.</b> Sebuah motor beroperasi pada 3.000 rpm. Salah satu mode natural struktur penyangganya berada pada 50 Hz. Frekuensi rotasi:</p>
+<div class="eq">$$f=\frac{3000}{60}=50\ \text{Hz}$$</div>
+<p>Apabila gaya eksitasi rotasi berkopel dengan mode tersebut, terdapat risiko resonansi. Model osilator teredam dengan gaya eksternal:</p>
+<div class="eq">$$m\ddot{x}+b\dot{x}+kx=F_0\cos(\omega t)$$</div>
+<p>Dengan \(\omega_n=\sqrt{k/m}\) dan rasio redaman \(\zeta=b/(2\sqrt{km})\), amplitudo keadaan tunak relatif terhadap simpangan statik \(F_0/k\) adalah</p>
+<div class="eq">$$\frac{X}{F_0/k}=\frac{1}{\sqrt{\left(1-r^2\right)^2+\left(2\zeta r\right)^2}},\qquad r=\frac{\omega}{\omega_n}$$</div>
+
+<figure class="lab" data-lab="resonance">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Respons amplitudo terhadap frekuensi eksitasi</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Rasio redaman ζ <output data-out="zeta"></output></span><input type="range" data-in="zeta" min="0.02" max="1" step="0.01" value="0.05"></label>
+    </div>
+    <canvas role="img" aria-label="Kurva amplifikasi respons terhadap rasio frekuensi"></canvas>
+    <div class="readouts">
+      <div><span>Amplifikasi puncak</span><strong data-ro="peak"></strong></div>
+      <div><span>Frekuensi puncak (ωₙ = 50 Hz)</span><strong data-ro="fpeak"></strong></div>
+    </div>
+    <p class="lab-note">Peningkatan redaman mengurangi amplifikasi respons di sekitar frekuensi natural.</p>
+  </div>
+</figure>
+<p>Mitigasi teknik meliputi perubahan kekakuan struktur, penambahan redaman, isolasi vibrasi, dan perubahan kecepatan operasi.</p>
+</section>
+
+<section class="block" id="matlab">
+<h2>8. Demonstrasi MATLAB</h2>
+<p>Animasi gelombang berjalan \(u=A\cos(kx-\omega t)\):</p>
+<pre class="code"><code>clear; clc; close all;
+
+A = 1;
+f = 2;
+c = 4;
+
+lambda = c/f;
+k = 2*pi/lambda;
+w = 2*pi*f;
+
+x = linspace(0,10,1000);
+
+figure
+for t = 0:0.02:5
+    u = A*cos(k*x-w*t);
+
+    plot(x,u,'b','LineWidth',2)
+    axis([0 10 -1.5 1.5])
+    xlabel('Position (m)')
+    ylabel('Displacement (m)')
+    title(sprintf('Traveling wave: t = %.2f s',t))
+    grid on
+    drawnow
+end</code></pre>
+<div class="code-tools"><button type="button" data-copy>Salin kode</button></div>
+</section>
+
+<section class="block" id="evaluasi">
+<h2>9. Evaluasi pemahaman</h2>
+<div class="quiz" data-why="Partikel medium hanya berosilasi di sekitar posisi keseimbangan; yang merambat adalah gangguan dan energinya.">
+  <p class="q">1. Apa yang terutama ditransmisikan oleh gelombang mekanik linear?</p>
+  <div class="opts"><button type="button">Massa medium secara keseluruhan</button><button type="button" data-correct>Energi dan gangguan</button><button type="button">Material sumber</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="λ = c/f = 20/5 = 4 m.">
+  <p class="q">2. Jika c = 20 m/s dan f = 5 Hz, berapa panjang gelombangnya?</p>
+  <div class="opts"><button type="button">100 m</button><button type="button">0,25 m</button><button type="button" data-correct>4 m</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="Di dekat frekuensi natural, respons dapat berlipat puluhan kali bila redaman kecil, sehingga tegangan dan kelelahan material meningkat.">
+  <p class="q">3. Mengapa resonansi berbahaya pada mesin?</p>
+  <div class="opts"><button type="button" data-correct>Respons vibrasi dapat teramplifikasi</button><button type="button">Massa mesin bertambah</button><button type="button">Frekuensi selalu menjadi nol</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="takehome"><b>Take-home message</b>Gelombang mekanik merupakan konsekuensi interaksi antara inersia dan gaya pemulih. Memahami gelombang berarti memahami bagaimana material merespons gangguan dan mentransmisikan energi.</div>
+</section>
+
+      <nav class="seq-nav" aria-label="Navigasi pertemuan">
+        <a href="/kuliah/fisika-gelombang/"><span class="lbl">&larr; Ikhtisar</span>Fisika Gelombang</a>
+        <a class="nx" href="/kuliah/fisika-gelombang/pertemuan-2/"><span class="lbl">Berikutnya &rarr;</span>Pertemuan 2: Gelombang suara</a>
+      </nav>
+
+      <footer class="footer">
+        <p><strong>Wiwit Suryanto</strong><br>Departemen Fisika, FMIPA, Universitas Gadjah Mada &middot; Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta<br><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a> &middot; <a href="/">maswiet.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
