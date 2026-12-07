@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pertemuan 2 · Gelombang Suara — Fisika Gelombang Teknik Mesin UMY</title>
+  <meta name="description" content="Acoustic Waves: From Sound to Industrial Diagnostics. Mekanisme suara, penurunan persamaan gelombang akustik, kecepatan suara, desibel, impedansi akustik, ultrasonic NDT, dan efek Doppler, dengan laboratorium virtual dan skrip MATLAB.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+  <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
+  <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+</head>
+<body>
+  <div class="site">
+    <aside class="identity-rail" aria-label="Profil">
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/wiwit-suryanto-profile.jpg" alt="Foto Wiwit Suryanto" width="900" height="900">
+        <div>
+          <p class="rail-name"><a href="/">Wiwit Suryanto</a></p>
+          <p class="rail-title">Dr.rer.nat., S.Si., M.Si.<br>Geofisika, Seismologi, Vulkanologi</p>
+        </div>
+      </div>
+      <nav class="rail-block" aria-label="Navigasi">
+        <p class="rail-label">Navigasi</p>
+        <ul class="nav-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#teaching" class="active">Teaching</a></li>
+          <li><a href="/#kuliah-umum">Kuliah Umum</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#publications">Publications</a></li>
+        </ul>
+      </nav>
+      <nav class="rail-block" aria-label="Fisika Gelombang">
+        <p class="rail-label">Fisika Gelombang</p>
+        <ul class="nav-list">
+          <li><a href="/kuliah/fisika-gelombang/">Ikhtisar kuliah</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-1/">1 · Gelombang mekanik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-2/" class="active" aria-current="page">2 · Gelombang suara</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-3/">3 · Gelombang elektromagnetik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-4/">4 · Gelombang cahaya</a></li>
+        </ul>
+      </nav>
+      <div class="rail-block">
+        <p class="rail-label">Kontak</p>
+        <ul class="contact-list">
+          <li><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a></li>
+          <li><a href="https://acadstaff.ugm.ac.id/wiwit">Profil UGM</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9lJKKt0AAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="crumb"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/#teaching">Teaching</a> &nbsp;/&nbsp; <a href="/kuliah/fisika-gelombang/">Fisika Gelombang</a> &nbsp;/&nbsp; Pertemuan 2</p>
+      <p class="eyebrow">Pertemuan 2 &middot; Semester 1 &middot; Fisika Mekanika</p>
+      <h1>Gelombang Suara</h1>
+      <p class="lede">Acoustic Waves: From Sound to Industrial Diagnostics. Suara bukan hanya sesuatu yang dapat didengar: suara adalah gangguan mekanik yang membawa informasi tentang medium yang dilaluinya.</p>
+
+      <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#tujuan">Tujuan pembelajaran</a></li>
+        <li><a href="#pembuka">Pertanyaan pembuka</a></li>
+        <li><a href="#mekanisme">Mekanisme fisika gelombang suara</a></li>
+        <li><a href="#penurunan">Penurunan persamaan gelombang akustik</a></li>
+        <li><a href="#kecepatan">Kecepatan suara dalam berbagai material</a></li>
+        <li><a href="#spektrum">Spektrum frekuensi akustik</a></li>
+        <li><a href="#intensitas">Intensitas dan tingkat tekanan suara</a></li>
+        <li><a href="#impedansi">Impedansi akustik dan refleksi</a></li>
+        <li><a href="#ndt">Studi kasus: ultrasonic NDT</a></li>
+        <li><a href="#doppler">Efek Doppler</a></li>
+        <li><a href="#matlab">Demonstrasi MATLAB</a></li>
+        <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
+      </ol></nav>
+
+<section class="block" id="tujuan">
+<h2>1. Tujuan pembelajaran</h2>
+<p>Mahasiswa mampu memahami mekanisme propagasi suara, tekanan akustik, intensitas, impedansi akustik, efek Doppler, serta aplikasi ultrasonik untuk inspeksi material dan mesin.</p>
+</section>
+
+<section class="block" id="pembuka">
+<h2>2. Pertanyaan pembuka</h2>
+<div class="callout try"><p><b>Bagaimana seorang insinyur dapat mengetahui adanya retakan di dalam logam tanpa membelah logam tersebut?</b></p></div>
+<p>Suara merupakan gangguan mekanik yang membawa informasi tentang medium yang dilaluinya. Prinsip ini mendasari teknologi ultrasonik, sonar, inspeksi material, diagnosis mesin, hingga seismologi.</p>
+</section>
+
+<section class="block" id="mekanisme">
+<h2>3. Mekanisme fisika gelombang suara</h2>
+<p>Ketika membran pengeras suara bergerak maju, udara di depannya mengalami kompresi. Ketika membran bergerak mundur, udara mengalami ekspansi. Proses berulang ini menghasilkan variasi tekanan dan densitas yang merambat.</p>
+<figure class="lab" data-lab="pressure">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Rapatan, renggangan, dan tekanan akustik</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <canvas role="img" aria-label="Animasi partikel udara di depan pengeras suara dan kurva tekanan terhadap posisi"></canvas>
+    <p class="lab-note">Variasi tekanan akustik terhadap posisi. Rapatan berkaitan dengan kenaikan tekanan, sedangkan renggangan berkaitan dengan penurunan tekanan.</p>
+  </div>
+</figure>
+<p>Tekanan total medium:</p>
+<div class="eq">$$p(x,t)=p_0+p'(x,t)$$</div>
+<p>dengan \(p_0\) tekanan kesetimbangan dan \(p'\) gangguan tekanan akustik.</p>
+</section>
+
+<section class="block" id="penurunan">
+<h2>4. Penurunan persamaan gelombang akustik</h2>
+<p>Untuk fluida homogen, tanpa viskositas, tanpa aliran latar, dan dengan gangguan kecil, terdapat tiga persamaan dasar.</p>
+<p><b>Konservasi massa:</b></p>
+<div class="eq">$$\frac{\partial \rho'}{\partial t}+\rho_0\frac{\partial v}{\partial x}=0$$</div>
+<p><b>Konservasi momentum:</b></p>
+<div class="eq">$$\rho_0\frac{\partial v}{\partial t}=-\frac{\partial p'}{\partial x}$$</div>
+<p><b>Hubungan tekanan dan densitas:</b></p>
+<div class="eq">$$p'=c^2\rho'$$</div>
+<p>Turunkan persamaan massa terhadap \(t\), turunkan persamaan momentum terhadap \(x\), lalu eliminasi \(v\) dan \(\rho'\). Kombinasi ketiganya menghasilkan:</p>
+<div class="eq">$$\boxed{\frac{\partial^2p'}{\partial t^2}=c^2\frac{\partial^2p'}{\partial x^2}}$$</div>
+<div class="callout support"><p>Bentuk matematisnya sama dengan persamaan gelombang mekanik pada <a href="/kuliah/fisika-gelombang/pertemuan-1/#newton">Pertemuan 1</a>. Perbedaannya adalah variabel fisika yang mengalami propagasi.</p></div>
+<p>Kecepatan suara dalam fluida (\(K_s\) adalah modulus bulk adiabatik):</p>
+<div class="eq">$$c=\sqrt{\frac{K_s}{\rho}}$$</div>
+<p>Untuk gas ideal:</p>
+<div class="eq">$$c=\sqrt{\frac{\gamma RT}{M}}$$</div>
+</section>
+
+<section class="block" id="kecepatan">
+<h2>5. Kecepatan suara dalam berbagai material</h2>
+<div class="bars" role="list" aria-label="Kecepatan suara representatif">
+  <div class="bar" role="listitem"><span>Udara (20 °C)</span><span class="track"><span class="fill" style="width:5.4%;display:block"></span></span><span class="v">343 m/s</span></div>
+  <div class="bar" role="listitem"><span>Air</span><span class="track"><span class="fill" style="width:23.4%;display:block"></span></span><span class="v">1.480 m/s</span></div>
+  <div class="bar" role="listitem"><span>Beton</span><span class="track"><span class="fill" style="width:58.5%;display:block"></span></span><span class="v">&asymp; 3.700 m/s</span></div>
+  <div class="bar" role="listitem"><span>Tembaga</span><span class="track"><span class="fill" style="width:75.3%;display:block"></span></span><span class="v">4.760 m/s</span></div>
+  <div class="bar" role="listitem"><span>Kaca</span><span class="track"><span class="fill" style="width:89.2%;display:block"></span></span><span class="v">&asymp; 5.640 m/s</span></div>
+  <div class="bar" role="listitem"><span>Baja</span><span class="track"><span class="fill" style="width:93.4%;display:block"></span></span><span class="v">5.900 m/s</span></div>
+  <div class="bar" role="listitem"><span>Aluminium</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="v">6.320 m/s</span></div>
+</div>
+<p class="source-note">Nilai representatif pada kondisi umum. Kecepatan aktual bergantung pada temperatur, komposisi, dan sifat elastik material. Untuk padatan digunakan kecepatan gelombang longitudinal <i>bulk</i>.</p>
+<div class="callout try"><p><b>Pertanyaan diskusi:</b> mengapa suara dapat merambat lebih cepat dalam baja daripada udara, meskipun baja memiliki densitas yang jauh lebih tinggi?</p></div>
+<p>Jawabannya terletak pada kompetisi antara kekakuan dan inersia. Baja memang sekitar 6.500 kali lebih rapat daripada udara, tetapi kekakuannya jauh lebih besar lagi, sehingga rasio kekakuan terhadap densitas tetap lebih tinggi.</p>
+</section>
+
+<section class="block" id="spektrum">
+<h2>6. Spektrum frekuensi akustik</h2>
+<div class="band" role="img" aria-label="Spektrum akustik: infrasonik di bawah 20 Hz, audible 20 Hz hingga 20 kHz, ultrasonik di atas 20 kHz">
+  <div style="flex:1.3;background:#2F5D62;color:#fff"><b>Infrasonik</b><small>&lt; 20 Hz</small><small>gunung api, struktur besar</small></div>
+  <div style="flex:3;background:#E6DFD2"><b>Audible</b><small>&asymp; 20 Hz &ndash; 20 kHz</small><small>suara mesin, percakapan</small></div>
+  <div style="flex:2.2;background:#8A2D1F;color:#fff"><b>Ultrasonik</b><small>&gt; 20 kHz</small><small>NDT (MHz), flowmeter</small></div>
+</div>
+<div class="band-scale"><span>0,1 Hz</span><span>20 Hz</span><span>20 kHz</span><span>10 MHz</span></div>
+<p class="source-note">Batas pendengaran manusia bersifat perkiraan dan dapat berbeda antarindividu.</p>
+<div class="callout"><p><b>Dari riset pengampu.</b> Monitoring infrasound Gunung Merapi menunjukkan bagaimana gelombang yang tidak terdengar manusia dapat digunakan untuk mendeteksi aktivitas suatu sumber.</p></div>
+</section>
+
+<section class="block" id="intensitas">
+<h2>7. Intensitas dan tingkat tekanan suara</h2>
+<p>Untuk gelombang bidang progresif dalam medium tanpa rugi:</p>
+<div class="eq">$$I=\frac{p_{\mathrm{rms}}^2}{\rho c}$$</div>
+<p>Tingkat tekanan suara:</p>
+<div class="eq">$$L_p=20\log_{10}\left(\frac{p_{\mathrm{rms}}}{p_{\mathrm{ref}}}\right),\qquad p_{\mathrm{ref}}=20\ \mu\mathrm{Pa}\ \text{(udara)}$$</div>
+
+<figure class="lab" data-lab="spl">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 2</span>Kebisingan mesin</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Sound pressure level <output data-out="L"></output></span><input type="range" data-in="L" min="20" max="140" step="1" value="85"></label>
+    </div>
+    <div class="meter" aria-hidden="true"><div class="meter-fill"></div></div>
+    <div class="meter-marks" aria-hidden="true"></div>
+    <div class="readouts">
+      <div><span>Sound pressure level</span><strong data-ro="L"></strong></div>
+      <div><span>Tekanan RMS</span><strong data-ro="p"></strong></div>
+      <div><span>Intensitas relatif terhadap 60 dB</span><strong data-ro="I"></strong></div>
+    </div>
+    <p class="lab-note">Skala desibel bersifat logaritmik. Kenaikan 10 dB berarti intensitas meningkat 10 kali pada impedansi medium yang sama. *85 dB(A) selama 8 jam adalah nilai ambang batas kebisingan yang umum dipakai di Indonesia.</p>
+  </div>
+</figure>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Sumber suara</th><th>Tingkat suara ilustratif</th></tr></thead>
+<tbody>
+<tr><td>Ruangan tenang</td><td>30 dB</td></tr>
+<tr><td>Percakapan normal</td><td>60 dB</td></tr>
+<tr><td>Lalu lintas ramai</td><td>80&ndash;90 dB</td></tr>
+<tr><td>Mesin industri tertentu</td><td>90&ndash;110 dB</td></tr>
+<tr><td>Sirene pada jarak dekat</td><td>120 dB</td></tr>
+</tbody></table></div>
+<p class="source-note">Nilai tersebut bukan hasil pengukuran spesifik. Evaluasi keselamatan kerja memerlukan pengukuran tingkat suara berbobot frekuensi dan durasi paparan.</p>
+</section>
+
+<section class="block" id="impedansi">
+<h2>8. Impedansi akustik dan refleksi</h2>
+<p>Impedansi akustik karakteristik:</p>
+<div class="eq">$$Z=\rho c$$</div>
+<p>Untuk gelombang datang tegak lurus pada batas dua medium, koefisien refleksi tekanan dan intensitas:</p>
+<div class="eq">$$R_p=\frac{Z_2-Z_1}{Z_2+Z_1},\qquad R_I=\left(\frac{Z_2-Z_1}{Z_2+Z_1}\right)^2$$</div>
+<p>Semakin besar kontras impedansi, semakin besar energi yang dipantulkan. Prinsip ini sangat penting dalam inspeksi ultrasonik, desain peredam suara, pencitraan medis, dan eksplorasi seismik.</p>
+
+<figure class="lab" data-lab="reflect">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Eksperimen refleksi akustik</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Impedansi medium 1 <output data-out="z1"></output></span><input type="range" data-in="z1" min="-3.6" max="1.8" step="0.01" value="0.1761"></label>
+      <label><span class="row">Impedansi medium 2 <output data-out="z2"></output></span><input type="range" data-in="z2" min="-3.6" max="1.8" step="0.01" value="1.6628"></label>
+    </div>
+    <div class="seg" style="margin:0 0 12px">
+      <button type="button" data-preset="z1:0.000413">Medium 1 = udara</button><button type="button" data-preset="z1:1.48">Medium 1 = air</button>
+      <button type="button" data-preset="z2:46">Medium 2 = baja</button><button type="button" data-preset="z2:17">Medium 2 = aluminium</button><button type="button" data-preset="z2:0.000413">Medium 2 = udara</button>
+    </div>
+    <canvas role="img" aria-label="Pulsa datang, pantul, dan diteruskan pada batas dua medium"></canvas>
+    <div class="readouts">
+      <div><span>Koefisien refleksi tekanan R<sub>p</sub></span><strong data-ro="Rp"></strong></div>
+      <div><span>Energi dipantulkan R<sub>I</sub></span><strong data-ro="RI"></strong></div>
+      <div><span>Energi diteruskan 1 &minus; R<sub>I</sub></span><strong data-ro="TI"></strong></div>
+    </div>
+    <p class="lab-note">Model gelombang bidang pada batas medium tanpa rugi, dengan datang normal. Slider memakai skala logaritmik; 1 MRayl = 10⁶ kg/(m²·s). Coba baja &rarr; udara: hampir semua energi dipantulkan, inilah alasan retakan berisi udara mudah terdeteksi dan mengapa transduser memerlukan <i>couplant</i>.</p>
+  </div>
+</figure>
+</section>
+
+<section class="block" id="ndt">
+<h2>9. Studi kasus: Ultrasonic Non-Destructive Testing</h2>
+<p>Sebuah transduser mengirimkan pulsa ultrasonik ke dalam baja. Apabila terdapat retakan atau diskontinuitas, sebagian energi dipantulkan kembali. Kedalaman reflektor dihitung melalui waktu tempuh dua arah:</p>
+<div class="eq">$$\boxed{d=\frac{ct}{2}}$$</div>
+<h3>Contoh soal</h3>
+<p>Sebuah pelat baja memiliki kecepatan gelombang longitudinal 5.900 m/s. Pantulan dari cacat terdeteksi setelah 10 mikrodetik.</p>
+<div class="eq">$$d=\frac{5900\,(10\times10^{-6})}{2}\quad\Rightarrow\quad\boxed{d=29{,}5\ \text{mm}}$$</div>
+
+<figure class="lab" data-lab="ascan">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 3</span>Deteksi cacat material</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Ketebalan pelat <output data-out="th"></output></span><input type="range" data-in="th" min="20" max="200" step="1" value="100"></label>
+      <label><span class="row">Kedalaman cacat <output data-out="d"></output></span><input type="range" data-in="d" min="5" max="95" step="1" value="30"></label>
+    </div>
+    <canvas role="img" aria-label="Penampang pelat baja dengan cacat dan sinyal A-scan pulse-echo"></canvas>
+    <div class="readouts">
+      <div><span>Echo cacat</span><strong data-ro="tc"></strong></div>
+      <div><span>Echo dinding belakang</span><strong data-ro="tb"></strong></div>
+    </div>
+    <p class="lab-note">Baja, c = 5.900 m/s, pulsa 2 MHz. Model ideal dengan amplitudo echo ilustratif, bukan simulasi lengkap respons transduser.</p>
+  </div>
+</figure>
+</section>
+
+<section class="block" id="doppler">
+<h2>10. Efek Doppler</h2>
+<p>Untuk sumber suara yang bergerak mendekati pengamat diam:</p>
+<div class="eq">$$f_{\mathrm{obs}}=f_s\frac{c}{c-v_s}$$</div>
+<p>Untuk sumber yang menjauhi pengamat:</p>
+<div class="eq">$$f_{\mathrm{obs}}=f_s\frac{c}{c+v_s}$$</div>
+<figure class="lab" data-lab="doppler">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Muka gelombang dari sumber bergerak</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label><span class="row">Kecepatan sumber <output data-out="vs"></output></span><input type="range" data-in="vs" min="0" max="300" step="1" value="30"></label>
+      <label><span class="row">Frekuensi sumber <output data-out="fs"></output></span><input type="range" data-in="fs" min="100" max="1000" step="10" value="500"></label>
+    </div>
+    <canvas role="img" aria-label="Muka gelombang melingkar dari sumber yang bergerak ke kanan"></canvas>
+    <div class="readouts">
+      <div><span>Pengamat di belakang</span><strong data-ro="back"></strong></div>
+      <div><span>Pengamat di depan</span><strong data-ro="front"></strong></div>
+    </div>
+    <p class="lab-note">c = 343 m/s (udara 20 °C). Jarak antarmuka gelombang pada animasi digambar dengan skala visual.</p>
+  </div>
+</figure>
+<p>Aplikasi teknik mesin meliputi <i>ultrasonic flowmeter</i>, pengukuran kecepatan fluida, dan diagnosis gerakan komponen.</p>
+</section>
+
+<section class="block" id="matlab">
+<h2>11. Demonstrasi MATLAB &mdash; Ultrasonic pulse echo</h2>
+<pre class="code"><code>clear; clc; close all;
+
+c = 5900;
+d_crack = 0.03;
+thickness = 0.10;
+
+fs = 50e6;
+f0 = 2e6;
+t = 0:1/fs:50e-6;
+
+pulse = @(t0) exp(-((t-t0)/0.5e-6).^2) ...
+             .* cos(2*pi*f0*(t-t0));
+
+t_crack = 2*d_crack/c;
+t_back  = 2*thickness/c;
+
+s = pulse(1e-6) ...
+    + 0.5*pulse(1e-6+t_crack) ...
+    + 0.8*pulse(1e-6+t_back);
+
+plot(t*1e6,s,'LineWidth',1.5)
+xlabel('Time (microseconds)')
+ylabel('Amplitude')
+title('Ultrasonic Pulse-Echo Simulation')
+grid on
+
+fprintf('Crack depth = %.2f mm\n', ...
+    c*t_crack/2*1000);</code></pre>
+<div class="code-tools"><button type="button" data-copy>Salin kode</button></div>
+</section>
+
+<section class="block" id="evaluasi">
+<h2>12. Evaluasi pemahaman</h2>
+<div class="quiz" data-why="Suara adalah gangguan mekanik; tanpa partikel medium, tidak ada yang dapat ditekan dan diregangkan.">
+  <p class="q">1. Mengapa suara tidak dapat merambat di ruang hampa?</p>
+  <div class="opts"><button type="button" data-correct>Tidak ada medium untuk mentransmisikan gangguan mekanik</button><button type="button">Tidak ada cahaya</button><button type="button">Tekanannya terlalu tinggi</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="10 log₁₀(100) = 20 dB.">
+  <p class="q">2. Kenaikan intensitas 100 kali menghasilkan kenaikan tingkat intensitas sebesar ...</p>
+  <div class="opts"><button type="button">100 dB</button><button type="button" data-correct>20 dB</button><button type="button">10 dB</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="Waktu yang terukur adalah waktu pergi ke reflektor ditambah waktu kembali ke transduser.">
+  <p class="q">3. Mengapa waktu tempuh pulse-echo harus dibagi dua?</p>
+  <div class="opts"><button type="button">Karena frekuensi berkurang</button><button type="button">Karena amplitudo teredam</button><button type="button" data-correct>Karena gelombang menempuh lintasan pergi dan kembali</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="takehome"><b>Take-home message</b>Gelombang suara tidak hanya membawa energi, tetapi juga informasi tentang struktur internal material, kondisi mesin, dan karakteristik sumber.</div>
+</section>
+
+      <nav class="seq-nav" aria-label="Navigasi pertemuan">
+        <a href="/kuliah/fisika-gelombang/pertemuan-1/"><span class="lbl">&larr; Sebelumnya</span>Pertemuan 1: Gelombang mekanik</a>
+        <a class="nx" href="/kuliah/fisika-gelombang/pertemuan-3/"><span class="lbl">Berikutnya &rarr;</span>Pertemuan 3: Gelombang elektromagnetik</a>
+      </nav>
+
+      <footer class="footer">
+        <p><strong>Wiwit Suryanto</strong><br>Departemen Fisika, FMIPA, Universitas Gadjah Mada &middot; Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta<br><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a> &middot; <a href="/">maswiet.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pertemuan 3 · Gelombang Elektromagnetik — Fisika Gelombang Teknik Mesin UMY</title>
+  <meta name="description" content="Electromagnetic Waves: How Fields Transport Energy. Konsep medan, gaya Lorentz, persamaan Maxwell, penurunan persamaan gelombang elektromagnetik, vektor Poynting, spektrum, skin depth, dan aplikasi keteknikan, dengan laboratorium virtual dan skrip MATLAB.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+  <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
+  <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+</head>
+<body>
+  <div class="site">
+    <aside class="identity-rail" aria-label="Profil">
+      <div class="portrait-wrap">
+        <img class="portrait" src="/assets/wiwit-suryanto-profile.jpg" alt="Foto Wiwit Suryanto" width="900" height="900">
+        <div>
+          <p class="rail-name"><a href="/">Wiwit Suryanto</a></p>
+          <p class="rail-title">Dr.rer.nat., S.Si., M.Si.<br>Geofisika, Seismologi, Vulkanologi</p>
+        </div>
+      </div>
+      <nav class="rail-block" aria-label="Navigasi">
+        <p class="rail-label">Navigasi</p>
+        <ul class="nav-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#teaching" class="active">Teaching</a></li>
+          <li><a href="/#kuliah-umum">Kuliah Umum</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#publications">Publications</a></li>
+        </ul>
+      </nav>
+      <nav class="rail-block" aria-label="Fisika Gelombang">
+        <p class="rail-label">Fisika Gelombang</p>
+        <ul class="nav-list">
+          <li><a href="/kuliah/fisika-gelombang/">Ikhtisar kuliah</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-1/">1 · Gelombang mekanik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-2/">2 · Gelombang suara</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-3/" class="active" aria-current="page">3 · Gelombang elektromagnetik</a></li>
+          <li><a href="/kuliah/fisika-gelombang/pertemuan-4/">4 · Gelombang cahaya</a></li>
+        </ul>
+      </nav>
+      <div class="rail-block">
+        <p class="rail-label">Kontak</p>
+        <ul class="contact-list">
+          <li><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a></li>
+          <li><a href="https://acadstaff.ugm.ac.id/wiwit">Profil UGM</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9lJKKt0AAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="crumb"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/#teaching">Teaching</a> &nbsp;/&nbsp; <a href="/kuliah/fisika-gelombang/">Fisika Gelombang</a> &nbsp;/&nbsp; Pertemuan 3</p>
+      <p class="eyebrow">Pertemuan 3 &middot; Semester 3 &middot; Fisika Listrik dan Magnet</p>
+      <h1>Gelombang Elektromagnetik</h1>
+      <p class="lede">Electromagnetic Waves: How Fields Transport Energy. Medan listrik dan medan magnet yang saling membangkitkan dapat membawa energi melintasi ruang hampa.</p>
+
+      <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#tujuan">Tujuan pembelajaran</a></li>
+        <li><a href="#pembuka">Pertanyaan pembuka</a></li>
+        <li><a href="#medan">Konsep medan</a></li>
+        <li><a href="#maxwell">Empat persamaan Maxwell</a></li>
+        <li><a href="#penurunan">Penurunan persamaan gelombang EM</a></li>
+        <li><a href="#struktur">Struktur gelombang elektromagnetik</a></li>
+        <li><a href="#spektrum">Spektrum elektromagnetik</a></li>
+        <li><a href="#poynting">Transport energi elektromagnetik</a></li>
+        <li><a href="#kasus">Studi kasus teknik mesin</a></li>
+        <li><a href="#skin">Skin depth</a></li>
+        <li><a href="#matlab">Demonstrasi MATLAB</a></li>
+        <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
+      </ol></nav>
+
+<section class="block" id="tujuan">
+<h2>1. Tujuan pembelajaran</h2>
+<p>Mahasiswa mampu memahami hubungan medan listrik dan medan magnet, persamaan Maxwell, propagasi gelombang elektromagnetik, transport energi, spektrum elektromagnetik, serta aplikasi dalam sistem keteknikan.</p>
+</section>
+
+<section class="block" id="pembuka">
+<h2>2. Pertanyaan pembuka</h2>
+<div class="callout try"><p><b>Bagaimana energi Matahari dapat sampai ke Bumi, padahal di antara keduanya sebagian besar merupakan ruang hampa?</b></p></div>
+<p>Berbeda dengan gelombang mekanik, gelombang elektromagnetik tidak memerlukan medium material untuk merambat. Contoh yang dekat dengan industri: radiasi Matahari, pemanas <i>microwave</i> industri, dan sensor level berbasis radar.</p>
+</section>
+
+<section class="block" id="medan">
+<h2>3. Konsep medan</h2>
+<p>Sebelum memahami gelombang elektromagnetik, mahasiswa harus memahami bahwa medan merupakan besaran fisika yang didefinisikan pada setiap titik ruang dan waktu.</p>
+<p>Medan listrik memberikan gaya terhadap muatan:</p>
+<div class="eq">$$\mathbf{F}=q\mathbf{E}$$</div>
+<p>Medan magnet memberikan gaya pada muatan bergerak:</p>
+<div class="eq">$$\mathbf{F}=q\mathbf{v}\times\mathbf{B}$$</div>
+<p>Gabungan keduanya dikenal sebagai gaya Lorentz:</p>
+<div class="eq">$$\boxed{\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})}$$</div>
+</section>
+
+<section class="block" id="maxwell">
+<h2>4. Empat persamaan Maxwell</h2>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Persamaan</th><th>Formulasi diferensial</th><th>Makna fisik</th></tr></thead>
+<tbody>
+<tr><td>Gauss listrik</td><td>\(\nabla\cdot\mathbf E=\dfrac{\rho}{\varepsilon_0}\)</td><td>Muatan merupakan sumber medan listrik</td></tr>
+<tr><td>Gauss magnet</td><td>\(\nabla\cdot\mathbf B=0\)</td><td>Tidak terdapat monopol magnet dalam teori klasik</td></tr>
+<tr><td>Faraday</td><td>\(\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}\)</td><td>Perubahan medan magnet berkaitan dengan medan listrik berpusar</td></tr>
+<tr><td>Ampère&ndash;Maxwell</td><td>\(\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\dfrac{\partial\mathbf E}{\partial t}\)</td><td>Arus dan perubahan medan listrik berkaitan dengan medan magnet berpusar</td></tr>
+</tbody></table></div>
+<p>Hal yang perlu ditekankan: persamaan Maxwell menyatukan listrik, magnet, dan cahaya dalam satu kerangka teori.</p>
+</section>
+
+<section class="block" id="penurunan">
+<h2>5. Penurunan persamaan gelombang elektromagnetik</h2>
+<p>Dalam ruang hampa tanpa muatan dan arus (\(\rho=0,\ \mathbf J=0\)):</p>
+<div class="eq">$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\qquad \nabla\times\mathbf B=\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}$$</div>
+<p>Ambil operasi curl pada persamaan Faraday:</p>
+<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=-\frac{\partial}{\partial t}(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}$$</div>
+<p>Gunakan identitas vektor:</p>
+<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$$</div>
+<p>Karena di ruang bebas muatan \(\nabla\cdot\mathbf E=0\), maka:</p>
+<div class="eq">$$\boxed{\nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}}$$</div>
+<p>Dengan cara serupa:</p>
+<div class="eq">$$\boxed{\nabla^2\mathbf B=\mu_0\varepsilon_0\frac{\partial^2\mathbf B}{\partial t^2}}$$</div>
+<p>Kecepatan propagasi:</p>
+<div class="eq">$$\boxed{c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}}\approx 3\times10^8\ \text{m/s}$$</div>
+<div class="callout support"><p>Inilah salah satu pencapaian terbesar fisika klasik: kecepatan gelombang elektromagnetik yang diprediksi dari konstanta listrik dan magnet sama dengan kecepatan cahaya di ruang hampa.</p></div>
+</section>
+
+<section class="block" id="struktur">
+<h2>6. Struktur gelombang elektromagnetik</h2>
+<p>Untuk gelombang bidang yang merambat ke arah \(x\) positif:</p>
+<div class="eq">$$\mathbf E=E_0\cos(kx-\omega t)\,\hat{\mathbf y},\qquad \mathbf B=B_0\cos(kx-\omega t)\,\hat{\mathbf z}$$</div>
+<p>Di ruang hampa: \(E_0=cB_0\).</p>
+<figure class="lab" data-lab="emwave">
+  <div class="lab-head"><h3><span class="kind">Simulasi</span>Medan listrik dan medan magnet</h3><button class="btn" data-play type="button">Jeda</button></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <div class="ctl checks"><label><input type="checkbox" data-in="E" checked> Medan listrik E</label><label><input type="checkbox" data-in="B" checked> Medan magnet B</label></div>
+      <label><span class="row">Fase waktu <output data-out="phase"></output></span><input type="range" data-in="phase" min="0" max="1" step="0.01" value="0"></label>
+    </div>
+    <canvas role="img" aria-label="Gelombang bidang dengan medan E pada sumbu y dan medan B pada sumbu z"></canvas>
+    <div class="legend"><span><i style="background:#2F6FB0"></i>E (arah y)</span><span><i style="background:#B8501F"></i>B (arah z)</span></div>
+    <p class="lab-note">Medan E, medan B, dan arah propagasi saling tegak lurus, dan keduanya sefase. Amplitudo medan dinormalisasi untuk visualisasi.</p>
+  </div>
+</figure>
+</section>
+
+<section class="block" id="spektrum">
+<h2>7. Spektrum elektromagnetik</h2>
+<div class="band" role="img" aria-label="Spektrum elektromagnetik dari radio hingga gamma">
+  <div style="flex:1;background:#5B4A3F;color:#fff"><b>Radio</b></div>
+  <div style="flex:1;background:#8A2D1F;color:#fff"><b>Microwave</b></div>
+  <div style="flex:1;background:#B8501F;color:#fff"><b>Inframerah</b></div>
+  <div style="flex:1;background:linear-gradient(90deg,#d33,#e93,#ed3,#3b4,#36c,#73c);color:#fff"><b>Tampak</b></div>
+  <div style="flex:1;background:#5A4A9A;color:#fff"><b>UV</b></div>
+  <div style="flex:1;background:#2F5D62;color:#fff"><b>Sinar-X</b></div>
+  <div style="flex:1;background:#1F1F1B;color:#fff"><b>Gamma</b></div>
+</div>
+<div class="band-scale"><span>&larr; panjang gelombang besar, frekuensi rendah</span><span>panjang gelombang kecil, frekuensi tinggi &rarr;</span></div>
+<p class="source-note">Spektrum konseptual, tidak menggunakan skala panjang gelombang yang proporsional.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Spektrum</th><th>Aplikasi keteknikan</th></tr></thead>
+<tbody>
+<tr><td>Radio</td><td>Komunikasi dan telemetri</td></tr>
+<tr><td>Microwave</td><td>Radar, pemanasan dielektrik</td></tr>
+<tr><td>Inframerah</td><td>Thermal imaging, diagnosis panas</td></tr>
+<tr><td>Cahaya tampak</td><td>Machine vision, sensor optik</td></tr>
+<tr><td>Ultraviolet</td><td>Curing material, inspeksi fluoresensi</td></tr>
+<tr><td>Sinar-X</td><td>Radiografi industri</td></tr>
+<tr><td>Gamma</td><td>Inspeksi material tebal dengan radiografi</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block" id="poynting">
+<h2>8. Transport energi elektromagnetik</h2>
+<p>Aliran energi gelombang elektromagnetik dijelaskan oleh vektor Poynting:</p>
+<div class="eq">$$\boxed{\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B}$$</div>
+<p>Untuk gelombang harmonik bidang di ruang hampa, intensitas rata-ratanya:</p>
+<div class="eq">$$I=\frac12c\varepsilon_0E_0^2$$</div>
+<h3>Contoh soal</h3>
+<p>Sebuah gelombang elektromagnetik memiliki amplitudo medan listrik 100 V/m.</p>
+<div class="eq">$$I=\frac12(3\times10^8)(8{,}854\times10^{-12})(100)^2\quad\Rightarrow\quad\boxed{I\approx13{,}3\ \text{W/m}^2}$$</div>
+</section>
+
+<section class="block" id="kasus">
+<h2>9. Studi kasus teknik mesin</h2>
+<div class="cards">
+  <div class="card"><span class="tag">Inframerah</span><h4>Infrared thermography</h4><p>Distribusi temperatur permukaan mesin dapat diperkirakan melalui radiasi inframerah. Aplikasinya untuk mendeteksi <i>overheating</i>, gangguan bearing, dan masalah sistem pendingin.</p></div>
+  <div class="card"><span class="tag">Induksi elektromagnetik</span><h4>Induction heating</h4><p>Medan magnet yang berubah terhadap waktu menginduksi arus eddy pada material konduktif sehingga menghasilkan pemanasan Joule. Ini terutama merupakan aplikasi induksi elektromagnetik medan dekat.</p></div>
+  <div class="card"><span class="tag">Sinar-X</span><h4>Industrial radiography</h4><p>Perbedaan atenuasi sinar-X pada material digunakan untuk mendeteksi porositas, cacat pengelasan, dan diskontinuitas internal.</p></div>
+</div>
+</section>
+
+<section class="block" id="skin">
+<h2>10. Skin depth dan penetrasi medan elektromagnetik</h2>
+<p>Dalam konduktor baik, medan elektromagnetik mengalami atenuasi:</p>
+<div class="eq">$$E(z)=E_0e^{-z/\delta}$$</div>
+<p>Persamaan tersebut menyatakan selubung amplitudo, bukan keseluruhan fase medan. Kedalaman kulit (<i>skin depth</i>):</p>
+<div class="eq">$$\boxed{\delta=\sqrt{\frac{2}{\omega\mu\sigma}}}$$</div>
+<p>dengan \(\sigma\) konduktivitas listrik dan \(\mu=\mu_r\mu_0\) permeabilitas magnetik.</p>
+<figure class="lab" data-lab="skin">
+  <div class="lab-head"><h3><span class="kind">Laboratorium virtual 4</span>Skin effect</h3></div>
+  <div class="lab-body">
+    <div class="lab-controls">
+      <label>Material <select data-in="mat"><option value="cu" selected>Tembaga</option><option value="al">Aluminium</option><option value="ss">Baja tahan karat</option><option value="fe">Baja karbon (ilustratif)</option></select></label>
+      <label><span class="row">Frekuensi <output data-out="f"></output></span><input type="range" data-in="logf" min="1" max="7" step="0.01" value="3.2"></label>
+    </div>
+    <canvas role="img" aria-label="Atenuasi amplitudo medan terhadap kedalaman di dalam konduktor"></canvas>
+    <div class="readouts">
+      <div><span>Skin depth δ</span><strong data-ro="delta"></strong></div>
+      <div><span>Konduktivitas σ</span><strong data-ro="sig"></strong></div>
+      <div><span>Permeabilitas relatif μ<sub>r</sub></span><strong data-ro="mr"></strong></div>
+    </div>
+    <p class="lab-note">Pada kedalaman δ, amplitudo menjadi sekitar 36,8% dari amplitudo permukaan. Parameter baja karbon bersifat ilustratif karena permeabilitasnya dapat bergantung pada frekuensi dan medan. Slider frekuensi berskala logaritmik (10 Hz &ndash; 10 MHz).</p>
+  </div>
+</figure>
+<p>Konsep ini menjelaskan mengapa frekuensi tinggi dapat digunakan untuk pemanasan permukaan (<i>induction hardening</i>) dan inspeksi cacat dekat permukaan (<i>eddy current testing</i>).</p>
+</section>
+
+<section class="block" id="matlab">
+<h2>11. Demonstrasi MATLAB &mdash; Gelombang elektromagnetik</h2>
+<pre class="code"><code>clear; clc; close all;
+
+c = 3e8;
+f = 1e9;
+lambda = c/f;
+
+x = linspace(0,3*lambda,500);
+k = 2*pi/lambda;
+w = 2*pi*f;
+
+figure
+for phase = linspace(0,4*pi,200)
+
+    E = cos(k*x-phase);
+    B = cos(k*x-phase);
+
+    plot3(x,E,zeros(size(x)), ...
+        'b','LineWidth',2)
+    hold on
+
+    plot3(x,zeros(size(x)),B, ...
+        'r','LineWidth',2)
+
+    plot3(x,zeros(size(x)), ...
+        zeros(size(x)),'k--')
+
+    hold off
+    axis([0 max(x) -1.2 1.2 -1.2 1.2])
+    xlabel('Propagation direction (m)')
+    ylabel('Normalized E')
+    zlabel('Normalized B')
+    legend('Electric field','Magnetic field')
+    view(35,25)
+    grid on
+    drawnow
+end</code></pre>
+<div class="code-tools"><button type="button" data-copy>Salin kode</button></div>
+</section>
+
+<section class="block" id="evaluasi">
+<h2>12. Evaluasi pemahaman</h2>
+<div class="quiz" data-why="Medan E dan B yang berubah saling membangkitkan menurut hukum Faraday dan Ampère–Maxwell, tanpa memerlukan partikel medium.">
+  <p class="q">1. Mengapa gelombang elektromagnetik dapat merambat di ruang hampa?</p>
+  <div class="opts"><button type="button" data-correct>Tidak membutuhkan medium material</button><button type="button">Ruang hampa mengandung udara</button><button type="button">Medan magnet tidak berubah</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="E, B, dan arah rambat membentuk tiga sumbu yang saling tegak lurus; arah rambat searah E × B.">
+  <p class="q">2. Pada gelombang bidang di ruang hampa, arah medan E dan B adalah ...</p>
+  <div class="opts"><button type="button">Sejajar</button><button type="button" data-correct>Saling tegak lurus</button><button type="button">Selalu berlawanan</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="quiz" data-why="δ = √(2/ωμσ) ∝ 1/√f: frekuensi naik, skin depth turun.">
+  <p class="q">3. Jika frekuensi meningkat pada konduktor baik dengan μ dan σ tetap, skin depth akan ...</p>
+  <div class="opts"><button type="button">Meningkat</button><button type="button">Tetap</button><button type="button" data-correct>Menurun</button></div>
+  <p class="fb" aria-live="polite"></p>
+</div>
+<div class="takehome"><b>Take-home message</b>Medan listrik dan medan magnet bukan dua fenomena yang berdiri sendiri. Keduanya merupakan bagian dari satu sistem elektromagnetik yang mampu membawa energi dan informasi.</div>
+</section>
+
+      <nav class="seq-nav" aria-label="Navigasi pertemuan">
+        <a href="/kuliah/fisika-gelombang/pertemuan-2/"><span class="lbl">&larr; Sebelumnya</span>Pertemuan 2: Gelombang suara</a>
+        <a class="nx" href="/kuliah/fisika-gelombang/pertemuan-4/"><span class="lbl">Berikutnya &rarr;</span>Pertemuan 4: Gelombang cahaya</a>
+      </nav>
+
+      <footer class="footer">
+        <p><strong>Wiwit Suryanto</strong><br>Departemen Fisika, FMIPA, Universitas Gadjah Mada &middot; Team Teaching Fisika, Program Studi Teknik Mesin, Universitas Muhammadiyah Yogyakarta<br><a href="mailto:ws@ugm.ac.id">ws@ugm.ac.id</a> &middot; <a href="/">maswiet.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
