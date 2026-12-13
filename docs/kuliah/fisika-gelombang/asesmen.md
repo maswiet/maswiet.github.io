@@ -22,6 +22,14 @@ melalui Google Apps Script.
 
 Batas waktu per soal diatur dengan `detik` pada file yang sama.
 
+Bila skrip dibuat langsung di script.google.com (tidak dari dalam Sheet), skrip membuat sendiri
+spreadsheet "Asesmen Fisika Gelombang UMY" di Drive pemilik. Jalankan fungsi `cekPengaturan`
+dari editor untuk melihat alamatnya di *Execution log*, dan jalankan `perbaruiRekap` dari editor
+untuk membuat rekap (menu Asesmen hanya muncul bila skrip terikat ke Sheet).
+
+Setiap kali `Code.gs` diubah, buka **Deploy → Manage deployments → ikon pensil → Version: New
+version → Deploy** agar URL tetap sama.
+
 ## Membaca hasil
 
 - Lembar **Jawaban**: satu baris per mahasiswa per soal, hanya jawaban pertama. Kolomnya:

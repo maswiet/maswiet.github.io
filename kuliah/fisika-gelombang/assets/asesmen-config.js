@@ -4,6 +4,6 @@
               tersimpan di perangkat mahasiswa). Panduan: docs/kuliah/fisika-gelombang/asesmen.md
    detik    : batas waktu menjawab setiap soal. */
 window.FG_ASESMEN = {
-  endpoint: 'https://script.google.com/macros/s/AKfycbzXbUSHDaGa31g8FkIpWbf7hUBJyGz79Ez8bypFV4xAk2mUCHMZX7PAa22jqk6xiQV-Ow/exec',
+  endpoint: 'https://script.google.com/macros/s/AKfycbwz8A5Ea0KsVw3eFXwJoQ1bRLowL9hCbSLRkb796s0Um-7fbSCohGJBbKogLkpOItMW-A/exec',
   detik: 10
 };

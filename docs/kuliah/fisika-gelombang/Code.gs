@@ -52,6 +52,7 @@ function doPost(e) {
 
 /** Menu untuk membuat lembar Rekap (skor per mahasiswa per pertemuan). */
 function onOpen() {
+  // Hanya berlaku bila skrip terikat ke Sheet. Untuk skrip mandiri, jalankan perbaruiRekap dari editor.
   SpreadsheetApp.getUi().createMenu('Asesmen').addItem('Perbarui rekap', 'perbaruiRekap').addToUi();
 }
 
@@ -65,7 +66,7 @@ function perbaruiRekap() {
     const m = map[k] || (map[k] = { p: r[2], nim: r[3], nama: r[4], kelas: r[5], n: 0, benar: 0, lewat: 0, tab: 0 });
     m.n++; if (r[12] === true) m.benar++; if (r[8] === 'terlewat') m.lewat++; m.tab += Number(r[14]) || 0;
   });
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = spreadsheet_();
   const rk = ss.getSheetByName(SHEET_REKAP) || ss.insertSheet(SHEET_REKAP);
   rk.clearContents();
   const out = [['Pertemuan', 'NIM', 'Nama', 'Kelas', 'Soal tercatat', 'Benar', 'Salah', 'Terlewat', 'Skor (0-100)', 'Total keluar tab']];
@@ -78,17 +79,35 @@ function perbaruiRekap() {
 }
 
 /**
- * Jalankan sekali dari editor (pilih cekPengaturan lalu Run) untuk memberi izin
- * dan memastikan skrip terhubung ke Google Sheet. Hasilnya terlihat di Execution log.
+ * Jalankan sekali dari editor (pilih cekPengaturan lalu Run) untuk memberi izin.
+ * Execution log menampilkan alamat Google Sheet tempat jawaban disimpan.
  */
 function cekPengaturan() {
   const sh = sheet_();
-  Logger.log('OK: terhubung ke "' + sh.getParent().getName() + '", lembar "' + sh.getName() + '".');
+  Logger.log('OK: jawaban disimpan di "' + sh.getParent().getName() + '": ' + sh.getParent().getUrl());
+}
+
+/**
+ * Spreadsheet tujuan:
+ *  - jika skrip dibuat dari Extensions > Apps Script di dalam Sheet, memakai Sheet itu;
+ *  - jika skrip berdiri sendiri, memakai spreadsheet yang ID-nya tersimpan di Script Properties
+ *    (SHEET_ID), atau membuat spreadsheet baru "Asesmen Fisika Gelombang UMY" di Drive pemilik.
+ */
+function spreadsheet_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (e) { /* terhapus atau tidak dapat dibuka: buat baru */ }
+  }
+  const ss = SpreadsheetApp.create('Asesmen Fisika Gelombang UMY');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
 }
 
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error('Skrip tidak terhubung ke Google Sheet. Buat skrip dari menu Extensions > Apps Script di dalam Sheet.');
+  const ss = spreadsheet_();
   const sh = ss.getSheetByName(SHEET_JAWABAN) || ss.insertSheet(SHEET_JAWABAN);
   if (sh.getLastRow() === 0) { sh.appendRow(HEADER); sh.setFrozenRows(1); }
   return sh;
