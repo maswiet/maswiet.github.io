@@ -632,7 +632,7 @@
       var f = LABS[el.getAttribute('data-lab')];
       if (f) { try { f(el); } catch (e) { if (window.console) console.error(e); } }
     });
-    $$(document, '.quiz').forEach(initQuiz);
+    $$(document, '.quiz').filter(function (q) { return !q.closest('.assess'); }).forEach(initQuiz);
     $$(document, '[data-copy]').forEach(initCopy);
     var rt; window.addEventListener('resize', function () {
       clearTimeout(rt); rt = setTimeout(function () { $$(document, '[data-lab]').forEach(function (el) { if (el._draw) el._draw(); }); }, 120);
