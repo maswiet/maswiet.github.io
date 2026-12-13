@@ -44,7 +44,7 @@ function doPost(e) {
     if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADER.length).setValues(rows);
     return ContentService.createTextOutput('ok ' + rows.length);
   } catch (err) {
-    return ContentService.createTextOutput('error');
+    return ContentService.createTextOutput('error: ' + (err && err.message ? err.message : err));
   } finally {
     lock.releaseLock();
   }
@@ -77,8 +77,18 @@ function perbaruiRekap() {
   rk.setFrozenRows(1);
 }
 
+/**
+ * Jalankan sekali dari editor (pilih cekPengaturan lalu Run) untuk memberi izin
+ * dan memastikan skrip terhubung ke Google Sheet. Hasilnya terlihat di Execution log.
+ */
+function cekPengaturan() {
+  const sh = sheet_();
+  Logger.log('OK: terhubung ke "' + sh.getParent().getName() + '", lembar "' + sh.getName() + '".');
+}
+
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Skrip tidak terhubung ke Google Sheet. Buat skrip dari menu Extensions > Apps Script di dalam Sheet.');
   const sh = ss.getSheetByName(SHEET_JAWABAN) || ss.insertSheet(SHEET_JAWABAN);
   if (sh.getLastRow() === 0) { sh.appendRow(HEADER); sh.setFrozenRows(1); }
   return sh;
