@@ -15,6 +15,8 @@
     onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
   <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
   <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen-config.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen.js"></script>
 </head>
 <body>
   <div class="site">
@@ -263,20 +265,22 @@ end</code></pre>
 
 <section class="block" id="evaluasi">
 <h2>12. Evaluasi pemahaman</h2>
-<div class="quiz" data-why="Medan E dan B yang berubah saling membangkitkan menurut hukum Faraday dan Ampère–Maxwell, tanpa memerlukan partikel medium.">
-  <p class="q">1. Mengapa gelombang elektromagnetik dapat merambat di ruang hampa?</p>
-  <div class="opts"><button type="button" data-correct>Tidak membutuhkan medium material</button><button type="button">Ruang hampa mengandung udara</button><button type="button">Medan magnet tidak berubah</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="E, B, dan arah rambat membentuk tiga sumbu yang saling tegak lurus; arah rambat searah E × B.">
-  <p class="q">2. Pada gelombang bidang di ruang hampa, arah medan E dan B adalah ...</p>
-  <div class="opts"><button type="button">Sejajar</button><button type="button" data-correct>Saling tegak lurus</button><button type="button">Selalu berlawanan</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="δ = √(2/ωμσ) ∝ 1/√f: frekuensi naik, skin depth turun.">
-  <p class="q">3. Jika frekuensi meningkat pada konduktor baik dengan μ dan σ tetap, skin depth akan ...</p>
-  <div class="opts"><button type="button">Meningkat</button><button type="button">Tetap</button><button type="button" data-correct>Menurun</button></div>
-  <p class="fb" aria-live="polite"></p>
+<p>Asesmen formatif berisi 15 soal pilihan ganda yang ditampilkan satu per satu. Setiap soal harus dijawab dalam waktu singkat; jawaban pertama langsung dikunci, dan soal yang tidak dijawab sampai waktu habis dianggap <b>terlewat</b>.</p>
+<div class="assess" data-pertemuan="3">
+  <form class="assess-id" autocomplete="on">
+    <p class="assess-id-title">Identitas mahasiswa</p>
+    <div class="assess-fields">
+      <label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>
+      <label>NIM<input name="nim" required maxlength="30" inputmode="numeric"></label>
+      <label>Kelas<input name="kelas" maxlength="30" placeholder="mis. A"></label>
+    </div>
+    <button type="submit" class="btn-primary">Simpan identitas</button>
+    <p class="assess-privacy">Nama, NIM, kelas, dan jawaban pertama untuk setiap soal dikirim ke pengampu untuk keperluan perkuliahan.</p>
+  </form>
+  <div class="assess-who" hidden><span></span> <button type="button" class="linkish" data-ganti>Ganti identitas</button></div>
+  <div class="assess-stage" aria-live="polite"></div>
+  <script type="application/octet-stream" class="assess-data">W3siaWQiOiAicDMtcTAxIiwgInEiOiAiTWVuZ2FwYSBnZWxvbWJhbmcgZWxla3Ryb21hZ25ldGlrIGRhcGF0IG1lcmFtYmF0IGRpIHJ1YW5nIGhhbXBhPyIsICJvIjogWyJUaWRhayBtZW1idXR1aGthbiBtZWRpdW0gbWF0ZXJpYWwiLCAiTWVkYW4gbWFnbmV0IHRpZGFrIGJlcnViYWgiLCAiUnVhbmcgaGFtcGEgbWVuZ2FuZHVuZyB1ZGFyYSJdLCAiayI6ICJBIiwgInciOiAiTWVkYW4gRSBkYW4gQiB5YW5nIGJlcnViYWggc2FsaW5nIG1lbWJhbmdraXRrYW4gbWVudXJ1dCBodWt1bSBGYXJhZGF5IGRhbiBBbXDDqHJl4oCTTWF4d2VsbC4ifSwgeyJpZCI6ICJwMy1xMDIiLCAicSI6ICJHYXlhIHRvdGFsIHBhZGEgbXVhdGFuIHEgeWFuZyBiZXJnZXJhayBkZW5nYW4ga2VjZXBhdGFuIHYgZGkgZGFsYW0gbWVkYW4gRSBkYW4gQiBhZGFsYWggLi4uIiwgIm8iOiBbIkYgPSBxKEUg4oiSIEIpIiwgIkYgPSBxKEUgKyB2IMOXIEIpIiwgIkYgPSBxRcK3QiJdLCAiayI6ICJCIiwgInciOiAiSXR1bGFoIGdheWEgTG9yZW50ei4ifSwgeyJpZCI6ICJwMy1xMDMiLCAicSI6ICJQZXJzYW1hYW4gTWF4d2VsbCB5YW5nIG1lbnlhdGFrYW4gdGlkYWsgYWRhIG1vbm9wb2wgbWFnbmV0IGFkYWxhaCAuLi4iLCAibyI6IFsi4oiHwrdFID0gz4EvzrXigoAiLCAi4oiHwrdCID0gMCIsICLiiIfDl0UgPSDiiJLiiIJCL+KIgnQiXSwgImsiOiAiQiIsICJ3IjogIkh1a3VtIEdhdXNzIHVudHVrIG1hZ25ldDogZ2FyaXMgbWVkYW4gbWFnbmV0IHNlbGFsdSB0ZXJ0dXR1cC4ifSwgeyJpZCI6ICJwMy1xMDQiLCAicSI6ICJQcmluc2lwIGluZHVjdGlvbiBoZWF0aW5nIGRhbiBnZW5lcmF0b3IgbGlzdHJpayBiZXJ0dW1wdSB0ZXJ1dGFtYSBwYWRhIC4uLiIsICJvIjogWyJIdWt1bSBHYXVzcyBsaXN0cmlrIiwgIkh1a3VtIFNuZWxsaXVzIiwgIkh1a3VtIEZhcmFkYXk6IHBlcnViYWhhbiBCIG1lbmltYnVsa2FuIG1lZGFuIGxpc3RyaWsgYmVycHVzYXIiXSwgImsiOiAiQyIsICJ3IjogIk1lZGFuIG1hZ25ldCBib2xhay1iYWxpayBtZW5naW5kdWtzaSBtZWRhbiBsaXN0cmlrIGRhbiBhcnVzIGVkZHkgZGkgZGFsYW0ga29uZHVrdG9yLiJ9LCB7ImlkIjogInAzLXEwNSIsICJxIjogIkFwYSBtYWtuYSBoYXNpbCBjID0gMS/iiJoozrzigoDOteKCgCk/IiwgIm8iOiBbIktlY2VwYXRhbiBjYWhheWEgZGFwYXQgZGlwcmVkaWtzaSBkYXJpIGtvbnN0YW50YSBsaXN0cmlrIGRhbiBtYWduZXQiLCAiTWVkYW4gbGlzdHJpayBsZWJpaCBjZXBhdCBkYXJpcGFkYSBtZWRhbiBtYWduZXQiLCAiQ2FoYXlhIG1lbWJ1dHVoa2FuIG1lZGl1bSBldGVyIl0sICJrIjogIkEiLCAidyI6ICJLZWNlcGF0YW4gZ2Vsb21iYW5nIEVNIGhhc2lsIHRlb3JpIHNhbWEgZGVuZ2FuIGtlY2VwYXRhbiBjYWhheWEgeWFuZyB0ZXJ1a3VyOiBjYWhheWEgYWRhbGFoIGdlbG9tYmFuZyBFTS4ifSwgeyJpZCI6ICJwMy1xMDYiLCAicSI6ICJQYWRhIGdlbG9tYmFuZyBiaWRhbmcgZGkgcnVhbmcgaGFtcGEsIGFyYWggbWVkYW4gRSBkYW4gQiBhZGFsYWggLi4uIiwgIm8iOiBbIlNhbGluZyB0ZWdhayBsdXJ1cyIsICJTZWxhbHUgYmVybGF3YW5hbiIsICJTZWphamFyIl0sICJrIjogIkEiLCAidyI6ICJFLCBCLCBkYW4gYXJhaCByYW1iYXQgbWVtYmVudHVrIHRpZ2Egc3VtYnUgeWFuZyBzYWxpbmcgdGVnYWsgbHVydXM7IGFyYWggcmFtYmF0IHNlYXJhaCBFIMOXIEIuIn0sIHsiaWQiOiAicDMtcTA3IiwgInEiOiAiR2Vsb21iYW5nIGJpZGFuZyBkaSBydWFuZyBoYW1wYSBtZW1pbGlraSBF4oKAID0gMzAwIFYvbS4gQmVzYXIgQuKCgCBhZGFsYWggLi4uIiwgIm8iOiBbIjMwMCBUIiwgIjEgzrxUIiwgIjkgw5cgMTDCueKBsCBUIl0sICJrIjogIkIiLCAidyI6ICJC4oKAID0gReKCgC9jID0gMzAwIC8gKDPDlzEw4oG4KSA9IDEw4oG74oG2IFQgPSAxIM68VC4ifSwgeyJpZCI6ICJwMy1xMDgiLCAicSI6ICJBcmFoIGRhbiBiZXNhciBhbGlyYW4gZW5lcmdpIGdlbG9tYmFuZyBlbGVrdHJvbWFnbmV0aWsgZGlueWF0YWthbiBvbGVoIC4uLiIsICJvIjogWyJHYXlhIExvcmVudHoiLCAiSHVrdW0gR2F1c3MgbWFnbmV0IiwgIlZla3RvciBQb3ludGluZyBTID0gKDEvzrzigoApIEUgw5cgQiJdLCAiayI6ICJDIiwgInciOiAiVmVrdG9yIFBveW50aW5nIG1lbnVuanVrIGtlIGFyYWggcmFtYmF0IGRhbiBiZXNhcm55YSBhZGFsYWggZmx1a3MgZGF5YS4ifSwgeyJpZCI6ICJwMy1xMDkiLCAicSI6ICJBbXBsaXR1ZG8gbWVkYW4gbGlzdHJpayBF4oKAIGRpamFkaWthbiBkdWEga2FsaS4gSW50ZW5zaXRhcyBnZWxvbWJhbmcgbWVuamFkaSAuLi4iLCAibyI6IFsiMiBrYWxpIiwgIjQga2FsaSIsICJUZXRhcCJdLCAiayI6ICJCIiwgInciOiAiSSA9IMK9Y8614oKAReKCgMKyLCBzZWhpbmdnYSBpbnRlbnNpdGFzIHNlYmFuZGluZyBkZW5nYW4ga3VhZHJhdCBhbXBsaXR1ZG8uIn0sIHsiaWQiOiAicDMtcTEwIiwgInEiOiAiT3ZlbiBtaWNyb3dhdmUgYmVrZXJqYSBwYWRhIDIsNDUgR0h6LiBQYW5qYW5nIGdlbG9tYmFuZ255YSBkaSB1ZGFyYSBtZW5kZWthdGkgLi4uIiwgIm8iOiBbIjEsMiBtbSIsICIxMiBjbSIsICIxMiBtIl0sICJrIjogIkIiLCAidyI6ICLOuyA9IGMvZiA9IDPDlzEw4oG4IC8gMiw0NcOXMTDigbkg4omIIDAsMTIyIG0uIn0sIHsiaWQiOiAicDMtcTExIiwgInEiOiAiVGhlcm1hbCBpbWFnaW5nIHVudHVrIG1lbmRldGVrc2kgYmVhcmluZyB5YW5nIHRlcmxhbHUgcGFuYXMgbWVtYW5mYWF0a2FuIHJhZGlhc2kgLi4uIiwgIm8iOiBbIlVsdHJhdmlvbGV0IiwgIkluZnJhbWVyYWgiLCAiU2luYXItWCJdLCAiayI6ICJCIiwgInciOiAiQmVuZGEgcGFkYSBzdWh1IG9wZXJhc2kgbWVzaW4gbWVtYW5jYXJrYW4gcmFkaWFzaSB0ZXJ1dGFtYSBkaSBpbmZyYW1lcmFoLiJ9LCB7ImlkIjogInAzLXExMiIsICJxIjogIlJhZGlvZ3JhZmkgaW5kdXN0cmkgbWVuZGV0ZWtzaSBwb3Jvc2l0YXMgcGFkYSBzYW1idW5nYW4gbGFzIGRlbmdhbiBtZW1hbmZhYXRrYW4gLi4uIiwgIm8iOiBbIkVmZWsgRG9wcGxlciIsICJQZW1hbnR1bGFuIGdlbG9tYmFuZyByYWRpbyIsICJQZXJiZWRhYW4gYXRlbnVhc2kgc2luYXItWCBkaSBkYWxhbSBtYXRlcmlhbCJdLCAiayI6ICJDIiwgInciOiAiUm9uZ2dhIGF0YXUgcG9yb3NpdGFzIG1lbG9sb3NrYW4gbGViaWggYmFueWFrIHNpbmFyLVggc2VoaW5nZ2EgdGFtcGFrIGJlcmJlZGEgcGFkYSBmaWxtIGF0YXUgZGV0ZWt0b3IuIn0sIHsiaWQiOiAicDMtcTEzIiwgInEiOiAiUGFkYSBrZWRhbGFtYW4geiA9IM60IGRpIGRhbGFtIGtvbmR1a3RvciwgYW1wbGl0dWRvIG1lZGFuIG1lbmphZGkgc2VraXRhciAuLi4gZGFyaSBuaWxhaSBkaSBwZXJtdWthYW4uIiwgIm8iOiBbIjM3JSIsICIxMCUiLCAiNTAlIl0sICJrIjogIkEiLCAidyI6ICJl4oG7wrkg4omIIDAsMzY4LCBzZWtpdGFyIDM3JS4ifSwgeyJpZCI6ICJwMy1xMTQiLCAicSI6ICJKaWthIGZyZWt1ZW5zaSBtZW5pbmdrYXQgcGFkYSBrb25kdWt0b3IgYmFpayBkZW5nYW4gzrwgZGFuIM+DIHRldGFwLCBza2luIGRlcHRoIGFrYW4gLi4uIiwgIm8iOiBbIk1lbmluZ2thdCIsICJUZXRhcCIsICJNZW51cnVuIl0sICJrIjogIkMiLCAidyI6ICLOtCA9IOKImigyL8+JzrzPgykg4oidIDEv4oiaZi4ifSwgeyJpZCI6ICJwMy1xMTUiLCAicSI6ICJTa2luIGRlcHRoIHRlbWJhZ2EgcGFkYSAxLDU4NSBrSHogYWRhbGFoIDEsNjYgbW0uIEppa2EgZnJla3VlbnNpIGRpbmFpa2thbiAxMDAga2FsaSwgc2tpbiBkZXB0aCBtZW5qYWRpIC4uLiIsICJvIjogWyIwLDAxNjYgbW0iLCAiMCwxNjYgbW0iLCAiMTYsNiBtbSJdLCAiayI6ICJCIiwgInciOiAizrQg4oidIDEv4oiaZiwgamFkaSDiiJoxMDAgPSAxMCBrYWxpIGxlYmloIGtlY2lsOiAwLDE2NiBtbS4ifV0=</script>
+  <noscript><p class="assess-privacy">Asesmen memerlukan JavaScript.</p></noscript>
 </div>
 <div class="takehome"><b>Take-home message</b>Medan listrik dan medan magnet bukan dua fenomena yang berdiri sendiri. Keduanya merupakan bagian dari satu sistem elektromagnetik yang mampu membawa energi dan informasi.</div>
 </section>

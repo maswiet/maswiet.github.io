@@ -15,6 +15,8 @@
     onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
   <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
   <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen-config.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen.js"></script>
 </head>
 <body>
   <div class="site">
@@ -298,20 +300,22 @@ fprintf('Crack depth = %.2f mm\n', ...
 
 <section class="block" id="evaluasi">
 <h2>12. Evaluasi pemahaman</h2>
-<div class="quiz" data-why="Suara adalah gangguan mekanik; tanpa partikel medium, tidak ada yang dapat ditekan dan diregangkan.">
-  <p class="q">1. Mengapa suara tidak dapat merambat di ruang hampa?</p>
-  <div class="opts"><button type="button" data-correct>Tidak ada medium untuk mentransmisikan gangguan mekanik</button><button type="button">Tidak ada cahaya</button><button type="button">Tekanannya terlalu tinggi</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="10 log₁₀(100) = 20 dB.">
-  <p class="q">2. Kenaikan intensitas 100 kali menghasilkan kenaikan tingkat intensitas sebesar ...</p>
-  <div class="opts"><button type="button">100 dB</button><button type="button" data-correct>20 dB</button><button type="button">10 dB</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="Waktu yang terukur adalah waktu pergi ke reflektor ditambah waktu kembali ke transduser.">
-  <p class="q">3. Mengapa waktu tempuh pulse-echo harus dibagi dua?</p>
-  <div class="opts"><button type="button">Karena frekuensi berkurang</button><button type="button">Karena amplitudo teredam</button><button type="button" data-correct>Karena gelombang menempuh lintasan pergi dan kembali</button></div>
-  <p class="fb" aria-live="polite"></p>
+<p>Asesmen formatif berisi 15 soal pilihan ganda yang ditampilkan satu per satu. Setiap soal harus dijawab dalam waktu singkat; jawaban pertama langsung dikunci, dan soal yang tidak dijawab sampai waktu habis dianggap <b>terlewat</b>.</p>
+<div class="assess" data-pertemuan="2">
+  <form class="assess-id" autocomplete="on">
+    <p class="assess-id-title">Identitas mahasiswa</p>
+    <div class="assess-fields">
+      <label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>
+      <label>NIM<input name="nim" required maxlength="30" inputmode="numeric"></label>
+      <label>Kelas<input name="kelas" maxlength="30" placeholder="mis. A"></label>
+    </div>
+    <button type="submit" class="btn-primary">Simpan identitas</button>
+    <p class="assess-privacy">Nama, NIM, kelas, dan jawaban pertama untuk setiap soal dikirim ke pengampu untuk keperluan perkuliahan.</p>
+  </form>
+  <div class="assess-who" hidden><span></span> <button type="button" class="linkish" data-ganti>Ganti identitas</button></div>
+  <div class="assess-stage" aria-live="polite"></div>
+  <script type="application/octet-stream" class="assess-data">W3siaWQiOiAicDItcTAxIiwgInEiOiAiTWVuZ2FwYSBzdWFyYSB0aWRhayBkYXBhdCBtZXJhbWJhdCBkaSBydWFuZyBoYW1wYT8iLCAibyI6IFsiVGlkYWsgYWRhIG1lZGl1bSB1bnR1ayBtZW50cmFuc21pc2lrYW4gZ2FuZ2d1YW4gbWVrYW5payIsICJUaWRhayBhZGEgY2FoYXlhIiwgIlRla2FuYW5ueWEgdGVybGFsdSB0aW5nZ2kiXSwgImsiOiAiQSIsICJ3IjogIlN1YXJhIGFkYWxhaCBnYW5nZ3VhbiBtZWthbmlrOyB0YW5wYSBwYXJ0aWtlbCBtZWRpdW0gdGlkYWsgYWRhIHlhbmcgZGFwYXQgZGlyYXBhdGthbiBkYW4gZGlyZW5nZ2FuZ2thbi4ifSwgeyJpZCI6ICJwMi1xMDIiLCAicSI6ICJHZWxvbWJhbmcgc3VhcmEgZGkgZGFsYW0gZmx1aWRhIGlkZWFsIHRlcm1hc3VrIGdlbG9tYmFuZyAuLi4iLCAibyI6IFsiTG9uZ2l0dWRpbmFsIiwgIkVsZWt0cm9tYWduZXRpayIsICJUcmFuc3ZlcnNhbCJdLCAiayI6ICJBIiwgInciOiAiRmx1aWRhIGlkZWFsIHRpZGFrIG1lbmFoYW4gZ2VzZXIsIHNlaGluZ2dhIGdlbG9tYmFuZyBzdWFyYSBiZXJ1cGEgcmFwYXRhbi1yZW5nZ2FuZ2FuIHNlYXJhaCByYW1iYXQuIn0sIHsiaWQiOiAicDItcTAzIiwgInEiOiAiUmVudGFuZyBmcmVrdWVuc2kgcGVuZGVuZ2FyYW4gbWFudXNpYSAocGVya2lyYWFuKSBhZGFsYWggLi4uIiwgIm8iOiBbIjIgSHog4oCTIDIga0h6IiwgIjIwIEh6IOKAkyAyMCBrSHoiLCAiMjAga0h6IOKAkyAyMCBNSHoiXSwgImsiOiAiQiIsICJ3IjogIkJhdGFzIGluaSBiZXJzaWZhdCBwZXJraXJhYW4gZGFuIGJlcmJlZGEgYW50YXJpbmRpdmlkdS4ifSwgeyJpZCI6ICJwMi1xMDQiLCAicSI6ICJHZWxvbWJhbmcgYWt1c3RpayBkZW5nYW4gZnJla3VlbnNpIGRpIGJhd2FoIDIwIEh6IGRpc2VidXQgLi4uIiwgIm8iOiBbIkF1ZGlibGUiLCAiVWx0cmFzb25payIsICJJbmZyYXNvbmlrIl0sICJrIjogIkMiLCAidyI6ICJJbmZyYXNvbmlrLCBzZXBlcnRpIHlhbmcgZGlwYWthaSB1bnR1ayBtb25pdG9yaW5nIGd1bnVuZyBhcGkuIn0sIHsiaWQiOiAicDItcTA1IiwgInEiOiAiUGFkYSBnYXMgaWRlYWwsIGtlY2VwYXRhbiBzdWFyYSBzZWJhbmRpbmcgZGVuZ2FuIC4uLiIsICJvIjogWyIxL1QiLCAiVCIsICLiiJpUIl0sICJrIjogIkMiLCAidyI6ICJjID0g4oiaKM6zUlQvTSksIGphZGkgYyDiiJ0g4oiaVCAoVCBkYWxhbSBrZWx2aW4pLiJ9LCB7ImlkIjogInAyLXEwNiIsICJxIjogIk1lbmdhcGEgc3VhcmEgbWVyYW1iYXQgbGViaWggY2VwYXQgZGkgYmFqYSBkYXJpcGFkYSBkaSB1ZGFyYSwgcGFkYWhhbCBiYWphIGphdWggbGViaWggcmFwYXQ/IiwgIm8iOiBbIkthcmVuYSBrZWtha3VhbiBiYWphIGphdWggbGViaWggYmVzYXIgZGFyaXBhZGEga2VuYWlrYW4gZGVuc2l0YXNueWEiLCAiS2FyZW5hIGJhamEgbGViaWggZGluZ2luIiwgIkthcmVuYSBzdWFyYSBkaSBiYWphIGJlcnVwYSBnZWxvbWJhbmcgZWxla3Ryb21hZ25ldGlrIl0sICJrIjogIkEiLCAidyI6ICJjID0g4oiaKGtla2FrdWFuL2RlbnNpdGFzKS4gS2VrYWt1YW4gYmFqYSBuYWlrIGphdWggbGViaWggYmVzYXIgZGFyaXBhZGEgZGVuc2l0YXNueWEuIn0sIHsiaWQiOiAicDItcTA3IiwgInEiOiAiS2VuYWlrYW4gaW50ZW5zaXRhcyAxMDAga2FsaSBtZW5naGFzaWxrYW4ga2VuYWlrYW4gdGluZ2thdCBpbnRlbnNpdGFzIHNlYmVzYXIgLi4uIiwgIm8iOiBbIjEwIGRCIiwgIjIwIGRCIiwgIjEwMCBkQiJdLCAiayI6ICJCIiwgInciOiAiMTAgbG9n4oKB4oKAKDEwMCkgPSAyMCBkQi4ifSwgeyJpZCI6ICJwMi1xMDgiLCAicSI6ICJUaW5na2F0IHN1YXJhIG5haWsgZGFyaSA4MCBkQiBtZW5qYWRpIDkwIGRCLiBJbnRlbnNpdGFzbnlhIG1lbmphZGkgLi4uIiwgIm8iOiBbIjIga2FsaSIsICIxMCBrYWxpIiwgIjEsMTI1IGthbGkiXSwgImsiOiAiQiIsICJ3IjogIlNldGlhcCBrZW5haWthbiAxMCBkQiBiZXJhcnRpIGludGVuc2l0YXMgMTAga2FsaS4ifSwgeyJpZCI6ICJwMi1xMDkiLCAicSI6ICJUZWthbmFuIGFrdXN0aWsgUk1TIGRpIHVkYXJhIHNlYmVzYXIgMiBQYS4gQmVyYXBhIHRpbmdrYXQgdGVrYW5hbiBzdWFyYW55YT8gKHBfcmVmID0gMjAgzrxQYSkiLCAibyI6IFsiNTAgZEIiLCAiMTAwIGRCIiwgIjEyMCBkQiJdLCAiayI6ICJCIiwgInciOiAiTCA9IDIwIGxvZ+KCgeKCgCgyIC8gMjDDlzEw4oG74oG2KSA9IDIwIGxvZ+KCgeKCgCgxMOKBtSkgPSAxMDAgZEIuIn0sIHsiaWQiOiAicDItcTEwIiwgInEiOiAiQWlyIG1lbWlsaWtpIM+BID0gMS4wMDAga2cvbcKzIGRhbiBjID0gMS40ODAgbS9zLiBJbXBlZGFuc2kgYWt1c3Rpa255YSBhZGFsYWggLi4uIiwgIm8iOiBbIjEsNDgga1JheWwiLCAiMCw2OCBNUmF5bCIsICIxLDQ4IE1SYXlsIl0sICJrIjogIkMiLCAidyI6ICJaID0gz4FjID0gMSw0OCDDlyAxMOKBtiBrZy8obcKywrdzKSA9IDEsNDggTVJheWwuIn0sIHsiaWQiOiAicDItcTExIiwgInEiOiAiR2Vsb21iYW5nIHVsdHJhc29uaWsgZGkgYmFqYSAoWiDiiYggNDYgTVJheWwpIG1lbmdlbmFpIHJldGFrYW4gYmVyaXNpIHVkYXJhIChaIOKJiCAwLDAwMDQgTVJheWwpLiBZYW5nIHRlcmphZGkgYWRhbGFoIC4uLiIsICJvIjogWyJIYW1waXIgc2VsdXJ1aCBlbmVyZ2kgZGl0ZXJ1c2thbiIsICJTZXBhcnVoIGRpcGFudHVsa2FuLCBzZXBhcnVoIGRpdGVydXNrYW4iLCAiSGFtcGlyIHNlbHVydWggZW5lcmdpIGRpcGFudHVsa2FuIl0sICJrIjogIkMiLCAidyI6ICJLb250cmFzIGltcGVkYW5zaSBzYW5nYXQgYmVzYXIsIFJfSSDiiYggMS4gSW5pbGFoIG1lbmdhcGEgcmV0YWthbiBtdWRhaCB0ZXJkZXRla3NpLiJ9LCB7ImlkIjogInAyLXExMiIsICJxIjogIk1lbmdhcGEgZ2VsIChjb3VwbGFudCkgZGlvbGVza2FuIGRpIGFudGFyYSB0cmFuc2R1c2VyIHVsdHJhc29uaWsgZGFuIGJlbmRhIHVqaT8iLCAibyI6IFsiVW50dWsgbWVuYWlra2FuIGZyZWt1ZW5zaSBwdWxzYSIsICJVbnR1ayBtZW5kaW5naW5rYW4gdHJhbnNkdXNlciIsICJVbnR1ayBtZW5naGlsYW5na2FuIGNlbGFoIHVkYXJhIHlhbmcgYWthbiBtZW1hbnR1bGthbiBoYW1waXIgc2VsdXJ1aCBlbmVyZ2kiXSwgImsiOiAiQyIsICJ3IjogIkxhcGlzYW4gdWRhcmEgdGlwaXMgcHVuIG1lbWFudHVsa2FuIGhhbXBpciBzZW11YSBlbmVyZ2k7IGNvdXBsYW50IG1lbmdpc2kgY2VsYWggaXR1LiJ9LCB7ImlkIjogInAyLXExMyIsICJxIjogIk1lbmdhcGEgd2FrdHUgdGVtcHVoIHB1bHNlLWVjaG8gaGFydXMgZGliYWdpIGR1YT8iLCAibyI6IFsiS2FyZW5hIGZyZWt1ZW5zaSBiZXJrdXJhbmciLCAiS2FyZW5hIGFtcGxpdHVkbyB0ZXJlZGFtIiwgIkthcmVuYSBnZWxvbWJhbmcgbWVuZW1wdWggbGludGFzYW4gcGVyZ2kgZGFuIGtlbWJhbGkiXSwgImsiOiAiQyIsICJ3IjogIldha3R1IHlhbmcgdGVydWt1ciBhZGFsYWggd2FrdHUgcGVyZ2kga2UgcmVmbGVrdG9yIGRpdGFtYmFoIHdha3R1IGtlbWJhbGkga2UgdHJhbnNkdXNlci4ifSwgeyJpZCI6ICJwMi1xMTQiLCAicSI6ICJQYWRhIHBlbGF0IGJhamEgKGMgPSA1LjkwMCBtL3MpLCBlY2hvIGNhY2F0IHRlcmRldGVrc2kgMjAgzrxzIHNldGVsYWggcHVsc2EgZGlraXJpbS4gS2VkYWxhbWFuIGNhY2F0IGFkYWxhaCAuLi4iLCAibyI6IFsiNTkgbW0iLCAiMTE4IG1tIiwgIjI5LDUgbW0iXSwgImsiOiAiQSIsICJ3IjogImQgPSBjdC8yID0gNS45MDAgw5cgMjDDlzEw4oG74oG2IC8gMiA9IDAsMDU5IG0gPSA1OSBtbS4ifSwgeyJpZCI6ICJwMi1xMTUiLCAicSI6ICJTdW1iZXIgNjgwIEh6IGJlcmdlcmFrIG1lbmRla2F0aSBwZW5nYW1hdCBkaWFtIGRlbmdhbiBrZWNlcGF0YW4gMzQsMyBtL3MgKGMgPSAzNDMgbS9zKS4gRnJla3VlbnNpIHlhbmcgZGlkZW5nYXIgcGVuZ2FtYXQgYWRhbGFoIC4uLiIsICJvIjogWyI3NTUsNiBIeiIsICI2ODAgSHoiLCAiNjE4LDIgSHoiXSwgImsiOiAiQSIsICJ3IjogImYgPSA2ODAgw5cgMzQzLygzNDMg4oiSIDM0LDMpIOKJiCA3NTUsNiBIei4gU2FhdCBtZW5kZWthdCwgZnJla3VlbnNpIHRlcmRlbmdhciBsZWJpaCB0aW5nZ2kuIn1d</script>
+  <noscript><p class="assess-privacy">Asesmen memerlukan JavaScript.</p></noscript>
 </div>
 <div class="takehome"><b>Take-home message</b>Gelombang suara tidak hanya membawa energi, tetapi juga informasi tentang struktur internal material, kondisi mesin, dan karakteristik sumber.</div>
 </section>

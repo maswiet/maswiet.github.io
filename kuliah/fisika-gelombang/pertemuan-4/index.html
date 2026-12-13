@@ -15,6 +15,8 @@
     onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
   <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
   <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen-config.js"></script>
+  <script defer src="/kuliah/fisika-gelombang/assets/asesmen.js"></script>
 </head>
 <body>
   <div class="site">
@@ -258,20 +260,22 @@ grid on</code></pre>
 
 <section class="block" id="evaluasi">
 <h2>11. Evaluasi pemahaman</h2>
-<div class="quiz" data-why="Frekuensi ditentukan oleh sumber dan harus kontinu di batas medium; kecepatan dan panjang gelombang yang berubah.">
-  <p class="q">1. Ketika cahaya masuk dari udara ke kaca, besaran yang tetap adalah ...</p>
-  <div class="opts"><button type="button">Kecepatan</button><button type="button" data-correct>Frekuensi</button><button type="button">Panjang gelombang</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="ΔL = λ/2 memberi Δφ = π, sehingga cos²(π/2) = 0.">
-  <p class="q">2. Jika beda lintasan dua gelombang koheren sefase awal adalah λ/2, terjadi ...</p>
-  <div class="opts"><button type="button" data-correct>Interferensi destruktif</button><button type="button">Interferensi konstruktif</button><button type="button">Tidak ada superposisi</button></div>
-  <p class="fb" aria-live="polite"></p>
-</div>
-<div class="quiz" data-why="Δx = λ/2 = 600/2 = 300 nm, karena lintasan cahaya berubah dua kali perpindahan cermin.">
-  <p class="q">3. Untuk laser 600 nm, satu fringe pada interferometer Michelson menunjukkan perpindahan cermin sebesar ...</p>
-  <div class="opts"><button type="button">600 nm</button><button type="button">1.200 nm</button><button type="button" data-correct>300 nm</button></div>
-  <p class="fb" aria-live="polite"></p>
+<p>Asesmen formatif berisi 15 soal pilihan ganda yang ditampilkan satu per satu. Setiap soal harus dijawab dalam waktu singkat; jawaban pertama langsung dikunci, dan soal yang tidak dijawab sampai waktu habis dianggap <b>terlewat</b>.</p>
+<div class="assess" data-pertemuan="4">
+  <form class="assess-id" autocomplete="on">
+    <p class="assess-id-title">Identitas mahasiswa</p>
+    <div class="assess-fields">
+      <label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>
+      <label>NIM<input name="nim" required maxlength="30" inputmode="numeric"></label>
+      <label>Kelas<input name="kelas" maxlength="30" placeholder="mis. A"></label>
+    </div>
+    <button type="submit" class="btn-primary">Simpan identitas</button>
+    <p class="assess-privacy">Nama, NIM, kelas, dan jawaban pertama untuk setiap soal dikirim ke pengampu untuk keperluan perkuliahan.</p>
+  </form>
+  <div class="assess-who" hidden><span></span> <button type="button" class="linkish" data-ganti>Ganti identitas</button></div>
+  <div class="assess-stage" aria-live="polite"></div>
+  <script type="application/octet-stream" class="assess-data">W3siaWQiOiAicDQtcTAxIiwgInEiOiAiS2V0aWthIGNhaGF5YSBtYXN1ayBkYXJpIHVkYXJhIGtlIGthY2EsIGJlc2FyYW4geWFuZyB0ZXRhcCBhZGFsYWggLi4uIiwgIm8iOiBbIktlY2VwYXRhbiIsICJQYW5qYW5nIGdlbG9tYmFuZyIsICJGcmVrdWVuc2kiXSwgImsiOiAiQyIsICJ3IjogIkZyZWt1ZW5zaSBkaXRlbnR1a2FuIG9sZWggc3VtYmVyIGRhbiBoYXJ1cyBrb250aW51IGRpIGJhdGFzIG1lZGl1bTsga2VjZXBhdGFuIGRhbiBwYW5qYW5nIGdlbG9tYmFuZyB5YW5nIGJlcnViYWguIn0sIHsiaWQiOiAicDQtcTAyIiwgInEiOiAiS2VjZXBhdGFuIGNhaGF5YSBkaSBkYWxhbSBrYWNhIGRlbmdhbiBpbmRla3MgYmlhcyAxLDUgYWRhbGFoIC4uLiIsICJvIjogWyI0LDUgw5cgMTDigbggbS9zIiwgIjMgw5cgMTDigbggbS9zIiwgIjIgw5cgMTDigbggbS9zIl0sICJrIjogIkMiLCAidyI6ICJ2ID0gYy9uID0gM8OXMTDigbggLyAxLDUgPSAyw5cxMOKBuCBtL3MuIn0sIHsiaWQiOiAicDQtcTAzIiwgInEiOiAiQ2FoYXlhIDYwMCBubSAoZGkgdWRhcmEpIG1hc3VrIGtlIGFpciBkZW5nYW4gbiA9IDEsMzMuIFBhbmphbmcgZ2Vsb21iYW5nbnlhIGRpIGRhbGFtIGFpciBhZGFsYWggLi4uIiwgIm8iOiBbIjQ1MSBubSIsICI2MDAgbm0iLCAiNzk4IG5tIl0sICJrIjogIkEiLCAidyI6ICLOuyA9IM674oKAL24gPSA2MDAvMSwzMyDiiYggNDUxIG5tLiJ9LCB7ImlkIjogInA0LXEwNCIsICJxIjogIkNhaGF5YSBkYXRhbmcgZGFyaSB1ZGFyYSAobiA9IDEpIGtlIGFpciAobiA9IDEsMzMpIGRlbmdhbiBzdWR1dCBkYXRhbmcgMzDCsC4gU3VkdXQgYmlhc255YSBhZGFsYWggLi4uIiwgIm8iOiBbIjMwwrAiLCAiNDEsN8KwIiwgIjIyLDHCsCJdLCAiayI6ICJDIiwgInciOiAic2luIM644oKCID0gc2luIDMwwrAgLyAxLDMzID0gMCwzNzYsIHNlaGluZ2dhIM644oKCIOKJiCAyMiwxwrAuIFNpbmFyIGRpYmVsb2trYW4gbWVuZGVrYXRpIG5vcm1hbC4ifSwgeyJpZCI6ICJwNC1xMDUiLCAicSI6ICJTdWR1dCBrcml0aXMgdW50dWsgY2FoYXlhIHlhbmcga2VsdWFyIGRhcmkga2FjYSAobiA9IDEsNSkga2UgdWRhcmEgYWRhbGFoIC4uLiIsICJvIjogWyI0OCwywrAiLCAiOTDCsCIsICI0MSw4wrAiXSwgImsiOiAiQyIsICJ3IjogIs64YyA9IHNpbuKBu8K5KDEvMSw1KSDiiYggNDEsOMKwLiJ9LCB7ImlkIjogInA0LXEwNiIsICJxIjogIlBlbWFudHVsYW4gaW50ZXJuYWwgdG90YWwgdGVyamFkaSBhcGFiaWxhIC4uLiIsICJvIjogWyJDYWhheWEgYmVyZ2VyYWsgZGFyaSBuIHJlbmRhaCBrZSBuIHRpbmdnaSBkZW5nYW4gc3VkdXQgYmVyYXBhIHB1biIsICJTdWR1dCBkYXRhbmcgdGVwYXQgMMKwIiwgIkNhaGF5YSBiZXJnZXJhayBkYXJpIG4gdGluZ2dpIGtlIG4gcmVuZGFoIGRhbiBzdWR1dCBkYXRhbmcgbGViaWggYmVzYXIgZGFyaXBhZGEgc3VkdXQga3JpdGlzIl0sICJrIjogIkMiLCAidyI6ICJLZWR1YSBzeWFyYXQgaGFydXMgZGlwZW51aGk6IG7igoEgPiBu4oKCIGRhbiDOuOKCgSA+IM64Yy4ifSwgeyJpZCI6ICJwNC1xMDciLCAicSI6ICJTZXJhdCBvcHRpayBkYXBhdCBtZW1hbmR1IGNhaGF5YSBzZXBhbmphbmcgcmF0dXNhbiBraWxvbWV0ZXIga2FyZW5hIC4uLiIsICJvIjogWyJQZW1hbnR1bGFuIGludGVybmFsIHRvdGFsIGRpIGJhdGFzIGludGkgZGFuIHNlbHVidW5nIiwgIkNhaGF5YSBkaWJlbG9ra2FuIG9sZWggbWVkYW4gbWFnbmV0IiwgIkRpZnJha3NpIGRpIHVqdW5nIHNlcmF0Il0sICJrIjogIkEiLCAidyI6ICJJbnRpIGJlcmluZGVrcyBiaWFzIHNlZGlraXQgbGViaWggdGluZ2dpIGRhcmlwYWRhIHNlbHVidW5nLCBzZWhpbmdnYSBzaW5hciBkZW5nYW4gc3VkdXQgY3VrdXAgYmVzYXIgdGVycGFudHVsIHRvdGFsLiJ9LCB7ImlkIjogInA0LXEwOCIsICJxIjogIkppa2EgYmVkYSBsaW50YXNhbiBkdWEgZ2Vsb21iYW5nIGtvaGVyZW4geWFuZyBzZWZhc2UgYXdhbCBhZGFsYWggzrsvMiwgdGVyamFkaSAuLi4iLCAibyI6IFsiVGlkYWsgYWRhIHN1cGVycG9zaXNpIiwgIkludGVyZmVyZW5zaSBrb25zdHJ1a3RpZiIsICJJbnRlcmZlcmVuc2kgZGVzdHJ1a3RpZiJdLCAiayI6ICJDIiwgInciOiAizpRMID0gzrsvMiBtZW1iZXJpIM6Uz4YgPSDPgCwgc2VoaW5nZ2EgY29zwrIoz4AvMikgPSAwLiJ9LCB7ImlkIjogInA0LXEwOSIsICJxIjogIlBlcmNvYmFhbiBZb3VuZzogzrsgPSA2MDAgbm0sIGQgPSAwLDMgbW0sIEwgPSAxLDUgbS4gSmFyYWsgYW50YXJmcmluZ2UgYWRhbGFoIC4uLiIsICJvIjogWyIzIG1tIiwgIjMwIG1tIiwgIjAsMyBtbSJdLCAiayI6ICJBIiwgInciOiAizpR5ID0gzrtML2QgPSA2MDDDlzEw4oG74oG5IMOXIDEsNSAvIDAsM8OXMTDigbvCsyA9IDPDlzEw4oG7wrMgbS4ifSwgeyJpZCI6ICJwNC1xMTAiLCAicSI6ICJQYWRhIHBlcmNvYmFhbiBjZWxhaCBnYW5kYSwgamFyYWsgYW50YXJjZWxhaCBkIGRpcGVyYmVzYXIgZHVhIGthbGkuIEphcmFrIGFudGFyZnJpbmdlIG1lbmphZGkgLi4uIiwgIm8iOiBbIlNldGVuZ2FobnlhIiwgIkR1YSBrYWxpIiwgIlRldGFwIl0sICJrIjogIkEiLCAidyI6ICLOlHkgPSDOu0wvZCBiZXJiYW5kaW5nIHRlcmJhbGlrIGRlbmdhbiBkLiJ9LCB7ImlkIjogInA0LXExMSIsICJxIjogIk1lbnVydXQga3JpdGVyaWEgUmF5bGVpZ2gsIHJlc29sdXNpIHN1ZHV0IHNpc3RlbSBvcHRpayBtZW5qYWRpIGxlYmloIGJhaWsgKM64bWluIGxlYmloIGtlY2lsKSBhcGFiaWxhIC4uLiIsICJvIjogWyJQYW5qYW5nIGdlbG9tYmFuZyBkaXBlcmJlc2FyIiwgIkRpYW1ldGVyIGFwZXJ0dXJlIGRpcGVyYmVzYXIiLCAiSmFyYWsgYmVuZGEgZGlwZXJiZXNhciJdLCAiayI6ICJCIiwgInciOiAizrhtaW4g4omIIDEsMjIgzrsvRCBtZW5nZWNpbCBiaWxhIEQgYmVzYXIgYXRhdSDOuyBrZWNpbC4ifSwgeyJpZCI6ICJwNC1xMTIiLCAicSI6ICJDYWhheWEgdGVycG9sYXJpc2FzaSBsaW5lYXIgbWVsZXdhdGkgYW5hbGlzYXRvciB5YW5nIG1lbWJlbnR1ayBzdWR1dCA2MMKwLiBJbnRlbnNpdGFzIHlhbmcgZGl0ZXJ1c2thbiBhZGFsYWggLi4uIiwgIm8iOiBbIjUwJSIsICIyNSUiLCAiNzUlIl0sICJrIjogIkIiLCAidyI6ICJJID0gSeKCgCBjb3PCsiA2MMKwID0gSeKCgCDDlyAwLDI1LiJ9LCB7ImlkIjogInA0LXExMyIsICJxIjogIlBob3RvZWxhc3RpY2l0eSBkaWd1bmFrYW4gZGFsYW0gdGVrbmlrIG1lc2luIHVudHVrIC4uLiIsICJvIjogWyJNZW12aXN1YWxpc2FzaWthbiBkaXN0cmlidXNpIHRlZ2FuZ2FuIHBhZGEgbW9kZWwgdHJhbnNwYXJhbiIsICJNZW5ndWt1ciBrZWNlcGF0YW4gc3VhcmEiLCAiTWVtYW5hc2thbiBwZXJtdWthYW4gbG9nYW0iXSwgImsiOiAiQSIsICJ3IjogIk1hdGVyaWFsIHRyYW5zcGFyYW4geWFuZyBkaWJlYmFuaSBtZW5qYWRpIGJpcmVmcmluZ2VuOyBkaSBhbnRhcmEgcG9sYXJpc2F0b3IgbXVuY3VsIHBpdGEgd2FybmEgeWFuZyBtZW1ldGFrYW4gdGVnYW5nYW4uIn0sIHsiaWQiOiAicDQtcTE0IiwgInEiOiAiVW50dWsgbGFzZXIgNjAwIG5tLCBzYXR1IGZyaW5nZSBwYWRhIGludGVyZmVyb21ldGVyIE1pY2hlbHNvbiBtZW51bmp1a2thbiBwZXJwaW5kYWhhbiBjZXJtaW4gc2ViZXNhciAuLi4iLCAibyI6IFsiMzAwIG5tIiwgIjYwMCBubSIsICIxLjIwMCBubSJdLCAiayI6ICJBIiwgInciOiAizpR4ID0gzrsvMiA9IDMwMCBubSwga2FyZW5hIGxpbnRhc2FuIGNhaGF5YSBiZXJ1YmFoIGR1YSBrYWxpIHBlcnBpbmRhaGFuIGNlcm1pbi4ifSwgeyJpZCI6ICJwNC1xMTUiLCAicSI6ICJMYXNlciBIZS1OZSA2MzMgbm0gZGlwYWthaSBtZW5ndWt1ciBla3NwYW5zaSB0ZXJtYWwsIGRhbiB0ZXJhbWF0aSAyMDAgZnJpbmdlLiBQZXJwaW5kYWhhbiBjZXJtaW4gYWRhbGFoIC4uLiIsICJvIjogWyIxMjYsNiDOvG0iLCAiNjMsMyDOvG0iLCAiMzEsNjUgzrxtIl0sICJrIjogIkIiLCAidyI6ICLOlHggPSBOzrsvMiA9IDIwMCDDlyA2MzMgbm0gLyAyID0gNjMuMzAwIG5tID0gNjMsMyDOvG0uIn1d</script>
+  <noscript><p class="assess-privacy">Asesmen memerlukan JavaScript.</p></noscript>
 </div>
 <div class="takehome"><b>Take-home message</b>Sifat gelombang cahaya memungkinkan manusia melakukan pengukuran yang jauh melampaui kemampuan pengamatan langsung mata manusia.</div>
 </section>
