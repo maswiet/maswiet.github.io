@@ -95,11 +95,11 @@
 <h2>3. Konsep medan</h2>
 <p>Sebelum memahami gelombang elektromagnetik, mahasiswa harus memahami bahwa medan merupakan besaran fisika yang didefinisikan pada setiap titik ruang dan waktu.</p>
 <p>Medan listrik memberikan gaya terhadap muatan:</p>
-<div class="eq">$$\mathbf{F}=q\mathbf{E}$$</div>
+<div class="eq">$$\mathbf{F}=q\mathbf{E}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Gaya listrik sama dengan muatan dikali medan listrik. Makin besar muatan atau medan, makin besar gaya. Muatan negatif terdorong berlawanan arah medan.</p>
 <p>Medan magnet memberikan gaya pada muatan bergerak:</p>
-<div class="eq">$$\mathbf{F}=q\mathbf{v}\times\mathbf{B}$$</div>
+<div class="eq">$$\mathbf{F}=q\mathbf{v}\times\mathbf{B}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Gaya magnet pada muatan bergerak bergantung pada muatan, kecepatan dan medan magnet. Tanda silang berarti arah gaya tegak lurus terhadap kecepatan dan medan; jika keduanya sejajar, gaya magnet nol.</p>
 <p>Gabungan keduanya dikenal sebagai gaya Lorentz:</p>
-<div class="eq">$$\boxed{\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})}$$</div>
+<div class="eq">$$\boxed{\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Gaya total adalah penjumlahan gaya listrik dan gaya magnet. Inilah gaya Lorentz.</p>
 </section>
 
 <section class="block" id="maxwell">
@@ -107,10 +107,10 @@
 <div class="table-wrap"><table class="data">
 <thead><tr><th>Persamaan</th><th>Formulasi diferensial</th><th>Makna fisik</th></tr></thead>
 <tbody>
-<tr><td>Gauss listrik</td><td>\(\nabla\cdot\mathbf E=\dfrac{\rho}{\varepsilon_0}\)</td><td>Muatan merupakan sumber medan listrik</td></tr>
-<tr><td>Gauss magnet</td><td>\(\nabla\cdot\mathbf B=0\)</td><td>Tidak terdapat monopol magnet dalam teori klasik</td></tr>
-<tr><td>Faraday</td><td>\(\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}\)</td><td>Perubahan medan magnet berkaitan dengan medan listrik berpusar</td></tr>
-<tr><td>Ampère&ndash;Maxwell</td><td>\(\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\dfrac{\partial\mathbf E}{\partial t}\)</td><td>Arus dan perubahan medan listrik berkaitan dengan medan magnet berpusar</td></tr>
+<tr><td>Gauss listrik</td><td>\(\nabla\cdot\mathbf E=\dfrac{\rho}{\varepsilon_0}\)</td><td>Baca: divergensi E sama dengan rapat muatan dibagi permitivitas ruang hampa. Artinya muatan positif menjadi sumber medan listrik dan muatan negatif menjadi tempat medan masuk.</td></tr>
+<tr><td>Gauss magnet</td><td>\(\nabla\cdot\mathbf B=0\)</td><td>Baca: divergensi B sama dengan nol. Garis medan magnet tidak memiliki awal atau akhir tersendiri; tidak ada kutub magnet tunggal dalam teori klasik.</td></tr>
+<tr><td>Faraday</td><td>\(\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}\)</td><td>Baca: curl E sama dengan negatif laju perubahan B terhadap waktu. Magnet yang berubah dapat menghasilkan medan listrik melingkar, seperti pada generator dan tungku induksi.</td></tr>
+<tr><td>Ampère&ndash;Maxwell</td><td>\(\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\dfrac{\partial\mathbf E}{\partial t}\)</td><td>Baca: curl B berasal dari arus listrik dan perubahan medan listrik terhadap waktu. Keduanya dapat menghasilkan medan magnet yang melingkar.</td></tr>
 </tbody></table></div>
 <p>Hal yang perlu ditekankan: persamaan Maxwell menyatukan listrik, magnet, dan cahaya dalam satu kerangka teori.</p>
 </section>
@@ -118,24 +118,24 @@
 <section class="block" id="penurunan">
 <h2>5. Penurunan persamaan gelombang elektromagnetik</h2>
 <p>Dalam ruang hampa tanpa muatan dan arus (\(\rho=0,\ \mathbf J=0\)):</p>
-<div class="eq">$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\qquad \nabla\times\mathbf B=\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}$$</div>
+<div class="eq">$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\qquad \nabla\times\mathbf B=\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Di ruang hampa tanpa muatan dan arus, medan magnet yang berubah terhadap waktu berkaitan dengan medan listrik yang berpusar, dan sebaliknya. Simbol curl (nabla silang) mengukur kecenderungan medan berputar secara lokal.</p>
 <p>Ambil operasi curl pada persamaan Faraday:</p>
-<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=-\frac{\partial}{\partial t}(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}$$</div>
+<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=-\frac{\partial}{\partial t}(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Kita mengambil curl sekali lagi pada hukum Faraday, lalu mengganti curl medan magnet menggunakan hukum Ampère–Maxwell. Turunan kedua terhadap waktu berarti perubahan laju perubahan medan.</p>
 <p>Gunakan identitas vektor:</p>
-<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$$</div>
+<div class="eq">$$\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Ini identitas matematika: curl dari curl dapat ditulis sebagai gradien divergensi dikurangi Laplacian. Divergensi mengukur kecenderungan medan menyebar dari suatu titik; Laplacian mengukur kelengkungan spasial medan.</p>
 <p>Karena di ruang bebas muatan \(\nabla\cdot\mathbf E=0\), maka:</p>
-<div class="eq">$$\boxed{\nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}}$$</div>
+<div class="eq">$$\boxed{\nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Di ruang hampa tanpa muatan, kelengkungan medan listrik di ruang berkaitan dengan perubahan percepatan osilasinya terhadap waktu. Ini adalah persamaan gelombang untuk medan listrik.</p>
 <p>Dengan cara serupa:</p>
-<div class="eq">$$\boxed{\nabla^2\mathbf B=\mu_0\varepsilon_0\frac{\partial^2\mathbf B}{\partial t^2}}$$</div>
+<div class="eq">$$\boxed{\nabla^2\mathbf B=\mu_0\varepsilon_0\frac{\partial^2\mathbf B}{\partial t^2}}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Medan magnet mengikuti persamaan gelombang yang sama. Kedua medan dapat merambat di ruang hampa.</p>
 <p>Kecepatan propagasi:</p>
-<div class="eq">$$\boxed{c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}}\approx 3\times10^8\ \text{m/s}$$</div>
+<div class="eq">$$\boxed{c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}}\approx 3\times10^8\ \text{m/s}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Kecepatan cahaya sama dengan satu dibagi akar hasil kali permeabilitas dan permitivitas ruang hampa. Nilainya sekitar 300 juta meter per detik.</p>
 <div class="callout support"><p>Inilah salah satu pencapaian terbesar fisika klasik: kecepatan gelombang elektromagnetik yang diprediksi dari konstanta listrik dan magnet sama dengan kecepatan cahaya di ruang hampa.</p></div>
 </section>
 
 <section class="block" id="struktur">
 <h2>6. Struktur gelombang elektromagnetik</h2>
 <p>Untuk gelombang bidang yang merambat ke arah \(x\) positif:</p>
-<div class="eq">$$\mathbf E=E_0\cos(kx-\omega t)\,\hat{\mathbf y},\qquad \mathbf B=B_0\cos(kx-\omega t)\,\hat{\mathbf z}$$</div>
+<div class="eq">$$\mathbf E=E_0\cos(kx-\omega t)\,\hat{\mathbf y},\qquad \mathbf B=B_0\cos(kx-\omega t)\,\hat{\mathbf z}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Medan listrik dan magnet berosilasi sinusoidal, masing-masing pada arah y dan z, sementara gelombang bergerak ke arah x. E₀ dan B₀ adalah amplitudo; k menentukan pengulangan pola dalam ruang dan omega menentukan pengulangan dalam waktu.</p>
 <p>Di ruang hampa: \(E_0=cB_0\).</p>
 <figure class="lab" data-lab="emwave">
   <div class="lab-head"><h3><span class="kind">Simulasi</span>Medan listrik dan medan magnet</h3><button class="btn" data-play type="button">Jeda</button></div>
@@ -180,12 +180,12 @@
 <section class="block" id="poynting">
 <h2>8. Transport energi elektromagnetik</h2>
 <p>Aliran energi gelombang elektromagnetik dijelaskan oleh vektor Poynting:</p>
-<div class="eq">$$\boxed{\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B}$$</div>
+<div class="eq">$$\boxed{\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Vektor Poynting menunjukkan arah dan besarnya aliran energi per satuan luas. Arah aliran energi tegak lurus terhadap medan listrik dan magnet.</p>
 <p>Untuk gelombang harmonik bidang di ruang hampa, intensitas rata-ratanya:</p>
-<div class="eq">$$I=\frac12c\varepsilon_0E_0^2$$</div>
+<div class="eq">$$I=\frac12c\varepsilon_0E_0^2$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Intensitas rata-rata gelombang bidang sinusoidal di ruang hampa sebanding dengan kuadrat amplitudo medan listrik. Jika amplitudo dilipatgandakan, intensitas menjadi empat kali.</p>
 <h3>Contoh soal</h3>
 <p>Sebuah gelombang elektromagnetik memiliki amplitudo medan listrik 100 V/m.</p>
-<div class="eq">$$I=\frac12(3\times10^8)(8{,}854\times10^{-12})(100)^2\quad\Rightarrow\quad\boxed{I\approx13{,}3\ \text{W/m}^2}$$</div>
+<div class="eq">$$I=\frac12(3\times10^8)(8{,}854\times10^{-12})(100)^2\quad\Rightarrow\quad\boxed{I\approx13{,}3\ \text{W/m}^2}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Masukkan amplitudo medan listrik 100 volt per meter dan konstanta ruang hampa. Hasilnya sekitar 13,3 watt energi yang melewati setiap meter persegi per detik (daya per luas).</p>
 </section>
 
 <section class="block" id="kasus">
@@ -200,9 +200,9 @@
 <section class="block" id="skin">
 <h2>10. Skin depth dan penetrasi medan elektromagnetik</h2>
 <p>Dalam konduktor baik, medan elektromagnetik mengalami atenuasi:</p>
-<div class="eq">$$E(z)=E_0e^{-z/\delta}$$</div>
+<div class="eq">$$E(z)=E_0e^{-z/\delta}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Amplitudo medan makin kecil ketika masuk lebih dalam ke konduktor. Pada kedalaman satu delta, amplitudo tinggal sekitar 37 persen dari nilai permukaan.</p>
 <p>Persamaan tersebut menyatakan selubung amplitudo, bukan keseluruhan fase medan. Kedalaman kulit (<i>skin depth</i>):</p>
-<div class="eq">$$\boxed{\delta=\sqrt{\frac{2}{\omega\mu\sigma}}}$$</div>
+<div class="eq">$$\boxed{\delta=\sqrt{\frac{2}{\omega\mu\sigma}}}$$</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Delta adalah kedalaman karakteristik penetrasi medan. Jika frekuensi, permeabilitas atau konduktivitas naik (yang lain tetap), delta mengecil.</p>
 <p>dengan \(\sigma\) konduktivitas listrik dan \(\mu=\mu_r\mu_0\) permeabilitas magnetik.</p>
 <figure class="lab" data-lab="skin">
   <div class="lab-head"><h3><span class="kind">Laboratorium virtual 4</span>Skin effect</h3></div>
@@ -237,14 +237,14 @@
 <ol><li>Inverter memasok arus AC ke kumparan tembaga berpendingin air sehingga medan magnet berubah terhadap waktu.</li><li>Fluks menembus muatan konduktif dalam crucible refraktori. Hukum Faraday menghasilkan medan listrik melingkar dan arus pusar.</li><li>Rugi Joule memanaskan logam. Pada feromagnet di bawah titik Curie, histeresis dapat menambah pemanasan.</li><li>Gaya Lorentz volumetrik menggerakkan logam cair, membantu homogenisasi suhu dan komposisi.</li></ol>
 <h3>Empat persamaan utama</h3>
 <p>Faraday: untuk kumparan N lilitan dengan fluks sama per lilitan; pada lintasan arus pusar dalam logam gunakan satu lintasan tertutup.</p>
-<div class="eq">\[\mathcal E=-N\frac{d\Phi_B}{dt},\qquad \oint_C\mathbf E\cdot d\mathbf l=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf S\]</div>
+<div class="eq">\[\mathcal E=-N\frac{d\Phi_B}{dt},\qquad \oint_C\mathbf E\cdot d\mathbf l=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf S\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> GGL induksi muncul ketika fluks magnet berubah. N adalah jumlah lilitan; tanda minus menunjukkan arah induksi menentang perubahan fluks. Bentuk integral menyatakan medan listrik mengelilingi lintasan tertutup ketika fluks magnet yang menembusnya berubah.</p>
 <p>Ohm: hubungan lokal lebih tepat untuk logam kontinu; model rangkaian resistif hanya pendekatan karena impedansi AC juga dapat bersifat reaktif.</p>
-<div class="eq">\[\mathbf J=\sigma\mathbf E,\qquad I_{\rm rms}\approx\frac{|\mathcal E_{\rm rms}|}{R}\]</div>
+<div class="eq">\[\mathbf J=\sigma\mathbf E,\qquad I_{\rm rms}\approx\frac{|\mathcal E_{\rm rms}|}{R}\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Rapat arus J sama dengan konduktivitas dikali medan listrik. Dalam pendekatan rangkaian resistif, arus efektif sama dengan tegangan efektif dibagi hambatan.</p>
 <p>Joule: daya total dan rapat daya rata-rata untuk medan RMS.</p>
-<div class="eq">\[P=I_{\rm rms}^2R\approx\frac{|\mathcal E_{\rm rms}|^2}{R},\qquad q_J=\frac{J_{\rm rms}^2}{\sigma}=\sigma E_{\rm rms}^2\]</div>
+<div class="eq">\[P=I_{\rm rms}^2R\approx\frac{|\mathcal E_{\rm rms}|^2}{R},\qquad q_J=\frac{J_{\rm rms}^2}{\sigma}=\sigma E_{\rm rms}^2\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Daya panas Joule sama dengan kuadrat arus efektif dikali hambatan. Rapat daya q adalah panas yang dihasilkan per satuan volume per detik. Untuk medan listrik tetap, konduktivitas lebih tinggi menghasilkan rapat daya lebih besar.</p>
 <p>Skin depth pada konduktor baik, homogen dan linear:</p>
-<div class="eq">\[\delta=\sqrt{\frac{2\rho_e}{\omega\mu}}=\sqrt{\frac{1}{\pi f\mu\sigma}},\qquad \rho_e=1/\sigma\]</div>
-<div class="eq">\[|J(z)|=|J(0)|e^{-z/\delta},\qquad \mathbf f_L=\mathbf J\times\mathbf B\]</div>
+<div class="eq">\[\delta=\sqrt{\frac{2\rho_e}{\omega\mu}}=\sqrt{\frac{1}{\pi f\mu\sigma}},\qquad \rho_e=1/\sigma\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Kedalaman kulit adalah akar dari dua kali resistivitas dibagi frekuensi sudut dan permeabilitas. Resistivitas adalah kebalikan konduktivitas. Pada material tetap, frekuensi naik empat kali membuat penetrasi menjadi setengah.</p>
+<div class="eq">\[|J(z)|=|J(0)|e^{-z/\delta},\qquad \mathbf f_L=\mathbf J\times\mathbf B\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Arus pusar melemah secara eksponensial dengan kedalaman. Interaksi arus dan medan magnet menimbulkan gaya per satuan volume yang dapat menggerakkan logam cair.</p>
 <p>Frekuensi tinggi memperkecil penetrasi pada parameter material tetap; panas kemudian menyebar melalui konduksi dan konveksi. Frekuensi tidak otomatis menaikkan daya karena kopling, impedansi, geometri dan kontrol inverter juga berubah. Baja di bawah Curie dapat memiliki permeabilitas tinggi dan rugi histeresis; di atas Curie sifat feromagnetiknya hilang, tetapi pemanasan Joule tetap berlangsung.</p>
 <h3>Komponen dan trade-off desain</h3><table><thead><tr><th>Komponen</th><th>Fungsi</th></tr></thead><tbody><tr><td>Coil tembaga berongga</td><td>Membangkitkan medan dan mengalirkan air pendingin</td></tr><tr><td>Crucible / lining</td><td>Menahan logam cair dan mengisolasi kumparan</td></tr><tr><td>Yoke magnetik</td><td>Mengarahkan fluks dan mengurangi kebocoran ke rangka</td></tr><tr><td>Inverter</td><td>Mengatur frekuensi dan daya; frekuensi rendah cenderung memberi penetrasi lebih dalam</td></tr></tbody></table>
 <p>Keunggulan: kontrol daya, pemanasan tanpa pembakaran langsung, kontaminasi elektroda rendah, pengadukan elektromagnetik. Keterbatasan: investasi, pendinginan, kompatibilitas refraktori dan terak, kebutuhan kopling konduktif. Air tidak boleh kontak dengan logam cair karena risiko ledakan uap.</p>
@@ -253,7 +253,7 @@
 <script>(()=>{const e=id=>document.getElementById(id);function run(){const f=10**(+e('if-f').value),[rho,mur]=[[2.82e-8,1],[1.5e-7,100],[1e-6,1]][+e('if-mat').value],d=1000*Math.sqrt(rho/(Math.PI*f*4*Math.PI*1e-7*mur)),max=5*d,X=x=>55+550*x/max,Y=y=>240-205*y;let s='<path d="M55 35V240H605" fill="none" stroke="currentColor"/><g fill="currentColor" font-size="12"><text x="55" y="20">Amplitudo / daya relatif</text><text x="330" y="280" text-anchor="middle">Kedalaman (mm)</text>';for(let i=0;i<=5;i++){s+='<text x="'+X(i*d)+'" y="258" text-anchor="middle">'+(i*d).toPrecision(3)+'</text><text x="48" y="'+(Y(i/5)+4)+'" text-anchor="end">'+(i/5).toFixed(1)+'</text><path d="M55 '+Y(i/5)+'H605" stroke="currentColor" opacity=".12"/>'}s+='</g><path d="M'+X(d)+' 35V240" stroke="#64748b" stroke-dasharray="4 4"/>';[1,2].forEach((n,j)=>{let p='';for(let i=0;i<=300;i++){let x=max*i/300;p+=(i?'L':'M')+X(x)+' '+Y(Math.exp(-n*x/d))+' '}s+='<path d="'+p+'" stroke="'+['#2563eb','#ea580c'][j]+'" stroke-width="2.5" fill="none"/>'});e('if-plot').innerHTML=s;e('if-result').textContent='f = '+f.toFixed(0)+' Hz; skin depth = '+d.toPrecision(3)+' mm. Biru: |J|/|J₀|; jingga: q/q₀. Garis putus: δ.'}['if-mat','if-f'].forEach(id=>e(id).addEventListener('input',run));run()})()</script>
 <p>Parameter material ilustratif, bukan data desain tungku. Pada kedalaman δ, amplitudo arus tinggal 36,8% dan rapat daya tinggal 13,5%. Sumbu kedalaman menyesuaikan δ.</p>
 <h3>Contoh neraca energi peleburan</h3>
-<div class="eq">\[Q=m[c_p(T_m-T_0)+L_f],\qquad t=\frac{Q}{\eta P_{\rm in}}\]</div>
+<div class="eq">\[Q=m[c_p(T_m-T_0)+L_f],\qquad t=\frac{Q}{\eta P_{\rm in}}\]</div><p class="eq-meaning" style="margin:.4rem 0 1.1rem;padding:.65rem .85rem;border-left:3px solid #0d9488;background:rgba(13,148,136,.06);line-height:1.65"><strong>Cara membaca dan makna:</strong> Energi peleburan adalah massa dikali energi untuk menaikkan suhu sampai titik leleh ditambah energi untuk mengubah padat menjadi cair. Waktu ideal diperkirakan dari energi tersebut dibagi daya listrik yang efektif masuk ke logam.</p>
 <p>Misalkan 10 kg aluminium, suhu awal 25°C, titik leleh 660°C, kalor jenis rata-rata 900 J/(kg K), kalor laten 397 kJ/kg, daya masuk 20 kW dan efisiensi efektif 70%. Energi ideal 9,685 MJ; waktu sekitar 692 s (11,5 menit). Model mengabaikan superheat dan menggabungkan rugi-rugi dalam efisiensi konstan.</p>
 <h3>Diskusi dan MATLAB</h3><p>Jika frekuensi naik 100 kali pada material tetap, berapa perubahan δ? Mengapa baja masih dapat dilebur setelah melewati Curie? Mengapa air pendingin tidak boleh masuk crucible?</p>
 <pre><code>f = logspace(2,6,300);
