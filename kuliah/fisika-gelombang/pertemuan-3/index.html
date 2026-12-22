@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']})"></script>
   <link rel="stylesheet" href="/kuliah/fisika-gelombang/assets/style.css">
   <script defer src="/kuliah/fisika-gelombang/assets/labs.js"></script>
   <script defer src="/kuliah/fisika-gelombang/assets/asesmen-config.js"></script>
@@ -76,7 +76,7 @@
         <li><a href="#poynting">Transport energi elektromagnetik</a></li>
         <li><a href="#kasus">Studi kasus teknik mesin</a></li>
         <li><a href="#skin">Skin depth</a></li>
-        <li><a href="#matlab">Demonstrasi MATLAB</a></li>
+        <li><a href="#induksi">Aplikasi EM dan tungku induksi</a></li><li><a href="#matlab">Demonstrasi MATLAB</a></li>
         <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
       </ol></nav>
 
@@ -223,6 +223,52 @@
 <p>Konsep ini menjelaskan mengapa frekuensi tinggi dapat digunakan untuk pemanasan permukaan (<i>induction hardening</i>) dan inspeksi cacat dekat permukaan (<i>eddy current testing</i>).</p>
 </section>
 
+<section class="block" id="induksi">
+<h2>10A. Aplikasi elektromagnetika dan tungku induksi</h2>
+<p>Persamaan Maxwell menjelaskan bagaimana medan membawa energi dan berinteraksi dengan materi. Dalam teknik mesin, bedakan gelombang yang merambat (laser, radar, sinar-X) dari induksi medan dekat (tungku, sensor induktif, bantalan magnetik).</p>
+<table><thead><tr><th>Aplikasi</th><th>Fenomena</th><th>Manfaat</th></tr></thead><tbody><tr><td>Heat treatment, forging, brazing</td><td>Induksi, arus pusar, rugi Joule dan histeresis</td><td>Pemanasan lokal tanpa nyala api</td></tr><tr><td>NDT</td><td>Eddy current, microwave, sinar-X/gamma</td><td>Retak permukaan, korosi, delaminasi atau cacat internal sesuai metode</td></tr><tr><td>Laser cutting, welding, additive manufacturing</td><td>Absorpsi energi optik</td><td>Pemotongan, pengelasan, pelelehan serbuk</td></tr><tr><td>Sensor dan metrologi</td><td>Induktif, kapasitif, laser, radar</td><td>Getaran poros, posisi, clearance dan profil permukaan</td></tr><tr><td>Microwave processing</td><td>Rugi dielektrik</td><td>Pengeringan keramik, curing resin</td></tr><tr><td>Bantalan magnetik dan aktuator</td><td>Gaya elektromagnetik terkendali</td><td>Kontrol rotor tanpa kontak; rugi eddy current perlu dikendalikan</td></tr></tbody></table>
+<h3>Bagaimana tungku induksi melebur logam tanpa api?</h3>
+<figure><svg viewBox="0 0 760 440" role="img" aria-label="Penampang tungku induksi, kumparan tembaga, refraktori, fluks magnet dan arus pusar" style="width:100%;max-width:760px">
+<defs><linearGradient id="melt-em" x2="0" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#ea580c"/></linearGradient><marker id="arr-em" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#7c3aed"/></marker><marker id="eddy-em" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b91c1c"/></marker></defs>
+<rect x="175" y="70" width="410" height="315" rx="18" fill="#475569"/><rect x="198" y="85" width="364" height="278" fill="#334155"/><path d="M275 65V330Q380 380 485 330V65" fill="#e7d5b5" stroke="#a78b65" stroke-width="3"/><path d="M300 120V315Q380 350 460 315V120Z" fill="url(#melt-em)"/><ellipse cx="380" cy="120" rx="80" ry="20" fill="#fbbf24"/><path d="M275 65L245 50L220 65" fill="none" stroke="#a78b65" stroke-width="12"/>
+<g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="110" r="15"/><circle cx="510" cy="110" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="110" r="7"/><circle cx="510" cy="110" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="144" r="15"/><circle cx="510" cy="144" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="144" r="7"/><circle cx="510" cy="144" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="178" r="15"/><circle cx="510" cy="178" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="178" r="7"/><circle cx="510" cy="178" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="212" r="15"/><circle cx="510" cy="212" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="212" r="7"/><circle cx="510" cy="212" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="246" r="15"/><circle cx="510" cy="246" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="246" r="7"/><circle cx="510" cy="246" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="280" r="15"/><circle cx="510" cy="280" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="280" r="7"/><circle cx="510" cy="280" r="7"/></g><g fill="#b87333" stroke="#78350f" stroke-width="2"><circle cx="250" cy="314" r="15"/><circle cx="510" cy="314" r="15"/></g><g fill="#67e8f9"><circle cx="250" cy="314" r="7"/><circle cx="510" cy="314" r="7"/></g>
+<g fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr-em)"><path d="M355 325V95Q355 15 250 25Q155 35 155 210V340Q180 415 355 325"/><path d="M405 325V95Q405 15 510 25Q605 35 605 210V340Q580 415 405 325"/></g><g fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#eddy-em)"><path d="M325 195C325 165 435 165 435 195C435 225 325 225 325 195"/><path d="M335 245C335 220 425 220 425 245C425 270 335 270 335 245"/></g>
+<g fill="currentColor" font-size="14"><text x="10" y="55">Saluran tuang</text><text x="10" y="110">Refraktori</text><text x="10" y="170">Yoke magnetik</text><text x="10" y="295">Rangka baja</text><text x="620" y="65">Fluks B</text><text x="600" y="130">Kumparan Cu</text><text x="600" y="190">Air pendingin</text><text x="380" y="145" text-anchor="middle" fill="#78350f">Logam cair</text><text x="380" y="295" text-anchor="middle" fill="#78350f">Arus pusar J</text></g><g stroke="currentColor" opacity=".65" fill="none"><path d="M110 50H235M100 105H280M125 165H200M100 290H175M615 60H575M595 125H525M595 185H510"/></g></svg><figcaption>Skema penampang digambar ulang secara sederhana berdasarkan ilustrasi yang diberikan pengampu. Arah medan dan arus berubah periodik; gambar menunjukkan satu keadaan sesaat.</figcaption></figure>
+<ol><li>Inverter memasok arus AC ke kumparan tembaga berpendingin air sehingga medan magnet berubah terhadap waktu.</li><li>Fluks menembus muatan konduktif dalam crucible refraktori. Hukum Faraday menghasilkan medan listrik melingkar dan arus pusar.</li><li>Rugi Joule memanaskan logam. Pada feromagnet di bawah titik Curie, histeresis dapat menambah pemanasan.</li><li>Gaya Lorentz volumetrik menggerakkan logam cair, membantu homogenisasi suhu dan komposisi.</li></ol>
+<h3>Empat persamaan utama</h3>
+<p>Faraday: untuk kumparan N lilitan dengan fluks sama per lilitan; pada lintasan arus pusar dalam logam gunakan satu lintasan tertutup.</p>
+<div class="eq">\[\mathcal E=-N\frac{d\Phi_B}{dt},\qquad \oint_C\mathbf E\cdot d\mathbf l=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf S\]</div>
+<p>Ohm: hubungan lokal lebih tepat untuk logam kontinu; model rangkaian resistif hanya pendekatan karena impedansi AC juga dapat bersifat reaktif.</p>
+<div class="eq">\[\mathbf J=\sigma\mathbf E,\qquad I_{\rm rms}\approx\frac{|\mathcal E_{\rm rms}|}{R}\]</div>
+<p>Joule: daya total dan rapat daya rata-rata untuk medan RMS.</p>
+<div class="eq">\[P=I_{\rm rms}^2R\approx\frac{|\mathcal E_{\rm rms}|^2}{R},\qquad q_J=\frac{J_{\rm rms}^2}{\sigma}=\sigma E_{\rm rms}^2\]</div>
+<p>Skin depth pada konduktor baik, homogen dan linear:</p>
+<div class="eq">\[\delta=\sqrt{\frac{2\rho_e}{\omega\mu}}=\sqrt{\frac{1}{\pi f\mu\sigma}},\qquad \rho_e=1/\sigma\]</div>
+<div class="eq">\[|J(z)|=|J(0)|e^{-z/\delta},\qquad \mathbf f_L=\mathbf J\times\mathbf B\]</div>
+<p>Frekuensi tinggi memperkecil penetrasi pada parameter material tetap; panas kemudian menyebar melalui konduksi dan konveksi. Frekuensi tidak otomatis menaikkan daya karena kopling, impedansi, geometri dan kontrol inverter juga berubah. Baja di bawah Curie dapat memiliki permeabilitas tinggi dan rugi histeresis; di atas Curie sifat feromagnetiknya hilang, tetapi pemanasan Joule tetap berlangsung.</p>
+<h3>Komponen dan trade-off desain</h3><table><thead><tr><th>Komponen</th><th>Fungsi</th></tr></thead><tbody><tr><td>Coil tembaga berongga</td><td>Membangkitkan medan dan mengalirkan air pendingin</td></tr><tr><td>Crucible / lining</td><td>Menahan logam cair dan mengisolasi kumparan</td></tr><tr><td>Yoke magnetik</td><td>Mengarahkan fluks dan mengurangi kebocoran ke rangka</td></tr><tr><td>Inverter</td><td>Mengatur frekuensi dan daya; frekuensi rendah cenderung memberi penetrasi lebih dalam</td></tr></tbody></table>
+<p>Keunggulan: kontrol daya, pemanasan tanpa pembakaran langsung, kontaminasi elektroda rendah, pengadukan elektromagnetik. Keterbatasan: investasi, pendinginan, kompatibilitas refraktori dan terak, kebutuhan kopling konduktif. Air tidak boleh kontak dengan logam cair karena risiko ledakan uap.</p>
+<h3>Laboratorium virtual: frekuensi dan penetrasi</h3>
+<div class="card"><p><label>Material <select id="if-mat"><option value="0">Aluminium</option><option value="1">Baja dingin (model)</option><option value="2">Baja di atas Curie (model)</option></select></label></p><p><label>Log frekuensi (Hz) <input id="if-f" type="range" min="2" max="6" step=".1" value="3"></label></p><p id="if-result" aria-live="polite"></p><svg id="if-plot" viewBox="0 0 640 290" style="width:100%" role="img" aria-label="Grafik arus dan rapat daya relatif terhadap kedalaman"></svg></div>
+<script>(()=>{const e=id=>document.getElementById(id);function run(){const f=10**(+e('if-f').value),[rho,mur]=[[2.82e-8,1],[1.5e-7,100],[1e-6,1]][+e('if-mat').value],d=1000*Math.sqrt(rho/(Math.PI*f*4*Math.PI*1e-7*mur)),max=5*d,X=x=>55+550*x/max,Y=y=>240-205*y;let s='<path d="M55 35V240H605" fill="none" stroke="currentColor"/><g fill="currentColor" font-size="12"><text x="55" y="20">Amplitudo / daya relatif</text><text x="330" y="280" text-anchor="middle">Kedalaman (mm)</text>';for(let i=0;i<=5;i++){s+='<text x="'+X(i*d)+'" y="258" text-anchor="middle">'+(i*d).toPrecision(3)+'</text><text x="48" y="'+(Y(i/5)+4)+'" text-anchor="end">'+(i/5).toFixed(1)+'</text><path d="M55 '+Y(i/5)+'H605" stroke="currentColor" opacity=".12"/>'}s+='</g><path d="M'+X(d)+' 35V240" stroke="#64748b" stroke-dasharray="4 4"/>';[1,2].forEach((n,j)=>{let p='';for(let i=0;i<=300;i++){let x=max*i/300;p+=(i?'L':'M')+X(x)+' '+Y(Math.exp(-n*x/d))+' '}s+='<path d="'+p+'" stroke="'+['#2563eb','#ea580c'][j]+'" stroke-width="2.5" fill="none"/>'});e('if-plot').innerHTML=s;e('if-result').textContent='f = '+f.toFixed(0)+' Hz; skin depth = '+d.toPrecision(3)+' mm. Biru: |J|/|J₀|; jingga: q/q₀. Garis putus: δ.'}['if-mat','if-f'].forEach(id=>e(id).addEventListener('input',run));run()})()</script>
+<p>Parameter material ilustratif, bukan data desain tungku. Pada kedalaman δ, amplitudo arus tinggal 36,8% dan rapat daya tinggal 13,5%. Sumbu kedalaman menyesuaikan δ.</p>
+<h3>Contoh neraca energi peleburan</h3>
+<div class="eq">\[Q=m[c_p(T_m-T_0)+L_f],\qquad t=\frac{Q}{\eta P_{\rm in}}\]</div>
+<p>Misalkan 10 kg aluminium, suhu awal 25°C, titik leleh 660°C, kalor jenis rata-rata 900 J/(kg K), kalor laten 397 kJ/kg, daya masuk 20 kW dan efisiensi efektif 70%. Energi ideal 9,685 MJ; waktu sekitar 692 s (11,5 menit). Model mengabaikan superheat dan menggabungkan rugi-rugi dalam efisiensi konstan.</p>
+<h3>Diskusi dan MATLAB</h3><p>Jika frekuensi naik 100 kali pada material tetap, berapa perubahan δ? Mengapa baja masih dapat dilebur setelah melewati Curie? Mengapa air pendingin tidak boleh masuk crucible?</p>
+<pre><code>f = logspace(2,6,300);
+rho = [2.82e-8 1.5e-7 1e-6];
+mur = [1 100 1];
+figure; hold on
+for j = 1:3
+    delta = sqrt(rho(j)./(pi*f*4*pi*1e-7*mur(j)));
+    loglog(f,delta*1000,'LineWidth',2)
+end
+set(gca,'XScale','log','YScale','log')
+xlabel('Frequency (Hz)'); ylabel('Skin depth (mm)');
+legend('Aluminium','Cold steel','Hot steel'); grid on</code></pre>
+<p>Referensi pengayaan: Griffiths, <i>Introduction to Electrodynamics</i>; Rudnev et al., <i>Handbook of Induction Heating</i>.</p>
+</section>
 <section class="block" id="matlab">
 <h2>11. Demonstrasi MATLAB &mdash; Gelombang elektromagnetik</h2>
 <pre class="code"><code>clear; clc; close all;
