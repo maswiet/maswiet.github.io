@@ -66,11 +66,13 @@
       <p class="lede">Light Waves: From Classical Optics to Precision Engineering. Cahaya bukan hanya alat untuk melihat: cahaya dapat digunakan sebagai instrumen pengukuran dengan sensitivitas yang sangat tinggi.</p>
 
       <nav class="toc" aria-label="Daftar isi"><ol>
+        <li><a href="#aplikasi">Aplikasi teknik mesin</a></li>
         <li><a href="#tujuan">Tujuan pembelajaran</a></li>
         <li><a href="#pembuka">Pertanyaan pembuka</a></li>
         <li><a href="#hakikat">Hakikat cahaya</a></li>
         <li><a href="#refraksi">Refleksi dan refraksi</a></li>
         <li><a href="#tir">Pemantulan internal total dan serat optik</a></li>
+        <li><a href="#fbg">Studi kasus: FBG pada sayap pesawat</a></li>
         <li><a href="#interferensi">Interferensi cahaya</a></li>
         <li><a href="#difraksi">Difraksi dan batas resolusi</a></li>
         <li><a href="#polarisasi">Polarisasi</a></li>
@@ -78,6 +80,22 @@
         <li><a href="#matlab">Demonstrasi MATLAB</a></li>
         <li><a href="#evaluasi">Evaluasi pemahaman</a></li>
       </ol></nav>
+
+<section class="block" id="aplikasi">
+<h2>Pengantar: Mengapa gelombang cahaya penting bagi insinyur mesin?</h2>
+<p>Teori gelombang cahaya—terutama <b>interferensi, difraksi, polarisasi, koherensi, dan pergeseran Doppler</b>—berperan nyata dalam metrologi presisi, manufaktur, dan pengujian non-destruktif.</p>
+<h3>1. Metrologi presisi dan inspeksi permukaan</h3>
+<ul class="points"><li><b>Interferometri optik:</b> mengukur kerataan, kelurusan rel dan kalibrasi gauge block dengan resolusi nanometer hingga sub-mikrometer, bergantung instrumen.</li><li><b>Profilometri cahaya putih dan phase-shifting interferometry:</b> memetakan topografi serta kekasaran \(R_a,R_z\) bearing race, piston dan seal tanpa kontak.</li><li><b>Moiré dan structured light:</b> proyeksi pola dan analisis fringe untuk reverse engineering serta inspeksi casting dan komponen kompleks.</li></ul>
+<h3>2. Pengujian non-destruktif (NDT) dan analisis tegangan</h3>
+<ul class="points"><li><b>ESPI dan holografi:</b> mendeteksi anomali mikrodeformasi akibat retak atau delaminasi serta mode getaran bilah turbin.</li><li><b>Fotoelastisitas:</b> polarisasi pada model transparan berbeban memperlihatkan beda tegangan utama di sekitar lubang baut, notch dan roda gigi.</li><li><b>Shearografi:</b> interferometri gradien perpindahan untuk inspeksi adhesive, honeycomb dan bejana tekan; relatif toleran terhadap gangguan gerak benda tegar.</li></ul>
+<h3>3. Manufaktur, pemotongan dan aditif</h3>
+<ul class="points"><li><b>Laser cutting, welding dan drilling:</b> difraksi membatasi ukuran spot; fokus dan polarisasi memengaruhi distribusi energi serta penyerapan logam.</li><li><b>SLA/DLP:</b> panjang gelombang, dosis cahaya, optik proyeksi dan kinetika fotopolimerisasi menentukan ketebalan lapisan serta akurasi.</li><li><b>Kalibrasi CNC:</b> interferometer laser dan konfigurasi optik yang sesuai mengukur kesalahan posisi, pitch, yaw dan backlash.</li></ul>
+<h3>4. Pengukuran aliran, getaran dan suhu</h3>
+<ul class="points"><li><b>Laser Doppler Vibrometry (LDV):</b> pergeseran frekuensi cahaya pantul mengukur kecepatan getaran tanpa kontak. Untuk hamburan balik normal, \(f_D=2v/\lambda_0\).</li><li><b>PIV dan Laser Doppler Anemometry:</b> PIV mengukur perpindahan citra partikel; LDA menggunakan frekuensi Doppler untuk mengukur kecepatan aliran di sekitar airfoil, pompa dan ruang bakar.</li><li><b>Pirometri optik dan interferometri termal:</b> radiasi termal mengestimasi suhu dengan memperhitungkan emisivitas; perubahan fase optik mengungkap perubahan indeks bias pada studi kalor.</li></ul>
+<h3>5. Tribologi, pelapisan dan sensor mekanis</h3>
+<ul class="points"><li><b>Elipsometri:</b> perubahan polarisasi untuk mengestimasi ketebalan dan indeks bias lapisan DLC, anti-wear coating atau oksida.</li><li><b>Fiber Bragg Grating (FBG):</b> refleksi selektif akibat interferensi pada kisi serat untuk monitoring regangan dan temperatur jembatan, sayap pesawat dan turbin angin.</li></ul>
+<div class="table-wrap"><table class="data"><thead><tr><th>Fenomena</th><th>Prinsip</th><th>Aplikasi teknik mesin</th></tr></thead><tbody><tr><td>Interferensi</td><td>Superposisi fase</td><td>CNC, gauge block, ESPI, profilometri, FBG</td></tr><tr><td>Difraksi</td><td>Penyebaran gelombang dan batas fokus</td><td>Grating encoder, optik laser</td></tr><tr><td>Polarisasi</td><td>Orientasi medan listrik</td><td>Fotoelastisitas, elipsometri, pemotongan</td></tr><tr><td>Koherensi</td><td>Korelasi fase</td><td>Interferometri, holografi, profilometri koherensi rendah</td></tr><tr><td>Doppler</td><td>Pergeseran frekuensi akibat gerak</td><td>LDV, LDA</td></tr></tbody></table></div>
+</section>
 
 <section class="block" id="tujuan">
 <h2>1. Tujuan pembelajaran</h2>
@@ -131,6 +149,25 @@
 <p>Untuk sudut datang lebih besar daripada sudut kritis, terjadi pemantulan internal total. Prinsip ini mendasari transmisi cahaya dalam serat optik: inti (<i>core</i>) berindeks bias sedikit lebih tinggi daripada selubungnya (<i>cladding</i>).</p>
 <p>Dalam aplikasi teknik mesin, serat optik dapat digunakan untuk pengukuran temperatur, regangan, vibrasi, dan monitoring struktur, misalnya sensor <i>Fiber Bragg Grating</i> (FBG) pada roda pendarat pesawat, menara turbin angin, atau kabel jembatan.</p>
 <div class="callout"><p><b>Distributed Acoustic Sensing (DAS).</b> DAS adalah contoh teknologi yang menghubungkan seluruh topik perkuliahan: gelombang mekanik menyebabkan perubahan regangan pada serat, kemudian perubahan tersebut dideteksi melalui respons optik.</p></div>
+</section>
+
+<section class="block" id="fbg">
+<h2>Studi kasus: Fiber Bragg Grating untuk pengujian sayap pesawat</h2>
+<p>Bagaimana mengukur regangan sayap ketika dibebani tanpa memasang sensor listrik yang berat di banyak titik? FBG merupakan modulasi periodik indeks bias inti serat. Pantulan lemah dari setiap periode saling menguatkan pada panjang gelombang Bragg.</p>
+<figure><svg viewBox="0 0 760 350" role="img" aria-label="Skema sayap dengan sensor FBG, interrogator dan spektrum refleksi" style="width:100%;height:auto;background:#102b40;border-radius:12px" xmlns="http://www.w3.org/2000/svg">
+<g font-family="sans-serif" fill="#fff" font-size="15"><text x="25" y="28" font-size="20" font-weight="bold">FBG pada pengujian lentur sayap</text><path d="M80 165 L100 65 L670 90 L720 125 L110 210 Z" fill="#b8cbd8" stroke="#e0eaf0" stroke-width="2"/><path d="M105 145 Q400 120 680 112" stroke="#35c9ed" stroke-width="4" fill="none"/><g fill="#ffcc69" stroke="#fff"><circle cx="160" cy="140" r="7"/><circle cx="280" cy="131" r="7"/><circle cx="400" cy="123" r="7"/><circle cx="520" cy="117" r="7"/><circle cx="640" cy="113" r="7"/></g><g fill="#102b40" font-size="13"><text x="143" y="124">FBG 1</text><text x="265" y="115">FBG 2</text><text x="385" y="107">FBG 3</text><text x="505" y="101">FBG 4</text><text x="625" y="99">FBG 5</text></g><path d="M105 145 Q30 180 65 247" stroke="#35c9ed" stroke-width="3" fill="none"/><rect x="25" y="247" width="180" height="65" rx="8" fill="#36546b" stroke="#9dc1d6"/><text x="38" y="272">Optical interrogator</text><text x="38" y="294">Spektrum → regangan</text><path d="M690 55 V85 M683 77 L690 85 L697 77" stroke="#ffcc69" stroke-width="3" fill="none"/><text x="570" y="48">Beban uji</text><text x="250" y="208">Kisi indeks bias periodik</text><rect x="250" y="220" width="220" height="30" rx="12" fill="#48677c"/><path d="M260 235 H460" stroke="#35c9ed" stroke-width="3"/><g stroke="#ffcc69" stroke-width="4"><path d="M300 224 V246"/><path d="M312 224 V246"/><path d="M324 224 V246"/><path d="M336 224 V246"/><path d="M348 224 V246"/><path d="M360 224 V246"/><path d="M372 224 V246"/><path d="M384 224 V246"/><path d="M396 224 V246"/><path d="M408 224 V246"/></g><path d="M290 257 H255 L263 251 M255 257 L263 263" stroke="#ffcc69" stroke-width="2" fill="none"/><text x="250" y="285">Refleksi selektif λB</text><path d="M510 300 V210 M510 300 H730" stroke="#fff" fill="none"/><path d="M515 298 Q550 298 565 295 Q580 295 590 225 Q600 295 615 295 L725 298" stroke="#35c9ed" stroke-width="2.5" fill="none"/><path d="M515 298 Q610 298 625 295 Q640 295 650 225 Q660 295 675 295 L725 298" stroke="#ffcc69" stroke-width="2.5" fill="none"/><text x="550" y="325">Pergeseran λB →</text></g></svg><figcaption>Skema konseptual berdasarkan ilustrasi pengantar: jaringan FBG pada sayap, interrogator dan pergeseran spektrum ketika struktur mengalami regangan. Tidak berskala.</figcaption></figure>
+<h3>Prinsip fisika dan persamaan sensor</h3>
+<div class="eq">$\boxed{\lambda_B=2n_{\mathrm{eff}}\Lambda}$</div>
+<p>\(\Lambda\) adalah periode kisi, \(n_{\mathrm{eff}}\) indeks bias efektif mode serat. Regangan mengubah periode kisi dan indeks bias melalui efek fotoelastik; suhu mengubah keduanya melalui ekspansi termal dan efek termo-optik.</p>
+<div class="eq">$\frac{\Delta\lambda_B}{\lambda_B}=(1-p_e)\varepsilon+(\alpha+\xi)\Delta T$</div>
+<p>Untuk serat silika tipikal pada 1550 nm, sensitivitas ilustratif sekitar 1,2 pm/µε dan 10 pm/°C. Nilai aktual harus dikalibrasi. Jika regangan 500 µε pada suhu tetap, puncak refleksi bergeser sekitar 0,60 nm. Kenaikan suhu 10 °C menambahkan sekitar 0,10 nm.</p>
+<h3>Simulasi interaktif: pengaruh regangan dan temperatur</h3>
+<div class="callout" id="fbg-demo"><label>Regangan (µε): <output id="fbg-eo">500</output><input style="width:100%" id="fbg-e" type="range" min="-1500" max="1500" step="10" value="500"></label><label>Perubahan suhu (°C): <output id="fbg-to">0</output><input style="width:100%" id="fbg-t" type="range" min="-30" max="60" step="1" value="0"></label><svg viewBox="0 0 500 170" style="width:100%;height:auto" role="img" aria-label="Spektrum refleksi awal dan bergeser"><path d="M40 10 V140 H480" stroke="currentColor" fill="none"/><path id="fbg-base" stroke="#3985c6" stroke-width="3" fill="none"/><path id="fbg-shift" stroke="#e08a27" stroke-width="3" fill="none"/><g fill="currentColor" font-size="11"><text x="40" y="157">1547 nm</text><text x="235" y="157">1550</text><text x="430" y="157">1553 nm</text></g></svg><p>Biru: awal; jingga: berbeban. Panjang gelombang Bragg: <b id="fbg-l">1550.600 nm</b>; pergeseran: <b id="fbg-d">600 pm</b>.</p></div>
+<script>(function(){const e=document.getElementById('fbg-e'),t=document.getElementById('fbg-t');function curve(mu){return Array.from({length:221},(_,i)=>{const x=1547+i*6/220;return(i?'L':'M')+(40+i*2).toFixed(2)+' '+(140-115*Math.exp(-0.5*Math.pow((x-mu)/0.09,2))).toFixed(2)}).join(' ')}function draw(){const d=1.2*Number(e.value)+10*Number(t.value);document.getElementById('fbg-eo').textContent=e.value;document.getElementById('fbg-to').textContent=t.value;document.getElementById('fbg-l').textContent=(1550+d/1000).toFixed(3)+' nm';document.getElementById('fbg-d').textContent=d.toFixed(0)+' pm';document.getElementById('fbg-base').setAttribute('d',curve(1550));document.getElementById('fbg-shift').setAttribute('d',curve(1550+d/1000))}e.addEventListener('input',draw);t.addEventListener('input',draw);draw()})();</script>
+<h3>Alur pengujian struktur sayap</h3>
+<ol class="points"><li>Pasang FBG pada spar, skin atau lokasi kritis sesuai arah regangan; gunakan beberapa panjang gelombang Bragg untuk multiplexing.</li><li>Kalibrasi kondisi tanpa beban dan kompensasi suhu dengan sensor referensi yang terisolasi dari regangan.</li><li>Berikan beban lentur atau siklus fatigue terkontrol; rekam spektrum dan konversi menjadi regangan.</li><li>Bandingkan distribusi regangan dengan strain gauge dan model finite element. Anomali dapat mengindikasikan perubahan kekakuan atau kerusakan, tetapi perlu validasi NDT independen.</li></ol>
+<p>Untuk balok elastis sederhana, \(\varepsilon_x=-z\kappa\), dengan \(\kappa=M/(EI)\). Pada sayap komposit, gunakan model laminat dan orientasi serat yang sesuai. FBG mengukur regangan lokal sepanjang sumbu sensor, bukan langsung tegangan atau retak.</p>
+<div class="callout try"><p><b>Cek konsep:</b> Jika pergeseran Bragg 700 pm dan suhu naik 10 °C, berapa regangan? Jawaban: (700−100)/1,2 = 500 µε. Mengapa pengukuran suhu diperlukan?</p></div>
 </section>
 
 <section class="block" id="interferensi">
